@@ -9,9 +9,9 @@ export type MappingFileInfo = {
   uploadedAt: string;
 } | null;
 
-export type AppConfig = {
-  texdesignUrl: string;
-  texdesignEnabled: boolean;
+export type StoreId = 'ivf' | 'tk';
+
+export type PublicStoreConfig = {
   thresholds: Record<string, ThresholdValue>;
   galtexThreshold: ThresholdValue;
   mappingFile: MappingFileInfo;
@@ -21,6 +21,13 @@ export type AppConfig = {
     wb: boolean;
   };
   outputGeneratedAt: string | null;
+};
+
+export type AppConfig = {
+  texdesignUrl: string;
+  texdesignEnabled: boolean;
+  warehouseStockEnabled: boolean;
+  stores: Record<StoreId, PublicStoreConfig>;
 };
 
 export type SupplierStatus = 'pending' | 'skipped' | 'processing' | 'success' | 'error';
@@ -131,7 +138,7 @@ export type ReviewRatingLookupResult = {
   stale?: boolean;
 };
 
-export type MarketplaceApiPublicConfig = {
+export type MarketplaceApiStoreSlice = {
   ozon: {
     clientIdConfigured: boolean;
     clientIdMask: string | null;
@@ -149,10 +156,15 @@ export type MarketplaceApiPublicConfig = {
   mpstats: {
     apiTokenConfigured: boolean;
     apiTokenMask: string | null;
+    editable: boolean;
   };
   wbTitlesCache: WbTitlesCacheStatus;
   ozonProductCache: OzonProductCacheStatus;
   ymProductCache: YmProductCacheStatus;
+};
+
+export type MarketplaceApiPublicConfig = {
+  stores: Record<StoreId, MarketplaceApiStoreSlice>;
   reviewsCache: ReviewsCacheStatus;
 };
 
@@ -175,6 +187,7 @@ export type WarehouseStockUploadResponse = {
 export type FabricSaleType = 'cut' | 'roll';
 
 export type OrderRow = {
+  storeId: StoreId;
   marketplaceArticle: string;
   productTitle: string | null;
   imageUrl: string | null;
@@ -200,11 +213,13 @@ export type MarketplaceFetchStatus = {
   positionCount?: number;
 };
 
+export type StoreMarketplaceStatus = {
+  ozon: MarketplaceFetchStatus;
+  wb: MarketplaceFetchStatus;
+  ym: MarketplaceFetchStatus;
+};
+
 export type OrdersFetchResponse = {
-  marketplaceStatus: {
-    ozon: MarketplaceFetchStatus;
-    wb: MarketplaceFetchStatus;
-    ym: MarketplaceFetchStatus;
-  };
+  marketplaceStatus: Record<StoreId, StoreMarketplaceStatus>;
   groups: OrderGroup[];
 };

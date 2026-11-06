@@ -14,6 +14,7 @@ export type MappingFileInfo = {
 export type AppConfig = {
   texdesignUrl: string;
   texdesignEnabled: boolean;
+  warehouseStockEnabled: boolean;
   thresholds: Record<string, ThresholdValue>;
   mappingFile: MappingFileInfo;
 };
@@ -67,13 +68,19 @@ export type GenerateResponse = {
   outputGeneratedAt: string | null;
 };
 
-export type RawOrderLine = {
+export type StoreId = 'ivf' | 'tk';
+
+export type MarketplaceOrderLine = {
   marketplace: 'ozon' | 'wb' | 'ym';
   postingNumber: string;
   marketplaceArticle: string;
   productTitle: string | null;
   imageUrl: string | null;
   quantity: number;
+};
+
+export type RawOrderLine = MarketplaceOrderLine & {
+  storeId: StoreId;
 };
 
 export type WarehouseStockFileInfo = {
@@ -90,6 +97,7 @@ export type WarehouseStockStatus = {
 export type FabricSaleType = 'cut' | 'roll';
 
 export type OrderRow = {
+  storeId: StoreId;
   marketplaceArticle: string;
   productTitle: string | null;
   imageUrl: string | null;
@@ -115,23 +123,28 @@ export type MarketplaceFetchStatus = {
   positionCount?: number;
 };
 
+export type StoreMarketplaceStatus = {
+  ozon: MarketplaceFetchStatus;
+  wb: MarketplaceFetchStatus;
+  ym: MarketplaceFetchStatus;
+};
+
 export type OrdersFetchResponse = {
-  marketplaceStatus: {
-    ozon: MarketplaceFetchStatus;
-    wb: MarketplaceFetchStatus;
-    ym: MarketplaceFetchStatus;
-  };
+  marketplaceStatus: Record<StoreId, StoreMarketplaceStatus>;
   groups: OrderGroup[];
 };
 
 export const BACKEND_ROOT = path.resolve(__dirname, '..');
 export const STORAGE_DIR = process.env.STORAGE_DIR ?? path.join(BACKEND_ROOT, 'storage');
 export const CONFIG_PATH = process.env.CONFIG_PATH ?? path.join(BACKEND_ROOT, 'config', 'settings.json');
-export const MAPPING_PATH = path.join(STORAGE_DIR, 'mapping.xlsx');
-export const WB_TITLES_CACHE_PATH = path.join(STORAGE_DIR, 'wb-titles-cache.json');
-export const OZON_PRODUCT_CACHE_PATH = path.join(STORAGE_DIR, 'ozon-product-cache.json');
-export const YM_PRODUCT_CACHE_PATH = path.join(STORAGE_DIR, 'ym-product-cache.json');
+/** @deprecated use storePaths('ivf').mapping */
+export const MAPPING_PATH = path.join(STORAGE_DIR, 'stores', 'ivf', 'mapping.xlsx');
+/** @deprecated legacy migration source */
+export const LEGACY_MAPPING_PATH = path.join(STORAGE_DIR, 'mapping.xlsx');
+export const WB_TITLES_CACHE_PATH = path.join(STORAGE_DIR, 'stores', 'ivf', 'wb-titles-cache.json');
+export const OZON_PRODUCT_CACHE_PATH = path.join(STORAGE_DIR, 'stores', 'ivf', 'ozon-product-cache.json');
+export const YM_PRODUCT_CACHE_PATH = path.join(STORAGE_DIR, 'stores', 'ivf', 'ym-product-cache.json');
 export const REVIEWS_CACHE_PATH = path.join(STORAGE_DIR, 'reviews-cache.json');
 export const OUTPUT_DIR = path.join(STORAGE_DIR, 'output');
-export const OZON_OUTPUT_PATH = path.join(OUTPUT_DIR, 'ozon-stocks.xlsx');
-export const WB_OUTPUT_PATH = path.join(OUTPUT_DIR, 'wb-stocks.xlsx');
+export const OZON_OUTPUT_PATH = path.join(STORAGE_DIR, 'stores', 'ivf', 'output', 'ozon-stocks.xlsx');
+export const WB_OUTPUT_PATH = path.join(STORAGE_DIR, 'stores', 'ivf', 'output', 'wb-stocks.xlsx');

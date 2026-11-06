@@ -3,14 +3,10 @@ import {
   GALTEX_MATERIALS,
   MATERIAL_KEY_TO_THRESHOLD_KEY,
 } from '../constants';
-import {
-  MAPPING_PATH,
-  OZON_OUTPUT_PATH,
-  StockRow,
-  SupplierResult,
-  WB_OUTPUT_PATH,
-} from '../types';
-import { getOutputStatus, readConfig } from './configService';
+import { getStoreDefinition, type StoreId } from '../stores/registry';
+import { storePaths } from '../stores/storePaths';
+import { StockRow, SupplierResult } from '../types';
+import { getOutputStatus, readSettings, readStoreSettings } from './configService';
 import { parseArtdesignStocks } from './parsers/artdesign';
 import { parseGaltexStocks } from './parsers/galtex';
 import { parseLogosStocks } from './parsers/logos';
@@ -38,12 +34,14 @@ function aggregateSupplierStatus(slots: { status: string }[]): SupplierResult {
   return { status: 'error', message: 'Ошибка обработки' };
 }
 
-export async function runGeneration(files: UploadedFiles) {
-  if (!fs.existsSync(MAPPING_PATH)) {
-    throw new Error('Mapping-файл не загружен');
+export async function runGeneration(files: UploadedFiles, storeId: StoreId) {
+  const paths = storePaths(storeId);
+  if (!fs.existsSync(paths.mapping)) {
+    throw new Error(`Mapping-файл не загружен для кабинета ${getStoreDefinition(storeId).shortLabel}`);
   }
 
-  const config = readConfig();
+  const globalSettings = readSettings();
+  const storeSettings = readStoreSettings(storeId);
   const allStockRows: StockRow[] = [];
   const suppliers: Record<string, SupplierResult> = {};
 
@@ -60,10 +58,10 @@ export async function runGeneration(files: UploadedFiles) {
 
     try {
       const thresholdKey = MATERIAL_KEY_TO_THRESHOLD_KEY[material.key];
-      const thresholdConfig = config.thresholds[thresholdKey];
+      const thresholdConfig = storeSettings.thresholds[thresholdKey];
       const data = parseGaltexStocks(
         uploaded.buffer,
-        MAPPING_PATH,
+        paths.mapping,
         material.sheetName,
         thresholdConfig,
       );
@@ -99,15 +97,19 @@ export async function runGeneration(files: UploadedFiles) {
     suppliers.galtex = { status: 'skipped', message: 'Файл не загружен', galtexSlots };
   }
 
-  if (!config.texdesignEnabled) {
+  if (!globalSettings.texdesignEnabled) {
     suppliers.td = { status: 'skipped', message: 'Отключён' };
   } else {
-    const texdesignUrl = config.texdesignUrl?.trim();
+    const texdesignUrl = globalSettings.texdesignUrl?.trim();
     if (!texdesignUrl) {
       suppliers.td = { status: 'skipped', message: 'URL не задан' };
     } else {
       try {
-        const data = await parseTexdesignStocks(texdesignUrl, MAPPING_PATH, config.thresholds.td);
+        const data = await parseTexdesignStocks(
+          texdesignUrl,
+          paths.mapping,
+          storeSettings.thresholds.td,
+        );
         allStockRows.push(...data);
         suppliers.td = { status: 'success', count: data.length };
       } catch (error) {
@@ -136,8 +138,8 @@ export async function runGeneration(files: UploadedFiles) {
     try {
       const data = supplier.parse(
         uploaded.buffer,
-        MAPPING_PATH,
-        config.thresholds[supplier.thresholdKey],
+        paths.mapping,
+        storeSettings.thresholds[supplier.thresholdKey],
       );
       allStockRows.push(...data);
       suppliers[supplier.id] = { status: 'success', count: data.length };
@@ -152,12 +154,13 @@ export async function runGeneration(files: UploadedFiles) {
   const hasAnySuccess = Object.values(suppliers).some((s) => s.status === 'success');
 
   if (hasAnySuccess && allStockRows.length > 0) {
-    const ozonRows = toOzonRows(allStockRows);
+    const storeDef = getStoreDefinition(storeId);
+    const ozonRows = toOzonRows(allStockRows, storeDef.ozonStockWarehouseId);
     const wbRows = toWbRows(allStockRows);
-    writeOutputFiles(ozonRows, wbRows, OZON_OUTPUT_PATH, WB_OUTPUT_PATH);
+    writeOutputFiles(ozonRows, wbRows, paths.ozonOutput, paths.wbOutput);
   }
 
-  const outputStatus = getOutputStatus();
+  const outputStatus = getOutputStatus(storeId);
 
   return {
     suppliers,

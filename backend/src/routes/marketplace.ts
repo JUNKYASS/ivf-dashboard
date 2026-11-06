@@ -1,9 +1,10 @@
 import { Router } from 'express';
 import multer from 'multer';
+import { isStoreId, parseStoreId, STORES } from '../stores/registry';
 import {
-  getMarketplaceApiCredentials,
-  getMarketplaceApiPublicConfig,
-  updateMarketplaceApiConfig,
+  getStoreCredentials,
+  getStoreMarketplaceApiPublicConfig,
+  updateStoreMarketplaceApiConfig,
 } from '../services/marketplaceEnvService';
 import { fetchAndProcessOrders } from '../services/ordersService';
 import {
@@ -20,26 +21,77 @@ import {
   getReviewsCacheStatus,
 } from '../services/reviewsCacheService';
 import { getWbTitlesCacheStatus, syncWbTitlesCache } from '../services/wbTitlesCacheService';
-import { generateStickers, StickersError } from '../services/stickersService';
+import { generateStickers, StickersError, type StickersStoreTarget } from '../services/stickersService';
 import { parseStickersScope } from '../services/stickersShared';
 import {
   getWarehouseStockStatus,
   saveWarehouseStock,
 } from '../services/warehouseStockService';
+import { decodeUploadedFileName } from '../utils/uploadedFileName';
 
 const router = Router();
 const upload = multer({ storage: multer.memoryStorage() });
 
-router.get('/config/marketplace-api', (_req, res) => {
-  res.json({
-    ...getMarketplaceApiPublicConfig(),
-    wbTitlesCache: getWbTitlesCacheStatus(),
-    ozonProductCache: getOzonProductCacheStatus(),
-    ymProductCache: getYmProductCacheStatus(),
+function buildMarketplaceApiResponse() {
+  const stores = {} as Record<
+    string,
+    ReturnType<typeof getStoreMarketplaceApiPublicConfig> & {
+      wbTitlesCache: ReturnType<typeof getWbTitlesCacheStatus>;
+      ozonProductCache: ReturnType<typeof getOzonProductCacheStatus>;
+      ymProductCache: ReturnType<typeof getYmProductCacheStatus>;
+    }
+  >;
+
+  for (const store of STORES) {
+    stores[store.id] = {
+      ...getStoreMarketplaceApiPublicConfig(store.id),
+      wbTitlesCache: getWbTitlesCacheStatus(store.id),
+      ozonProductCache: getOzonProductCacheStatus(store.id),
+      ymProductCache: getYmProductCacheStatus(store.id),
+    };
+  }
+
+  return {
+    stores,
     reviewsCache: getReviewsCacheStatus(),
-  });
+  };
+}
+
+router.get('/config/marketplace-api', (_req, res) => {
+  res.json(buildMarketplaceApiResponse());
 });
 
+router.post('/config/stores/:storeId/marketplace-api', (req, res) => {
+  const storeId = String(req.params.storeId);
+  if (!isStoreId(storeId)) {
+    res.status(400).json({ error: 'Неизвестный кабинет' });
+    return;
+  }
+
+  const { ozonClientId, ozonApiKey, wbApiToken, ymApiToken, mpstatsToken } = req.body as {
+    ozonClientId?: string;
+    ozonApiKey?: string;
+    wbApiToken?: string;
+    ymApiToken?: string;
+    mpstatsToken?: string;
+  };
+
+  try {
+    updateStoreMarketplaceApiConfig(storeId, {
+      ozonClientId,
+      ozonApiKey,
+      wbApiToken,
+      ymApiToken,
+      mpstatsToken,
+    });
+    res.json(buildMarketplaceApiResponse());
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Ошибка сохранения API';
+    res.status(400).json({ error: message });
+  }
+});
+
+/** @deprecated */
 router.post('/config/marketplace-api', (req, res) => {
   const { ozonClientId, ozonApiKey, wbApiToken, ymApiToken, mpstatsToken } = req.body as {
     ozonClientId?: string;
@@ -49,61 +101,126 @@ router.post('/config/marketplace-api', (req, res) => {
     mpstatsToken?: string;
   };
 
-  const config = updateMarketplaceApiConfig({
+  updateStoreMarketplaceApiConfig('ivf', {
     ozonClientId,
     ozonApiKey,
     wbApiToken,
     ymApiToken,
     mpstatsToken,
   });
-  res.json({
-    ...config,
-    wbTitlesCache: getWbTitlesCacheStatus(),
-    ozonProductCache: getOzonProductCacheStatus(),
-    ymProductCache: getYmProductCacheStatus(),
-    reviewsCache: getReviewsCacheStatus(),
-  });
+  res.json(buildMarketplaceApiResponse());
 });
 
+router.post('/marketplace/stores/:storeId/wb-titles/sync', async (req, res, next) => {
+  const storeId = String(req.params.storeId);
+  if (!isStoreId(storeId)) {
+    res.status(400).json({ error: 'Неизвестный кабинет' });
+    return;
+  }
+
+  try {
+    const credentials = getStoreCredentials(storeId);
+    if (!credentials.wbApiToken) {
+      res.status(400).json({ error: 'Не настроен WB API token' });
+      return;
+    }
+
+    const status = await syncWbTitlesCache(credentials.wbApiToken, storeId);
+    res.json(status);
+  } catch (error) {
+    next(error);
+  }
+});
+
+/** @deprecated */
 router.post('/marketplace/wb-titles/sync', async (_req, res, next) => {
   try {
-    const credentials = getMarketplaceApiCredentials();
+    const credentials = getStoreCredentials('ivf');
     if (!credentials.wbApiToken) {
       res.status(400).json({ error: 'Не настроен WB_API_TOKEN' });
       return;
     }
-
-    const status = await syncWbTitlesCache(credentials.wbApiToken);
+    const status = await syncWbTitlesCache(credentials.wbApiToken, 'ivf');
     res.json(status);
   } catch (error) {
     next(error);
   }
 });
 
+router.post('/marketplace/stores/:storeId/ozon-products/sync', async (req, res, next) => {
+  const storeId = String(req.params.storeId);
+  if (!isStoreId(storeId)) {
+    res.status(400).json({ error: 'Неизвестный кабинет' });
+    return;
+  }
+
+  try {
+    const credentials = getStoreCredentials(storeId);
+    if (!credentials.ozonClientId || !credentials.ozonApiKey) {
+      res.status(400).json({ error: 'Не настроены Ozon API ключи' });
+      return;
+    }
+
+    const status = await syncOzonProductCache(
+      credentials.ozonClientId,
+      credentials.ozonApiKey,
+      storeId,
+    );
+    res.json(status);
+  } catch (error) {
+    next(error);
+  }
+});
+
+/** @deprecated */
 router.post('/marketplace/ozon-products/sync', async (_req, res, next) => {
   try {
-    const credentials = getMarketplaceApiCredentials();
+    const credentials = getStoreCredentials('ivf');
     if (!credentials.ozonClientId || !credentials.ozonApiKey) {
       res.status(400).json({ error: 'Не настроены OZON_CLIENT_ID / OZON_API_KEY' });
       return;
     }
-
-    const status = await syncOzonProductCache(credentials.ozonClientId, credentials.ozonApiKey);
+    const status = await syncOzonProductCache(
+      credentials.ozonClientId,
+      credentials.ozonApiKey,
+      'ivf',
+    );
     res.json(status);
   } catch (error) {
     next(error);
   }
 });
 
+router.post('/marketplace/stores/:storeId/ym-products/sync', async (req, res, next) => {
+  const storeId = String(req.params.storeId);
+  if (!isStoreId(storeId)) {
+    res.status(400).json({ error: 'Неизвестный кабинет' });
+    return;
+  }
+
+  try {
+    const credentials = getStoreCredentials(storeId);
+    if (!credentials.ymApiToken) {
+      res.status(400).json({ error: 'Не настроен YM API token' });
+      return;
+    }
+
+    const status = await syncYmProductCache(credentials.ymApiToken, storeId);
+    res.json(status);
+  } catch (error) {
+    next(error);
+  }
+});
+
+/** @deprecated */
 router.post('/marketplace/ym-products/sync', async (_req, res, next) => {
   try {
-    const credentials = getMarketplaceApiCredentials();
+    const credentials = getStoreCredentials('ivf');
     if (!credentials.ymApiToken) {
       res.status(400).json({ error: 'Не настроен YM_API_TOKEN' });
       return;
     }
-
-    const status = await syncYmProductCache(credentials.ymApiToken);
+    const status = await syncYmProductCache(credentials.ymApiToken, 'ivf');
     res.json(status);
   } catch (error) {
     next(error);
@@ -120,7 +237,7 @@ router.get('/marketplace/reviews/rating', async (req, res) => {
 
   if (marketplace === 'wb') {
     try {
-      const credentials = getMarketplaceApiCredentials();
+      const credentials = getStoreCredentials('ivf');
       const result = await fetchWbReviewRating(article, credentials.mpstatsToken);
       res.json(result);
     } catch (error) {
@@ -132,7 +249,7 @@ router.get('/marketplace/reviews/rating', async (req, res) => {
 
   if (marketplace === 'ozon') {
     try {
-      const credentials = getMarketplaceApiCredentials();
+      const credentials = getStoreCredentials('ivf');
       const result = await fetchOzonReviewRating(
         article,
         credentials.mpstatsToken,
@@ -161,7 +278,10 @@ router.post('/marketplace/warehouse-stock', upload.single('file'), (req, res) =>
   }
 
   try {
-    const result = saveWarehouseStock(req.file.buffer, req.file.originalname);
+    const result = saveWarehouseStock(
+      req.file.buffer,
+      decodeUploadedFileName(req.file.originalname),
+    );
     res.json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Ошибка обработки файла остатков';
@@ -174,13 +294,19 @@ router.post('/marketplace/orders/fetch', async (_req, res, next) => {
     const result = await fetchAndProcessOrders();
     res.json(result);
   } catch (error) {
-    if (error instanceof Error && error.message.includes('Mapping-файл не загружен')) {
+    if (error instanceof Error && error.message.includes('Mapping')) {
       res.status(400).json({ error: error.message });
       return;
     }
     next(error);
   }
 });
+
+function parseStickersStoreTarget(value: unknown): StickersStoreTarget {
+  if (value === 'all') return 'all';
+  const storeId = parseStoreId(value);
+  return storeId ?? 'ivf';
+}
 
 router.post('/marketplace/stickers/:marketplace', async (req, res, next) => {
   const marketplace = req.params.marketplace;
@@ -191,7 +317,8 @@ router.post('/marketplace/stickers/:marketplace', async (req, res, next) => {
 
   try {
     const scope = parseStickersScope(req.query.scope);
-    const result = await generateStickers(marketplace, { scope });
+    const storeId = parseStickersStoreTarget(req.query.storeId);
+    const result = await generateStickers(marketplace, { scope, storeId });
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `attachment; filename="${marketplace}-labels.pdf"`);
     res.setHeader('X-Stickers-Count', String(result.count));

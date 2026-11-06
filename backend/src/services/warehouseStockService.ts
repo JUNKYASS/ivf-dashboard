@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { STORAGE_DIR } from '../types';
 import { normalizeArticle } from './mappingLookupService';
+import { decodeUploadedFileName } from '../utils/uploadedFileName';
 import { readWorkbookBuffer, sheetToMatrix, stringToInt } from './parserUtils';
 
 export const WAREHOUSE_STOCK_PATH = path.join(STORAGE_DIR, 'warehouse-stock.xlsx');
@@ -99,7 +100,13 @@ export function getWarehouseStockStatus(): WarehouseStockStatus {
 
   const meta = readMeta();
   if (meta) {
-    return { exists: true, file: meta };
+    return {
+      exists: true,
+      file: {
+        ...meta,
+        originalFileName: decodeUploadedFileName(meta.originalFileName),
+      },
+    };
   }
 
   const index = buildWarehouseStockIndex();

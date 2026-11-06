@@ -3,8 +3,16 @@ import { api } from '../api/client';
 import { MappingBlock } from '../components/MappingBlock';
 import { MarketplaceApiBlock } from '../components/MarketplaceApiBlock';
 import { OrdersSettingsBlock } from '../components/OrdersSettingsBlock';
+import { StoreOrderCachesBlock } from '../components/StoreOrderCachesBlock';
 import { ThresholdsBlock } from '../components/ThresholdsBlock';
-import type { AppConfig, MarketplaceApiPublicConfig, WarehouseStockStatus } from '../types';
+import { CollapsibleSection } from '../components/CollapsibleSection';
+import { STORES } from '../stores/registry';
+import type {
+  AppConfig,
+  MarketplaceApiPublicConfig,
+  StoreId,
+  WarehouseStockStatus,
+} from '../types';
 import {
   readStoredWarehouseStockEnabled,
   readStoredWarehouseStockStatus,
@@ -19,8 +27,8 @@ export function SettingsPage() {
   const [warehouseStatus, setWarehouseStatus] = useState<WarehouseStockStatus | null>(
     readStoredWarehouseStockStatus,
   );
-  const [mappingFile, setMappingFile] = useState<File | null>(null);
-  const [mappingUploading, setMappingUploading] = useState(false);
+  const [mappingFiles, setMappingFiles] = useState<Partial<Record<StoreId, File | null>>>({});
+  const [mappingUploading, setMappingUploading] = useState<Partial<Record<StoreId, boolean>>>({});
   const [warehouseFile, setWarehouseFile] = useState<File | null>(null);
   const [warehouseUploading, setWarehouseUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -28,6 +36,8 @@ export function SettingsPage() {
   const loadConfig = useCallback(async () => {
     const data = await api.getConfig();
     setConfig(data);
+    setWarehouseStockEnabled(data.warehouseStockEnabled);
+    storeWarehouseStockEnabled(data.warehouseStockEnabled);
   }, []);
 
   const loadApiConfig = useCallback(async () => {
@@ -47,33 +57,45 @@ export function SettingsPage() {
     );
   }, [loadConfig, loadApiConfig, loadWarehouseStatus]);
 
-  const handleMappingFileChange = async (file: File | null) => {
-    setMappingFile(file);
+  const handleMappingFileChange = async (storeId: StoreId, file: File | null) => {
+    setMappingFiles((prev) => ({ ...prev, [storeId]: file }));
     if (!file) return;
 
-    setMappingUploading(true);
+    setMappingUploading((prev) => ({ ...prev, [storeId]: true }));
     setError(null);
 
     try {
-      const data = await api.uploadMapping(file);
+      const data = await api.uploadMapping(storeId, file);
       setConfig(data);
-      setMappingFile(null);
+      setMappingFiles((prev) => ({ ...prev, [storeId]: null }));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Ошибка загрузки mapping-файла');
-      setMappingFile(null);
+      setMappingFiles((prev) => ({ ...prev, [storeId]: null }));
     } finally {
-      setMappingUploading(false);
+      setMappingUploading((prev) => ({ ...prev, [storeId]: false }));
     }
   };
 
-  const handleThresholdSave = async (key: string, threshold: number, remain: number) => {
-    const data = await api.saveThreshold(key, threshold, remain);
+  const handleThresholdSave = async (storeId: StoreId, key: string, threshold: number, remain: number) => {
+    const data = await api.saveThreshold(storeId, key, threshold, remain);
     setConfig(data);
   };
 
   const handleWarehouseStockEnabledChange = (enabled: boolean) => {
+    if (!config) return;
+
+    const previousEnabled = config.warehouseStockEnabled;
     setWarehouseStockEnabled(enabled);
     storeWarehouseStockEnabled(enabled);
+
+    void api.saveWarehouseStockEnabled(enabled).then(
+      (data) => setConfig(data),
+      () => {
+        setWarehouseStockEnabled(previousEnabled);
+        storeWarehouseStockEnabled(previousEnabled);
+        setError('Не удалось сохранить настройку склада');
+      },
+    );
   };
 
   const handleWarehouseFileChange = async (file: File | null) => {
@@ -110,25 +132,7 @@ export function SettingsPage() {
     <div>
       <h1 className="page-title">Настройки</h1>
 
-      <MappingBlock
-        mappingFile={config.mappingFile}
-        hasMapping={config.hasMapping}
-        file={mappingFile}
-        uploading={mappingUploading}
-        onFileChange={(file) => void handleMappingFileChange(file)}
-      />
-
-      <ThresholdsBlock
-        thresholds={config.thresholds}
-        galtexThreshold={config.galtexThreshold}
-        onSave={handleThresholdSave}
-      />
-
-      <MarketplaceApiBlock config={apiConfig} onConfigChange={setApiConfig} />
-
       <OrdersSettingsBlock
-        config={apiConfig}
-        onConfigChange={setApiConfig}
         warehouseStockEnabled={warehouseStockEnabled}
         onWarehouseStockEnabledChange={handleWarehouseStockEnabledChange}
         warehouseStatus={warehouseStatus}
@@ -136,6 +140,48 @@ export function SettingsPage() {
         warehouseUploading={warehouseUploading}
         onWarehouseFileChange={(file) => void handleWarehouseFileChange(file)}
       />
+
+      {STORES.map((store) => {
+        const storeConfig = config.stores[store.id];
+        const storeApi = apiConfig.stores[store.id];
+
+        return (
+          <CollapsibleSection
+            key={store.id}
+            title={store.name}
+            summary={store.settingsDescription}
+            defaultOpen={store.id === 'ivf'}
+          >
+            <MappingBlock
+              mappingFile={storeConfig.mappingFile}
+              hasMapping={storeConfig.hasMapping}
+              file={mappingFiles[store.id] ?? null}
+              uploading={mappingUploading[store.id] ?? false}
+              onFileChange={(file) => void handleMappingFileChange(store.id, file)}
+            />
+
+            <ThresholdsBlock
+              thresholds={storeConfig.thresholds}
+              galtexThreshold={storeConfig.galtexThreshold}
+              onSave={(key, threshold, remain) =>
+                handleThresholdSave(store.id, key, threshold, remain)
+              }
+            />
+
+            <MarketplaceApiBlock
+              storeId={store.id}
+              config={storeApi}
+              onConfigChange={setApiConfig}
+            />
+
+            <StoreOrderCachesBlock
+              storeId={store.id}
+              config={storeApi}
+              onConfigChange={setApiConfig}
+            />
+          </CollapsibleSection>
+        );
+      })}
 
       {error && <p className="error-banner">{error}</p>}
     </div>

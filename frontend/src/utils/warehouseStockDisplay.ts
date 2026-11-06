@@ -40,17 +40,17 @@ export function getWarehouseStockMetaLine(status: WarehouseStockStatus | null): 
 
 export function readStoredWarehouseStockEnabled(): boolean {
   try {
-    const raw = sessionStorage.getItem(ENABLED_KEY);
-    if (raw === null) return true;
+    const raw = localStorage.getItem(ENABLED_KEY);
+    if (raw === null) return false;
     return raw === 'true';
   } catch {
-    return true;
+    return false;
   }
 }
 
 export function storeWarehouseStockEnabled(enabled: boolean): void {
   try {
-    sessionStorage.setItem(ENABLED_KEY, String(enabled));
+    localStorage.setItem(ENABLED_KEY, String(enabled));
     window.dispatchEvent(new Event(WAREHOUSE_STOCK_ENABLED_CHANGE_EVENT));
   } catch {
     // ignore storage errors

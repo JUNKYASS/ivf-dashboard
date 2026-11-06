@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { WB_API_BASE_URL } from '../constants';
+import { getStoreDefinition, type StoreId } from '../stores/registry';
 import {
   appendPngSource,
   createLabelsDocument,
@@ -79,10 +80,11 @@ export type WbStickersResult = {
 
 export async function generateWbStickers(
   apiToken: string,
+  storeId: StoreId,
   scope: StickersScope = 'all',
 ): Promise<WbStickersResult> {
   try {
-    return await generateWbStickersUnsafe(apiToken, scope);
+    return await generateWbStickersUnsafe(apiToken, storeId, scope);
   } catch (error) {
     if (error instanceof StickersError) throw error;
     throw new StickersError(formatWbError(error));
@@ -91,8 +93,10 @@ export async function generateWbStickers(
 
 async function generateWbStickersUnsafe(
   apiToken: string,
+  storeId: StoreId,
   scope: StickersScope,
 ): Promise<WbStickersResult> {
+  const bandLineStyle = getStoreDefinition(storeId).labelBandLineStyle;
   const orders = await listRecentOrders(apiToken);
   if (orders.length === 0) {
     throw new StickersError('Нет заказов WB за последние 30 дней');
@@ -110,6 +114,7 @@ async function generateWbStickersUnsafe(
   }
 
   pruneMarketplace(
+    storeId,
     'wb',
     confirmOrders.map((order) => String(order.id)),
   );
@@ -118,6 +123,7 @@ async function generateWbStickersUnsafe(
   if (scope === 'unprinted') {
     const unprintedIds = new Set(
       filterUnprinted(
+        storeId,
         'wb',
         confirmOrders.map((order) => String(order.id)),
       ),
@@ -140,13 +146,21 @@ async function generateWbStickersUnsafe(
     firstBatch = false;
 
     try {
-      await appendStickerBatch(doc, font, apiToken, batch, skipped, printedIds);
+      await appendStickerBatch(doc, font, apiToken, batch, skipped, printedIds, bandLineStyle);
     } catch (error) {
       console.error('WB stickers batch failed, retrying singles:', axiosErrorMessage(error));
       for (const order of batch) {
         await sleep(STICKERS_BATCH_PAUSE_MS);
         try {
-          await appendStickerBatch(doc, font, apiToken, [order], skipped, printedIds);
+          await appendStickerBatch(
+            doc,
+            font,
+            apiToken,
+            [order],
+            skipped,
+            printedIds,
+            bandLineStyle,
+          );
         } catch (singleError) {
           console.error(`WB sticker skipped ${order.id}:`, axiosErrorMessage(singleError));
           skipped.push(String(order.id));
@@ -174,6 +188,7 @@ async function appendStickerBatch(
   batch: WbOrderLabel[],
   skipped: string[],
   printedIds: string[],
+  bandLineStyle: import('./labelPdfService').LabelBandLineStyle,
 ): Promise<void> {
   const stickers = await fetchStickers(
     apiToken,
@@ -192,7 +207,13 @@ async function appendStickerBatch(
       skipped.push(String(order.id));
       continue;
     }
-    await appendPngSource(doc, font, new Uint8Array(Buffer.from(file, 'base64')), order.caption);
+    await appendPngSource(
+      doc,
+      font,
+      new Uint8Array(Buffer.from(file, 'base64')),
+      order.caption,
+      bandLineStyle,
+    );
     printedIds.push(String(order.id));
   }
 }

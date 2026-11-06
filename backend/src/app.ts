@@ -8,6 +8,12 @@ import configRouter from './routes/config';
 import marketplaceRouter from './routes/marketplace';
 import { initStorage } from './services/configService';
 
+function isBasicAuthEnabled(): boolean {
+  if (process.env.AUTH_DISABLED === '1' || process.env.AUTH_DISABLED === 'true') return false;
+  if (process.env.AUTH_ENABLED === '1' || process.env.AUTH_ENABLED === 'true') return true;
+  return process.env.NODE_ENV === 'production';
+}
+
 export function createApp() {
   initStorage();
 
@@ -18,7 +24,9 @@ export function createApp() {
     }),
   );
   app.use(express.json());
-  // app.use(createAuthMiddleware());
+  if (isBasicAuthEnabled()) {
+    app.use(createAuthMiddleware());
+  }
 
   app.use('/api', configRouter);
   app.use('/api', apiRouter);

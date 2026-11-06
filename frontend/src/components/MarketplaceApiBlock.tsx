@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { api } from '../api/client';
-import type { MarketplaceApiPublicConfig } from '../types';
+import type { MarketplaceApiPublicConfig, MarketplaceApiStoreSlice, StoreId } from '../types';
 import { CollapsibleSection } from './CollapsibleSection';
+import { getStoreDefinition } from '../stores/registry';
 
 type Props = {
-  config: MarketplaceApiPublicConfig | null;
+  storeId: StoreId;
+  config: MarketplaceApiStoreSlice | null;
   onConfigChange: (config: MarketplaceApiPublicConfig) => void;
 };
 
-export function MarketplaceApiBlock({ config, onConfigChange }: Props) {
+export function MarketplaceApiBlock({ storeId, config, onConfigChange }: Props) {
   const [ozonClientId, setOzonClientId] = useState('');
   const [ozonApiKey, setOzonApiKey] = useState('');
   const [wbApiToken, setWbApiToken] = useState('');
@@ -17,12 +19,14 @@ export function MarketplaceApiBlock({ config, onConfigChange }: Props) {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
+  const mpstatsEditable = config?.mpstats.editable ?? storeId === 'ivf';
+
   const configuredCount = [
     config?.ozon.clientIdConfigured,
     config?.ozon.apiKeyConfigured,
     config?.wb.apiTokenConfigured,
     config?.ym.apiTokenConfigured,
-    config?.mpstats.apiTokenConfigured,
+    mpstatsEditable ? config?.mpstats.apiTokenConfigured : false,
   ].filter(Boolean).length;
 
   const handleSave = async () => {
@@ -31,12 +35,12 @@ export function MarketplaceApiBlock({ config, onConfigChange }: Props) {
     setSaving(true);
     setSaved(false);
     try {
-      const data = await api.saveMarketplaceApiConfig({
+      const data = await api.saveMarketplaceApiConfig(storeId, {
         ozonClientId: ozonClientId || undefined,
         ozonApiKey: ozonApiKey || undefined,
         wbApiToken: wbApiToken || undefined,
         ymApiToken: ymApiToken || undefined,
-        mpstatsToken: mpstatsToken || undefined,
+        mpstatsToken: mpstatsEditable ? mpstatsToken || undefined : undefined,
       });
       setOzonClientId('');
       setOzonApiKey('');
@@ -54,9 +58,9 @@ export function MarketplaceApiBlock({ config, onConfigChange }: Props) {
     <CollapsibleSection title="API маркетплейсов" summary={`Ключи: ${configuredCount}/5`}>
       <div className="marketplace-api-grid">
         <div className="field">
-          <label htmlFor="ozon-client-id">Ozon Client-Id</label>
+          <label htmlFor={`ozon-client-id-${storeId}`}>Ozon Client-Id</label>
           <input
-            id="ozon-client-id"
+            id={`ozon-client-id-${storeId}`}
             className="clay-input"
             type="password"
             autoComplete="off"
@@ -70,9 +74,9 @@ export function MarketplaceApiBlock({ config, onConfigChange }: Props) {
           />
         </div>
         <div className="field">
-          <label htmlFor="ozon-api-key">Ozon Api-Key</label>
+          <label htmlFor={`ozon-api-key-${storeId}`}>Ozon Api-Key</label>
           <input
-            id="ozon-api-key"
+            id={`ozon-api-key-${storeId}`}
             className="clay-input"
             type="password"
             autoComplete="off"
@@ -86,9 +90,9 @@ export function MarketplaceApiBlock({ config, onConfigChange }: Props) {
           />
         </div>
         <div className="field">
-          <label htmlFor="wb-api-token">WB API Token</label>
+          <label htmlFor={`wb-api-token-${storeId}`}>WB API Token</label>
           <input
-            id="wb-api-token"
+            id={`wb-api-token-${storeId}`}
             className="clay-input"
             type="password"
             autoComplete="off"
@@ -102,9 +106,9 @@ export function MarketplaceApiBlock({ config, onConfigChange }: Props) {
           />
         </div>
         <div className="field">
-          <label htmlFor="ym-api-token">Яндекс Маркет API Token</label>
+          <label htmlFor={`ym-api-token-${storeId}`}>Яндекс Маркет API Token</label>
           <input
-            id="ym-api-token"
+            id={`ym-api-token-${storeId}`}
             className="clay-input"
             type="password"
             autoComplete="off"
@@ -118,20 +122,26 @@ export function MarketplaceApiBlock({ config, onConfigChange }: Props) {
           />
         </div>
         <div className="field">
-          <label htmlFor="mpstats-api-token">MPSTATS Token</label>
+          <label htmlFor={`mpstats-api-token-${storeId}`}>MPSTATS Token</label>
           <input
-            id="mpstats-api-token"
+            id={`mpstats-api-token-${storeId}`}
             className="clay-input"
             type="password"
             autoComplete="off"
+            disabled={!mpstatsEditable}
             placeholder={
-              config?.mpstats.apiTokenConfigured
-                ? `Сохранён (${config.mpstats.apiTokenMask})`
-                : 'Введите токен MPSTATS'
+              !mpstatsEditable
+                ? 'Только для IVANOVOFABRIC'
+                : config?.mpstats.apiTokenConfigured
+                  ? `Сохранён (${config.mpstats.apiTokenMask})`
+                  : 'Введите токен MPSTATS'
             }
             value={mpstatsToken}
             onChange={(e) => setMpstatsToken(e.target.value)}
           />
+          {!mpstatsEditable && (
+            <p className="section-hint">MPSTATS токен редактируется в кабинете IVANOVOFABRIC</p>
+          )}
         </div>
       </div>
 
@@ -144,7 +154,7 @@ export function MarketplaceApiBlock({ config, onConfigChange }: Props) {
           }
           onClick={() => void handleSave()}
         >
-          {saving ? 'Сохранение...' : 'Сохранить ключи'}
+          {saving ? 'Сохранение...' : `Сохранить ключи ${getStoreDefinition(storeId).shortLabel}`}
         </button>
         {saved && <span className="save-hint">Ключи сохранены в .env</span>}
       </div>

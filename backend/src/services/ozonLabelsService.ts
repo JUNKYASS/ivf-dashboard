@@ -1,5 +1,6 @@
 import { listOzonFbsPostings } from './ozonPostingFbsListService';
 import { fetchOzonPackageLabelPdf } from './ozonPackageLabelService';
+import { getStoreDefinition, type StoreId } from '../stores/registry';
 import {
   appendPdfSource,
   createLabelsDocument,
@@ -30,14 +31,17 @@ export type OzonStickersResult = {
 export async function generateOzonStickers(
   clientId: string,
   apiKey: string,
+  storeId: StoreId,
   scope: StickersScope = 'all',
 ): Promise<OzonStickersResult> {
+  const bandLineStyle = getStoreDefinition(storeId).labelBandLineStyle;
   const allPostings = await listAwaitingDeliverPostings(clientId, apiKey);
   if (allPostings.length === 0) {
     throw new StickersError('Нет отправлений Ozon в статусе «Готово к отгрузке»');
   }
 
   pruneMarketplace(
+    storeId,
     'ozon',
     allPostings.map((posting) => posting.postingNumber),
   );
@@ -46,6 +50,7 @@ export async function generateOzonStickers(
   if (scope === 'unprinted') {
     const unprintedIds = new Set(
       filterUnprinted(
+        storeId,
         'ozon',
         allPostings.map((posting) => posting.postingNumber),
       ),
@@ -74,6 +79,7 @@ export async function generateOzonStickers(
         font,
         pdfBytes,
         batch.map((item) => item.caption),
+        bandLineStyle,
       );
       printedIds.push(...batch.map((item) => item.postingNumber));
     } catch (error) {
@@ -83,7 +89,7 @@ export async function generateOzonStickers(
           const pdfBytes = await fetchPackageLabelPdfWithRetry(clientId, apiKey, [
             posting.postingNumber,
           ]);
-          await appendPdfSource(doc, font, pdfBytes, [posting.caption]);
+          await appendPdfSource(doc, font, pdfBytes, [posting.caption], bandLineStyle);
           printedIds.push(posting.postingNumber);
         } catch (singleError) {
           console.error(

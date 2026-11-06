@@ -4,6 +4,7 @@ import type {
   MarketplaceApiPublicConfig,
   OrdersFetchResponse,
   OzonProductCacheStatus,
+  StoreId,
   YmProductCacheStatus,
   ReviewRatingLookupResult,
   ReviewsCacheStatus,
@@ -24,10 +25,10 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
 export const api = {
   getConfig: () => request<AppConfig>('/api/config'),
 
-  uploadMapping: (file: File) => {
+  uploadMapping: (storeId: StoreId, file: File) => {
     const form = new FormData();
     form.append('file', file);
-    return request<AppConfig>('/api/config/mapping', { method: 'POST', body: form });
+    return request<AppConfig>(`/api/config/stores/${storeId}/mapping`, { method: 'POST', body: form });
   },
 
   saveTexdesignUrl: (url: string) =>
@@ -44,28 +45,38 @@ export const api = {
       body: JSON.stringify({ enabled }),
     }),
 
-  saveThreshold: (key: string, threshold: number, remain: number) =>
-    request<AppConfig>('/api/config/thresholds', {
+  saveWarehouseStockEnabled: (enabled: boolean) =>
+    request<AppConfig>('/api/config/warehouse-stock-enabled', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled }),
+    }),
+
+  saveThreshold: (storeId: StoreId, key: string, threshold: number, remain: number) =>
+    request<AppConfig>(`/api/config/stores/${storeId}/thresholds`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ key, threshold, remain }),
     }),
 
-  generate: (formData: FormData) =>
-    request<GenerateResponse>('/api/generate', { method: 'POST', body: formData }),
+  generate: (storeId: StoreId, formData: FormData) =>
+    request<GenerateResponse>(`/api/generate?storeId=${storeId}`, { method: 'POST', body: formData }),
 
-  downloadUrl: (type: 'ozon' | 'wb') => `/api/download/${type}`,
+  downloadUrl: (storeId: StoreId, type: 'ozon' | 'wb') => `/api/download/${storeId}/${type}`,
 
   getMarketplaceApiConfig: () => request<MarketplaceApiPublicConfig>('/api/config/marketplace-api'),
 
-  saveMarketplaceApiConfig: (payload: {
-    ozonClientId?: string;
-    ozonApiKey?: string;
-    wbApiToken?: string;
-    ymApiToken?: string;
-    mpstatsToken?: string;
-  }) =>
-    request<MarketplaceApiPublicConfig>('/api/config/marketplace-api', {
+  saveMarketplaceApiConfig: (
+    storeId: StoreId,
+    payload: {
+      ozonClientId?: string;
+      ozonApiKey?: string;
+      wbApiToken?: string;
+      ymApiToken?: string;
+      mpstatsToken?: string;
+    },
+  ) =>
+    request<MarketplaceApiPublicConfig>(`/api/config/stores/${storeId}/marketplace-api`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -88,18 +99,18 @@ export const api = {
     });
   },
 
-  syncWbTitlesCache: () =>
-    request<WbTitlesCacheStatus>('/api/marketplace/wb-titles/sync', {
+  syncWbTitlesCache: (storeId: StoreId) =>
+    request<WbTitlesCacheStatus>(`/api/marketplace/stores/${storeId}/wb-titles/sync`, {
       method: 'POST',
     }),
 
-  syncOzonProductCache: () =>
-    request<OzonProductCacheStatus>('/api/marketplace/ozon-products/sync', {
+  syncOzonProductCache: (storeId: StoreId) =>
+    request<OzonProductCacheStatus>(`/api/marketplace/stores/${storeId}/ozon-products/sync`, {
       method: 'POST',
     }),
 
-  syncYmProductCache: () =>
-    request<YmProductCacheStatus>('/api/marketplace/ym-products/sync', {
+  syncYmProductCache: (storeId: StoreId) =>
+    request<YmProductCacheStatus>(`/api/marketplace/stores/${storeId}/ym-products/sync`, {
       method: 'POST',
     }),
 
@@ -112,12 +123,15 @@ export const api = {
 
   generateStickers: async (
     marketplace: 'ozon' | 'wb' | 'ym',
-    options: { scope?: 'all' | 'unprinted' } = {},
+    options: { scope?: 'all' | 'unprinted'; storeId?: StoreId | 'all' } = {},
   ) => {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 180_000);
     const scope = options.scope ?? 'all';
-    const query = scope === 'unprinted' ? '?scope=unprinted' : '';
+    const params = new URLSearchParams();
+    if (scope === 'unprinted') params.set('scope', 'unprinted');
+    if (options.storeId) params.set('storeId', options.storeId);
+    const query = params.toString() ? `?${params.toString()}` : '';
 
     try {
       const response = await fetch(`/api/marketplace/stickers/${marketplace}${query}`, {
@@ -134,7 +148,10 @@ export const api = {
       const skippedRaw = response.headers.get('X-Stickers-Skipped') ?? '';
       const skipped = skippedRaw ? skippedRaw.split(',').filter(Boolean) : [];
       const objectUrl = URL.createObjectURL(blob);
-      triggerDownload(objectUrl, buildStickersFilename(marketplace, scope));
+      triggerDownload(
+        objectUrl,
+        buildStickersFilename(marketplace, scope, options.storeId ?? 'ivf'),
+      );
       URL.revokeObjectURL(objectUrl);
       return { count, skipped };
     } finally {
@@ -146,12 +163,14 @@ export const api = {
 export function buildStickersFilename(
   marketplace: 'ozon' | 'wb' | 'ym',
   scope: 'all' | 'unprinted' = 'all',
+  storeId: StoreId | 'all' = 'ivf',
 ): string {
   const now = new Date();
   const pad = (value: number) => String(value).padStart(2, '0');
   const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}`;
   const scopePart = scope === 'unprinted' ? '-unprinted' : '';
-  return `${marketplace}-labels${scopePart}-${stamp}.pdf`;
+  const storePart = storeId === 'all' ? '-all-stores' : `-${storeId}`;
+  return `${marketplace}-labels${storePart}${scopePart}-${stamp}.pdf`;
 }
 
 export function triggerDownload(url: string, filename: string) {

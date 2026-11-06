@@ -4,14 +4,18 @@ import {
   DEFAULT_TEXDESIGN_URL,
   GALTEX_THRESHOLD_KEYS,
 } from '../constants';
+import { STORES, type StoreId } from '../stores/registry';
+import { storePaths } from '../stores/storePaths';
 import {
-  AppConfig,
-  CONFIG_PATH,
-  MAPPING_PATH,
-  OUTPUT_DIR,
-  STORAGE_DIR,
-  ThresholdValue,
-} from '../types';
+  migrateLegacyStorageLayout,
+  migrateSettingsV1ToV2,
+  readSettingsFileRaw,
+  isSettingsV2,
+  type SettingsFileV2,
+  type StoreSettingsSlice,
+  seedTkMappingFromIvf,
+} from './storageMigrationService';
+import { CONFIG_PATH, STORAGE_DIR, ThresholdValue } from '../types';
 
 const BACKEND_ROOT = path.resolve(__dirname, '..', '..');
 
@@ -30,116 +34,202 @@ const DEFAULT_THRESHOLDS: Record<string, ThresholdValue> = {
   tt: { threshold: 250, remain: 10 },
 };
 
-function ensureDirs(): void {
-  fs.mkdirSync(STORAGE_DIR, { recursive: true });
-  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  fs.mkdirSync(path.dirname(CONFIG_PATH), { recursive: true });
-}
-
-function seedMappingFromRoot(): void {
-  if (fs.existsSync(MAPPING_PATH)) return;
-
-  const rootMapping = path.resolve(BACKEND_ROOT, '..', 'mapping.xlsx');
-  if (!fs.existsSync(rootMapping)) return;
-
-  fs.copyFileSync(rootMapping, MAPPING_PATH);
-}
-
-function createDefaultConfig(): AppConfig {
+function defaultStoreSlice(): StoreSettingsSlice {
   return {
-    texdesignUrl: DEFAULT_TEXDESIGN_URL,
-    texdesignEnabled: true,
     thresholds: { ...DEFAULT_THRESHOLDS },
-    mappingFile: fs.existsSync(MAPPING_PATH)
-      ? {
-          storedFileName: 'mapping.xlsx',
-          originalFileName: 'mapping.xlsx',
-          uploadedAt: new Date().toISOString(),
-        }
-      : null,
+    mappingFile: null,
   };
 }
 
-export function initStorage(): void {
-  ensureDirs();
-  seedMappingFromRoot();
-
-  if (!fs.existsSync(CONFIG_PATH)) {
-    fs.writeFileSync(CONFIG_PATH, JSON.stringify(createDefaultConfig(), null, 2), 'utf-8');
-  }
-}
-
-export function readConfig(): AppConfig {
-  initStorage();
-  const raw = fs.readFileSync(CONFIG_PATH, 'utf-8');
-  const config = JSON.parse(raw) as AppConfig;
-
+function createDefaultSettingsV2(): SettingsFileV2 {
   return {
-    ...createDefaultConfig(),
-    ...config,
-    thresholds: {
-      ...DEFAULT_THRESHOLDS,
-      ...config.thresholds,
+    version: 2,
+    texdesignUrl: DEFAULT_TEXDESIGN_URL,
+    texdesignEnabled: true,
+    warehouseStockEnabled: false,
+    stores: {
+      ivf: defaultStoreSlice(),
+      tk: defaultStoreSlice(),
     },
   };
 }
 
-export function writeConfig(config: AppConfig): void {
+function mergeThresholds(partial: Record<string, ThresholdValue> | undefined): Record<string, ThresholdValue> {
+  return {
+    ...DEFAULT_THRESHOLDS,
+    ...partial,
+  };
+}
+
+function normalizeSettings(raw: unknown): SettingsFileV2 {
+  if (isSettingsV2(raw)) {
+    return {
+      ...createDefaultSettingsV2(),
+      ...raw,
+      stores: {
+        ivf: {
+          ...defaultStoreSlice(),
+          ...raw.stores.ivf,
+          thresholds: mergeThresholds(raw.stores.ivf?.thresholds),
+        },
+        tk: {
+          ...defaultStoreSlice(),
+          ...raw.stores.tk,
+          thresholds: mergeThresholds(raw.stores.tk?.thresholds),
+        },
+      },
+    };
+  }
+
+  const legacy = raw as Partial<SettingsFileV2 & { thresholds?: Record<string, ThresholdValue> }>;
+  if (legacy && typeof legacy === 'object' && legacy.thresholds) {
+    return migrateSettingsV1ToV2({
+      texdesignUrl: legacy.texdesignUrl ?? DEFAULT_TEXDESIGN_URL,
+      texdesignEnabled: legacy.texdesignEnabled ?? true,
+      warehouseStockEnabled: legacy.warehouseStockEnabled ?? false,
+      thresholds: mergeThresholds(legacy.thresholds),
+      mappingFile: (legacy as { mappingFile?: StoreSettingsSlice['mappingFile'] }).mappingFile ?? null,
+    });
+  }
+
+  return createDefaultSettingsV2();
+}
+
+function ensureDirs(): void {
+  fs.mkdirSync(STORAGE_DIR, { recursive: true });
+  fs.mkdirSync(path.dirname(CONFIG_PATH), { recursive: true });
+  for (const store of STORES) {
+    fs.mkdirSync(storePaths(store.id).outputDir, { recursive: true });
+  }
+}
+
+function seedMappingFromRoot(storeId: StoreId): void {
+  const mappingPath = storePaths(storeId).mapping;
+  if (fs.existsSync(mappingPath)) return;
+
+  const rootMapping = path.resolve(BACKEND_ROOT, '..', 'mapping.xlsx');
+  if (!fs.existsSync(rootMapping)) return;
+
+  fs.mkdirSync(path.dirname(mappingPath), { recursive: true });
+  fs.copyFileSync(rootMapping, mappingPath);
+}
+
+export function initStorage(): void {
   ensureDirs();
-  fs.writeFileSync(CONFIG_PATH, JSON.stringify(config, null, 2), 'utf-8');
+  migrateLegacyStorageLayout();
+
+  for (const store of STORES) {
+    if (store.id === 'ivf') {
+      seedMappingFromRoot('ivf');
+    }
+  }
+  seedTkMappingFromIvf();
+
+  const raw = readSettingsFileRaw();
+  if (!raw) {
+    const settings = createDefaultSettingsV2();
+    const ivfMapping = storePaths('ivf').mapping;
+    if (fs.existsSync(ivfMapping)) {
+      settings.stores.ivf.mappingFile = {
+        storedFileName: 'mapping.xlsx',
+        originalFileName: 'mapping.xlsx',
+        uploadedAt: new Date().toISOString(),
+      };
+    }
+    if (fs.existsSync(storePaths('tk').mapping)) {
+      settings.stores.tk.mappingFile = {
+        storedFileName: 'mapping.xlsx',
+        originalFileName: 'mapping.xlsx (из IVF + префикс 2)',
+        uploadedAt: new Date().toISOString(),
+      };
+    }
+    fs.writeFileSync(CONFIG_PATH, JSON.stringify(settings, null, 2), 'utf-8');
+    return;
+  }
+
+  if (!isSettingsV2(raw)) {
+    const migrated = normalizeSettings(raw);
+    fs.writeFileSync(CONFIG_PATH, JSON.stringify(migrated, null, 2), 'utf-8');
+  }
 }
 
-export function updateTexdesignUrl(url: string): AppConfig {
-  const config = readConfig();
-  config.texdesignUrl = url;
-  writeConfig(config);
-  return config;
+export function readSettings(): SettingsFileV2 {
+  initStorage();
+  const raw = readSettingsFileRaw();
+  return normalizeSettings(raw ?? createDefaultSettingsV2());
 }
 
-export function updateTexdesignEnabled(enabled: boolean): AppConfig {
-  const config = readConfig();
-  config.texdesignEnabled = enabled;
-  writeConfig(config);
-  return config;
+export function writeSettings(settings: SettingsFileV2): void {
+  ensureDirs();
+  fs.writeFileSync(CONFIG_PATH, JSON.stringify(settings, null, 2), 'utf-8');
 }
 
-export function updateThreshold(key: string, value: ThresholdValue): AppConfig {
-  const config = readConfig();
+export function readStoreSettings(storeId: StoreId): StoreSettingsSlice {
+  return readSettings().stores[storeId];
+}
+
+export function updateTexdesignUrl(url: string): SettingsFileV2 {
+  const settings = readSettings();
+  settings.texdesignUrl = url;
+  writeSettings(settings);
+  return settings;
+}
+
+export function updateTexdesignEnabled(enabled: boolean): SettingsFileV2 {
+  const settings = readSettings();
+  settings.texdesignEnabled = enabled;
+  writeSettings(settings);
+  return settings;
+}
+
+export function updateWarehouseStockEnabled(enabled: boolean): SettingsFileV2 {
+  const settings = readSettings();
+  settings.warehouseStockEnabled = enabled;
+  writeSettings(settings);
+  return settings;
+}
+
+export function updateStoreThreshold(
+  storeId: StoreId,
+  key: string,
+  value: ThresholdValue,
+): SettingsFileV2 {
+  const settings = readSettings();
+  const slice = settings.stores[storeId];
 
   if (key === 'galtex') {
     for (const galtexKey of GALTEX_THRESHOLD_KEYS) {
-      config.thresholds[galtexKey] = { ...value };
+      slice.thresholds[galtexKey] = { ...value };
     }
   } else {
-    config.thresholds[key] = { ...value };
+    slice.thresholds[key] = { ...value };
   }
 
-  writeConfig(config);
-  return config;
+  writeSettings(settings);
+  return settings;
 }
 
-export function updateMappingMeta(originalFileName: string): AppConfig {
-  const config = readConfig();
-  config.mappingFile = {
+export function updateStoreMappingMeta(storeId: StoreId, originalFileName: string): SettingsFileV2 {
+  const settings = readSettings();
+  settings.stores[storeId].mappingFile = {
     storedFileName: 'mapping.xlsx',
     originalFileName,
     uploadedAt: new Date().toISOString(),
   };
-  writeConfig(config);
-  return config;
+  writeSettings(settings);
+  return settings;
 }
 
-export function getOutputStatus() {
-  const ozonPath = path.join(OUTPUT_DIR, 'ozon-stocks.xlsx');
-  const wbPath = path.join(OUTPUT_DIR, 'wb-stocks.xlsx');
-  const hasOzon = fs.existsSync(ozonPath);
-  const hasWb = fs.existsSync(wbPath);
+export function getOutputStatus(storeId: StoreId) {
+  const paths = storePaths(storeId);
+  const hasOzon = fs.existsSync(paths.ozonOutput);
+  const hasWb = fs.existsSync(paths.wbOutput);
 
   let outputGeneratedAt: string | null = null;
   if (hasOzon) {
-    outputGeneratedAt = fs.statSync(ozonPath).mtime.toISOString();
+    outputGeneratedAt = fs.statSync(paths.ozonOutput).mtime.toISOString();
   } else if (hasWb) {
-    outputGeneratedAt = fs.statSync(wbPath).mtime.toISOString();
+    outputGeneratedAt = fs.statSync(paths.wbOutput).mtime.toISOString();
   }
 
   return {
@@ -148,17 +238,80 @@ export function getOutputStatus() {
   };
 }
 
-export function getPublicConfig(config: AppConfig) {
-  const firstGaltex = config.thresholds[GALTEX_THRESHOLD_KEYS[0]];
-  const outputStatus = getOutputStatus();
+export type PublicStoreConfig = {
+  thresholds: Record<string, ThresholdValue>;
+  galtexThreshold: ThresholdValue;
+  mappingFile: StoreSettingsSlice['mappingFile'];
+  hasMapping: boolean;
+  hasOutput: { ozon: boolean; wb: boolean };
+  outputGeneratedAt: string | null;
+};
+
+export function getPublicStoreConfig(storeId: StoreId): PublicStoreConfig {
+  const settings = readSettings();
+  const slice = settings.stores[storeId];
+  const firstGaltex = slice.thresholds[GALTEX_THRESHOLD_KEYS[0]];
+  const outputStatus = getOutputStatus(storeId);
+  const mappingPath = storePaths(storeId).mapping;
 
   return {
-    texdesignUrl: config.texdesignUrl,
-    texdesignEnabled: config.texdesignEnabled,
-    thresholds: config.thresholds,
+    thresholds: slice.thresholds,
     galtexThreshold: firstGaltex,
-    mappingFile: config.mappingFile,
-    hasMapping: fs.existsSync(MAPPING_PATH),
+    mappingFile: slice.mappingFile,
+    hasMapping: fs.existsSync(mappingPath),
     ...outputStatus,
+  };
+}
+
+export type PublicAppConfig = {
+  texdesignUrl: string;
+  texdesignEnabled: boolean;
+  warehouseStockEnabled: boolean;
+  stores: Record<StoreId, PublicStoreConfig>;
+};
+
+export function getPublicAppConfig(): PublicAppConfig {
+  const settings = readSettings();
+  const stores = {} as Record<StoreId, PublicStoreConfig>;
+  for (const store of STORES) {
+    stores[store.id] = getPublicStoreConfig(store.id);
+  }
+
+  return {
+    texdesignUrl: settings.texdesignUrl,
+    texdesignEnabled: settings.texdesignEnabled,
+    warehouseStockEnabled: settings.warehouseStockEnabled,
+    stores,
+  };
+}
+
+/** @deprecated use readSettings / readStoreSettings */
+export function readConfig() {
+  const settings = readSettings();
+  const ivf = settings.stores.ivf;
+  return {
+    texdesignUrl: settings.texdesignUrl,
+    texdesignEnabled: settings.texdesignEnabled,
+    warehouseStockEnabled: settings.warehouseStockEnabled,
+    thresholds: ivf.thresholds,
+    mappingFile: ivf.mappingFile,
+  };
+}
+
+/** @deprecated use getPublicAppConfig */
+export function getPublicConfig(_legacy?: unknown) {
+  const app = getPublicAppConfig();
+  const ivf = app.stores.ivf;
+  return {
+    texdesignUrl: app.texdesignUrl,
+    texdesignEnabled: app.texdesignEnabled,
+    warehouseStockEnabled: app.warehouseStockEnabled,
+    thresholds: ivf.thresholds,
+    galtexThreshold: ivf.galtexThreshold,
+    mappingFile: ivf.mappingFile,
+    hasMapping: ivf.hasMapping,
+    hasOutput: ivf.hasOutput,
+    outputGeneratedAt: ivf.outputGeneratedAt,
+    stores: app.stores,
   };
 }

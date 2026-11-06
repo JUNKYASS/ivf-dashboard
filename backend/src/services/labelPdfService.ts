@@ -22,6 +22,8 @@ export const FONT_SIZE_MIN = 4.5;
 export const MAX_LINES = 2;
 export const HAIRLINE_PT = 0.4;
 
+export type LabelBandLineStyle = 'solid' | 'dashed';
+
 export type CaptionItem = {
   article: string;
   quantity: number;
@@ -122,8 +124,9 @@ export async function appendPdfSource(
   font: PDFFont,
   sourcePdfBytes: Uint8Array,
   captions: string[],
+  bandLineStyle: LabelBandLineStyle = 'solid',
 ): Promise<void> {
-  await appendPdfSourceInternal(doc, font, sourcePdfBytes, captions);
+  await appendPdfSourceInternal(doc, font, sourcePdfBytes, captions, bandLineStyle);
 }
 
 /** YM A9: portrait 40×58, оригинальная ориентация PDF, артикул слева вертикально. */
@@ -132,6 +135,7 @@ export async function appendYmPdfSource(
   font: PDFFont,
   sourcePdfBytes: Uint8Array,
   captions: string[],
+  bandLineStyle: LabelBandLineStyle = 'solid',
 ): Promise<void> {
   const source = await PDFDocument.load(sourcePdfBytes);
   const sourcePages = source.getPages();
@@ -151,7 +155,7 @@ export async function appendYmPdfSource(
       YM_LABEL_HEIGHT_PT,
     );
     page.drawPage(embedded, box);
-    drawArticleSideBand(page, font, pageCaptions[i] ?? '', YM_LABEL_HEIGHT_PT);
+    drawArticleSideBand(page, font, pageCaptions[i] ?? '', YM_LABEL_HEIGHT_PT, bandLineStyle);
   }
 }
 
@@ -160,6 +164,7 @@ async function appendPdfSourceInternal(
   font: PDFFont,
   sourcePdfBytes: Uint8Array,
   captions: string[],
+  bandLineStyle: LabelBandLineStyle,
 ): Promise<void> {
   const source = await PDFDocument.load(sourcePdfBytes);
   const sourcePages = source.getPages();
@@ -175,7 +180,7 @@ async function appendPdfSourceInternal(
     drawContained(page, embedded.width, embedded.height, (box) => {
       page.drawPage(embedded, box);
     });
-    drawArticleBand(page, font, pageCaptions[i] ?? '');
+    drawArticleBand(page, font, pageCaptions[i] ?? '', bandLineStyle);
   }
 }
 
@@ -184,13 +189,14 @@ export async function appendPngSource(
   font: PDFFont,
   pngBytes: Uint8Array,
   caption: string,
+  bandLineStyle: LabelBandLineStyle = 'solid',
 ): Promise<void> {
   const image = await doc.embedPng(pngBytes);
   const page = doc.addPage([LABEL_WIDTH_PT, LABEL_HEIGHT_PT]);
   drawContained(page, image.width, image.height, (box) => {
     page.drawImage(image, box);
   });
-  drawArticleBand(page, font, caption);
+  drawArticleBand(page, font, caption, bandLineStyle);
 }
 
 function tokenizeCaption(caption: string): string[] {
@@ -301,7 +307,56 @@ function drawContained(
   draw(contain(origW, origH));
 }
 
-function drawArticleBand(page: PDFPage, font: PDFFont, caption: string): void {
+function drawBandSeparator(
+  page: PDFPage,
+  start: { x: number; y: number },
+  end: { x: number; y: number },
+  lineStyle: LabelBandLineStyle,
+): void {
+  if (lineStyle === 'solid') {
+    page.drawLine({
+      start,
+      end,
+      thickness: HAIRLINE_PT,
+      color: rgb(0, 0, 0),
+    });
+    return;
+  }
+
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  const length = Math.hypot(dx, dy);
+  if (length <= 0) return;
+
+  const dash = 1.2 * MM;
+  const gap = 0.8 * MM;
+  const ux = dx / length;
+  const uy = dy / length;
+  let traveled = 0;
+  let draw = true;
+
+  while (traveled < length) {
+    const segment = draw ? dash : gap;
+    const next = Math.min(traveled + segment, length);
+    if (draw) {
+      page.drawLine({
+        start: { x: start.x + ux * traveled, y: start.y + uy * traveled },
+        end: { x: start.x + ux * next, y: start.y + uy * next },
+        thickness: HAIRLINE_PT,
+        color: rgb(0, 0, 0),
+      });
+    }
+    traveled = next;
+    draw = !draw;
+  }
+}
+
+function drawArticleBand(
+  page: PDFPage,
+  font: PDFFont,
+  caption: string,
+  lineStyle: LabelBandLineStyle,
+): void {
   page.drawRectangle({
     x: 0,
     y: 0,
@@ -310,12 +365,12 @@ function drawArticleBand(page: PDFPage, font: PDFFont, caption: string): void {
     color: rgb(1, 1, 1),
   });
 
-  page.drawLine({
-    start: { x: 0, y: BAND_HEIGHT_PT },
-    end: { x: LABEL_WIDTH_PT, y: BAND_HEIGHT_PT },
-    thickness: HAIRLINE_PT,
-    color: rgb(0, 0, 0),
-  });
+  drawBandSeparator(
+    page,
+    { x: 0, y: BAND_HEIGHT_PT },
+    { x: LABEL_WIDTH_PT, y: BAND_HEIGHT_PT },
+    lineStyle,
+  );
 
   const maxWidth = LABEL_WIDTH_PT - 2 * BAND_PAD_X_PT;
   const { size, lines } = fitCaption(caption, font, maxWidth);
@@ -342,6 +397,7 @@ function drawArticleSideBand(
   font: PDFFont,
   caption: string,
   pageHeight: number,
+  lineStyle: LabelBandLineStyle,
 ): void {
   const bandW = BAND_HEIGHT_PT;
 
@@ -353,12 +409,12 @@ function drawArticleSideBand(
     color: rgb(1, 1, 1),
   });
 
-  page.drawLine({
-    start: { x: bandW, y: 0 },
-    end: { x: bandW, y: pageHeight },
-    thickness: HAIRLINE_PT,
-    color: rgb(0, 0, 0),
-  });
+  drawBandSeparator(
+    page,
+    { x: bandW, y: 0 },
+    { x: bandW, y: pageHeight },
+    lineStyle,
+  );
 
   const maxAlongHeight = pageHeight - 2 * BAND_PAD_X_PT;
   const { size, lines } = fitCaption(caption, font, maxAlongHeight);

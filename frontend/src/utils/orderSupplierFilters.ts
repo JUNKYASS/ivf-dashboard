@@ -1,3 +1,4 @@
+import type { CabinetFilter } from './storeCabinetFilter';
 import type { FabricSaleType, OrderGroup, OrderRow } from '../types';
 
 export type FabricSupplierFilter = {
@@ -43,21 +44,48 @@ export function buildSyntheticFilterGroup(options: {
   };
 }
 
+export function filterGroupsByCabinet(groups: OrderGroup[], cabinetFilter: CabinetFilter): OrderGroup[] {
+  if (!cabinetFilter) return groups;
+
+  return groups
+    .map((group) => {
+      const rows = group.rows.filter((row) => row.storeId === cabinetFilter);
+      const totalQuantity = rows.reduce((sum, row) => sum + row.quantity, 0);
+      return {
+        ...group,
+        rows,
+        positionCount: rows.length,
+        totalQuantity,
+      };
+    })
+    .filter((group) => group.rows.length > 0);
+}
+
 export function resolveFilteredOrdersView(
   groups: OrderGroup[],
+  cabinetFilter: CabinetFilter,
   supplierFilter: string | null,
   fabricTypeFilter: FabricSaleType | null,
-): { kind: 'all' } | { kind: 'group'; group: OrderGroup } | { kind: 'empty'; message: string } {
+):
+  | { kind: 'all'; groups: OrderGroup[] }
+  | { kind: 'group'; group: OrderGroup }
+  | { kind: 'empty'; message: string } {
+  const scopedGroups = filterGroupsByCabinet(groups, cabinetFilter);
+
   const supplierMeta = supplierFilter
     ? FABRIC_SUPPLIER_FILTERS.find((item) => item.key === supplierFilter)
     : undefined;
 
+  if (scopedGroups.length === 0) {
+    return { kind: 'empty', message: 'Нет заказов для выбранного кабинета' };
+  }
+
   if (!supplierFilter && !fabricTypeFilter) {
-    return { kind: 'all' };
+    return { kind: 'all', groups: scopedGroups };
   }
 
   if (supplierFilter && !fabricTypeFilter) {
-    const group = findGroupByKey(groups, supplierFilter);
+    const group = findGroupByKey(scopedGroups, supplierFilter);
     if (!group) {
       return {
         kind: 'empty',
@@ -68,7 +96,9 @@ export function resolveFilteredOrdersView(
   }
 
   if (!supplierFilter && fabricTypeFilter) {
-    const rows = groups.flatMap((group) => filterRowsByFabricSaleType(group.rows, fabricTypeFilter));
+    const rows = scopedGroups.flatMap((group) =>
+      filterRowsByFabricSaleType(group.rows, fabricTypeFilter),
+    );
     if (rows.length === 0) {
       return {
         kind: 'empty',
@@ -87,7 +117,7 @@ export function resolveFilteredOrdersView(
   }
 
   // supplier + fabric
-  const source = findGroupByKey(groups, supplierFilter!);
+  const source = findGroupByKey(scopedGroups, supplierFilter!);
   if (!source) {
     return {
       kind: 'empty',

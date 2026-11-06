@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
+import { CollapsibleSection } from '../components/CollapsibleSection';
+import { STORES } from '../stores/registry';
+import type { StoreId } from '../types';
 
 type Marketplace = 'ozon' | 'wb' | 'ym';
 type StickersScope = 'all' | 'unprinted';
-type LoadingKey = `${Marketplace}-${StickersScope}` | null;
+type LoadingKey = string | null;
 
 const MARKETPLACE_LABELS: Record<Marketplace, string> = {
   ozon: 'Ozon',
@@ -12,24 +15,33 @@ const MARKETPLACE_LABELS: Record<Marketplace, string> = {
   ym: 'Яндекс Маркет',
 };
 
+const MARKETPLACES: Marketplace[] = ['ozon', 'wb', 'ym'];
+
+const CABINET_SUMMARY = MARKETPLACES.map((m) => MARKETPLACE_LABELS[m]).join(' · ');
+
 export function StickersPage() {
   const [loading, setLoading] = useState<LoadingKey>(null);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
 
-  const handleGenerate = async (marketplace: Marketplace, scope: StickersScope) => {
-    const loadingKey: LoadingKey = `${marketplace}-${scope}`;
+  const handleGenerate = async (
+    marketplace: Marketplace,
+    scope: StickersScope,
+    storeId: StoreId | 'all',
+  ) => {
+    const loadingKey = `${storeId}-${marketplace}-${scope}`;
     setLoading(loadingKey);
     setError(null);
     setStatus(null);
 
     try {
-      const result = await api.generateStickers(marketplace, { scope });
+      const result = await api.generateStickers(marketplace, { scope, storeId });
       const scopePart = scope === 'unprinted' ? ' (нераспечатанные)' : '';
+      const storeLabel = storeId === 'all' ? 'все кабинеты' : storeId.toUpperCase();
       const skippedPart =
         result.skipped.length > 0 ? ` · пропущено ${result.skipped.length}` : '';
       setStatus(
-        `Скачано ${result.count} этикеток ${MARKETPLACE_LABELS[marketplace]}${scopePart}${skippedPart}`,
+        `Скачано ${result.count} этикеток ${MARKETPLACE_LABELS[marketplace]} · ${storeLabel}${scopePart}${skippedPart}`,
       );
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Ошибка генерации этикеток';
@@ -41,56 +53,59 @@ export function StickersPage() {
     }
   };
 
-  const renderMarketplaceBlock = (marketplace: Marketplace) => {
-    const label = MARKETPLACE_LABELS[marketplace];
+  const renderActions = (marketplace: Marketplace, storeId: StoreId | 'all') => (
+    <section key={`${storeId}-${marketplace}`} className="stickers-marketplace-block">
+      <h3 className="stickers-marketplace-subtitle">{MARKETPLACE_LABELS[marketplace]}</h3>
+      <div className="stickers-actions">
+        <button
+          type="button"
+          className="clay-btn"
+          disabled={loading !== null}
+          onClick={() => void handleGenerate(marketplace, 'all', storeId)}
+        >
+          {loading === `${storeId}-${marketplace}-all` ? 'Формирование...' : 'Все этикетки'}
+        </button>
+        <button
+          type="button"
+          className="clay-btn clay-btn-secondary"
+          disabled={loading !== null}
+          onClick={() => void handleGenerate(marketplace, 'unprinted', storeId)}
+        >
+          {loading === `${storeId}-${marketplace}-unprinted`
+            ? 'Формирование...'
+            : 'Нераспечатанные'}
+        </button>
+      </div>
+    </section>
+  );
 
-    return (
-      <section key={marketplace} className="stickers-marketplace-block">
-        <h2 className="stickers-marketplace-title">{label}</h2>
-        <div className="stickers-actions">
-          <button
-            type="button"
-            className="clay-btn"
-            disabled={loading !== null}
-            onClick={() => void handleGenerate(marketplace, 'all')}
-          >
-            {loading === `${marketplace}-all` ? 'Формирование...' : 'Все этикетки'}
-          </button>
-          <button
-            type="button"
-            className="clay-btn clay-btn-secondary"
-            disabled={loading !== null}
-            onClick={() => void handleGenerate(marketplace, 'unprinted')}
-          >
-            {loading === `${marketplace}-unprinted`
-              ? 'Формирование...'
-              : 'Нераспечатанные'}
-          </button>
-        </div>
-      </section>
-    );
-  };
+  const renderCabinetContent = (storeId: StoreId | 'all') =>
+    MARKETPLACES.map((marketplace) => renderActions(marketplace, storeId));
 
   return (
     <div>
       <h1 className="page-title">Генерация стикеров</h1>
 
-      <section className="section clay-card stickers-card">
-        {renderMarketplaceBlock('ozon')}
-        <hr className="stickers-marketplace-divider" />
-        {renderMarketplaceBlock('wb')}
-        <hr className="stickers-marketplace-divider" />
-        {renderMarketplaceBlock('ym')}
+      <CollapsibleSection title="IVANOVOFABRIC + ТВОЙКРОЙ" summary={CABINET_SUMMARY} defaultOpen>
+        {renderCabinetContent('all')}
+      </CollapsibleSection>
 
-        <p className="stickers-hint">
-          Ozon — FBS «Готово к отгрузке». WB — «на сборке». Яндекс Маркет — FBS:
-          PROCESSING/STARTED и PROCESSING/READY_TO_SHIP (до DELIVERY). Ключи API задаются в{' '}
-          <Link to="/settings">Настройках</Link>. Печать 58×40 мм, масштаб 100%, без
-          вписывания в страницу. В кабинете Ozon лучше сразу выбрать формат этикетки 58×40.
-          Нераспечатанные — этикетки, которые ещё не скачивали из этого приложения; скачивание
-          в кабинете маркетплейса не учитывается.
-        </p>
-      </section>
+      {STORES.map((store) => (
+        <CollapsibleSection
+          key={store.id}
+          title={store.name}
+          summary={CABINET_SUMMARY}
+          defaultOpen={false}
+        >
+          {renderCabinetContent(store.id)}
+        </CollapsibleSection>
+      ))}
+
+      <p className="stickers-hint">
+        ТК: пунктирная линия над логотипом; IVF: сплoshная. Ключи API — в{' '}
+        <Link to="/settings">Настройках</Link>. Нераспечатанные учитывают только скачивания из
+        этого приложения, отдельно по каждому кабинету.
+      </p>
 
       {error && <p className="error-banner">{error}</p>}
       {status && <p className="marketplace-status marketplace-status-success">{status}</p>}

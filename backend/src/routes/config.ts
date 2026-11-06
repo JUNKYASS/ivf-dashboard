@@ -2,35 +2,57 @@ import { Router } from 'express';
 import fs from 'fs';
 import multer from 'multer';
 import path from 'path';
+import { isStoreId } from '../stores/registry';
+import { storePaths } from '../stores/storePaths';
 import {
-  getPublicConfig,
-  readConfig,
-  updateMappingMeta,
+  getPublicAppConfig,
+  readSettings,
+  updateStoreMappingMeta,
+  updateStoreThreshold,
   updateTexdesignUrl,
   updateTexdesignEnabled,
-  updateThreshold,
+  updateWarehouseStockEnabled,
 } from '../services/configService';
-import { MAPPING_PATH } from '../types';
+import { decodeUploadedFileName } from '../utils/uploadedFileName';
 
 const upload = multer({ storage: multer.memoryStorage() });
 
 const router = Router();
 
 router.get('/config', (_req, res) => {
-  const config = readConfig();
-  res.json(getPublicConfig(config));
+  res.json(getPublicAppConfig());
 });
 
-router.post('/config/mapping', upload.single('file'), (req, res) => {
+router.post('/config/stores/:storeId/mapping', upload.single('file'), (req, res) => {
+  const storeId = String(req.params.storeId);
+  if (!isStoreId(storeId)) {
+    res.status(400).json({ error: 'Неизвестный кабинет' });
+    return;
+  }
   if (!req.file) {
     res.status(400).json({ error: 'Файл не передан' });
     return;
   }
 
-  fs.mkdirSync(path.dirname(MAPPING_PATH), { recursive: true });
-  fs.writeFileSync(MAPPING_PATH, req.file.buffer);
-  const config = updateMappingMeta(req.file.originalname);
-  res.json(getPublicConfig(config));
+  const mappingPath = storePaths(storeId).mapping;
+  fs.mkdirSync(path.dirname(mappingPath), { recursive: true });
+  fs.writeFileSync(mappingPath, req.file.buffer);
+  updateStoreMappingMeta(storeId, decodeUploadedFileName(req.file.originalname));
+  res.json(getPublicAppConfig());
+});
+
+/** @deprecated */
+router.post('/config/mapping', upload.single('file'), (req, res) => {
+  req.params.storeId = 'ivf';
+  if (!req.file) {
+    res.status(400).json({ error: 'Файл не передан' });
+    return;
+  }
+  const mappingPath = storePaths('ivf').mapping;
+  fs.mkdirSync(path.dirname(mappingPath), { recursive: true });
+  fs.writeFileSync(mappingPath, req.file.buffer);
+  updateStoreMappingMeta('ivf', decodeUploadedFileName(req.file.originalname));
+  res.json(getPublicAppConfig());
 });
 
 router.post('/config/texdesign-url', (req, res) => {
@@ -39,8 +61,8 @@ router.post('/config/texdesign-url', (req, res) => {
     res.status(400).json({ error: 'URL обязателен' });
     return;
   }
-  const config = updateTexdesignUrl(url.trim());
-  res.json(getPublicConfig(config));
+  updateTexdesignUrl(url.trim());
+  res.json(getPublicAppConfig());
 });
 
 router.post('/config/texdesign-enabled', (req, res) => {
@@ -49,11 +71,27 @@ router.post('/config/texdesign-enabled', (req, res) => {
     res.status(400).json({ error: 'enabled обязателен' });
     return;
   }
-  const config = updateTexdesignEnabled(enabled);
-  res.json(getPublicConfig(config));
+  updateTexdesignEnabled(enabled);
+  res.json(getPublicAppConfig());
 });
 
-router.post('/config/thresholds', (req, res) => {
+router.post('/config/warehouse-stock-enabled', (req, res) => {
+  const { enabled } = req.body as { enabled?: boolean };
+  if (typeof enabled !== 'boolean') {
+    res.status(400).json({ error: 'enabled обязателен' });
+    return;
+  }
+  updateWarehouseStockEnabled(enabled);
+  res.json(getPublicAppConfig());
+});
+
+router.post('/config/stores/:storeId/thresholds', (req, res) => {
+  const storeId = String(req.params.storeId);
+  if (!isStoreId(storeId)) {
+    res.status(400).json({ error: 'Неизвестный кабинет' });
+    return;
+  }
+
   const { key, threshold, remain } = req.body as {
     key?: string;
     threshold?: number;
@@ -70,8 +108,25 @@ router.post('/config/thresholds', (req, res) => {
     return;
   }
 
-  const config = updateThreshold(key, { threshold: Number(threshold), remain: Number(remain) });
-  res.json(getPublicConfig(config));
+  updateStoreThreshold(storeId, key, { threshold: Number(threshold), remain: Number(remain) });
+  res.json(getPublicAppConfig());
+});
+
+/** @deprecated */
+router.post('/config/thresholds', (req, res) => {
+  const { key, threshold, remain } = req.body as {
+    key?: string;
+    threshold?: number;
+    remain?: number;
+  };
+
+  if (!key || threshold === undefined || remain === undefined) {
+    res.status(400).json({ error: 'key, threshold и remain обязательны' });
+    return;
+  }
+
+  updateStoreThreshold('ivf', key, { threshold: Number(threshold), remain: Number(remain) });
+  res.json(getPublicAppConfig());
 });
 
 export default router;

@@ -2,7 +2,8 @@ import { api } from '../api/client';
 import { GaltexCard } from '../components/GaltexCard';
 import { SupplierCard } from '../components/SupplierCard';
 import { TexdesignCard } from '../components/TexdesignCard';
-import type { AppConfig, GenerateResponse, SupplierResult } from '../types';
+import { STORES } from '../stores/registry';
+import type { AppConfig, GenerateResponse, StoreId, SupplierResult } from '../types';
 import { FILE_SUPPLIERS, GALTEX_MATERIALS } from '../types';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -11,10 +12,8 @@ export function ParserPage() {
   const [texdesignUrl, setTexdesignUrl] = useState('');
   const [texdesignEnabled, setTexdesignEnabled] = useState(true);
   const [files, setFiles] = useState<Record<string, File | null>>({});
-  const [generating, setGenerating] = useState(false);
+  const [generatingStore, setGeneratingStore] = useState<StoreId | null>(null);
   const [results, setResults] = useState<Record<string, SupplierResult>>({});
-  const [hasOutput, setHasOutput] = useState({ ozon: false, wb: false });
-  const [outputGeneratedAt, setOutputGeneratedAt] = useState<string | null>(null);
   const [downloadPanelShimmer, setDownloadPanelShimmer] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -28,8 +27,6 @@ export function ParserPage() {
     setConfig(data);
     setTexdesignUrl(data.texdesignUrl);
     setTexdesignEnabled(data.texdesignEnabled);
-    setHasOutput(data.hasOutput);
-    setOutputGeneratedAt(data.outputGeneratedAt);
   }, []);
 
   useEffect(() => {
@@ -63,8 +60,8 @@ export function ParserPage() {
     });
   };
 
-  const handleGenerate = async () => {
-    setGenerating(true);
+  const handleGenerate = async (storeId: StoreId) => {
+    setGeneratingStore(storeId);
     setError(null);
     setResults({});
 
@@ -93,26 +90,33 @@ export function ParserPage() {
         if (file) formData.append(supplier.fileKey, file);
       }
 
-      const response: GenerateResponse = await api.generate(formData);
+      const response: GenerateResponse = await api.generate(storeId, formData);
       setResults(response.suppliers);
 
-      // if (response.files.ozon) {
-      //   setHasOutput({ ozon: true, wb: Boolean(response.files.wb) });
-      //   triggerDownload(api.downloadUrl('ozon'), 'ozon-stocks.xlsx');
-      //   if (response.files.wb) {
-      //     setTimeout(() => triggerDownload(api.downloadUrl('wb'), 'wb-stocks.xlsx'), 400);
-      //   }
-      // }
+      setConfig((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          stores: {
+            ...prev.stores,
+            [storeId]: {
+              ...prev.stores[storeId],
+              hasOutput: response.hasOutput,
+              outputGeneratedAt: response.outputGeneratedAt,
+            },
+          },
+        };
+      });
 
-      if (response.files.ozon) {
-        setHasOutput(response.hasOutput);
-        setOutputGeneratedAt(response.outputGeneratedAt);
+      await loadConfig();
+
+      if (response.hasOutput.ozon || response.hasOutput.wb) {
         triggerDownloadPanelShimmer();
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Ошибка генерации');
     } finally {
-      setGenerating(false);
+      setGeneratingStore(null);
     }
   };
 
@@ -132,7 +136,7 @@ export function ParserPage() {
       <GaltexCard
         files={files}
         result={results.galtex}
-        generating={generating}
+        generating={generatingStore !== null}
         onFileChange={handleFileChange}
       />
 
@@ -144,7 +148,7 @@ export function ParserPage() {
             fileKey={supplier.fileKey}
             file={files[supplier.fileKey] ?? null}
             result={results[supplier.id]}
-            generating={generating}
+            generating={generatingStore !== null}
             onFileChange={handleFileChange}
           />
         ))}
@@ -153,7 +157,7 @@ export function ParserPage() {
           url={texdesignUrl}
           enabled={texdesignEnabled}
           result={results.td}
-          generating={generating}
+          generating={generatingStore !== null}
           onUrlChange={setTexdesignUrl}
           onUrlBlur={() => void handleTexdesignUrlBlur()}
           onEnabledChange={(enabled) => void handleTexdesignEnabledChange(enabled)}
@@ -161,50 +165,68 @@ export function ParserPage() {
       </div>
 
       <section className="section clay-card generate-block">
-        <button
-          type="button"
-          className={`clay-btn generate-block-btn${generating ? ' is-loading' : ''}`}
-          onClick={() => void handleGenerate()}
-          disabled={generating}
-        >
-          {generating ? (
-            <>
-              <span className="spinner" aria-hidden />
-              <span>Генерация...</span>
-            </>
-          ) : (
-            'Сгенерировать файлы остатков'
-          )}
-        </button>
+        <div className="generate-block-actions">
+          {STORES.map((store) => (
+            <button
+              key={store.id}
+              type="button"
+              className={`clay-btn generate-block-btn${generatingStore === store.id ? ' is-loading' : ''}`}
+              onClick={() => void handleGenerate(store.id)}
+              disabled={generatingStore !== null}
+            >
+              {generatingStore === store.id ? (
+                <>
+                  <span className="spinner" aria-hidden />
+                  <span>Генерация {store.shortLabel}...</span>
+                </>
+              ) : (
+                `Сгенерировать ${store.shortLabel}`
+              )}
+            </button>
+          ))}
+        </div>
 
-        {(hasOutput.ozon || hasOutput.wb) && (
-          <div
-            className={`output-download-panel${downloadPanelShimmer ? ' is-shimmering' : ''}`}
-            onAnimationEnd={(event) => {
-              if (event.animationName === 'output-download-shine') {
-                setDownloadPanelShimmer(false);
-              }
-            }}
-          >
-            <p className="output-download-meta">
-              {outputGeneratedAt
-                ? `Последняя генерация: ${new Date(outputGeneratedAt).toLocaleString('ru-RU')}`
-                : 'Файлы остатков доступны для скачивания'}
-            </p>
-            <div className="output-download-actions">
-              {hasOutput.ozon && (
-                <a className="clay-btn clay-btn-secondary output-download-btn" href={api.downloadUrl('ozon')}>
-                  Ozon · ozon-stocks.xlsx
-                </a>
-              )}
-              {hasOutput.wb && (
-                <a className="clay-btn clay-btn-secondary output-download-btn" href={api.downloadUrl('wb')}>
-                  WB · wb-stocks.xlsx
-                </a>
-              )}
+        {STORES.map((store) => {
+          const storeOutput = config.stores[store.id];
+          if (!storeOutput.hasOutput.ozon && !storeOutput.hasOutput.wb) return null;
+
+          return (
+            <div
+              key={store.id}
+              className={`output-download-panel${downloadPanelShimmer ? ' is-shimmering' : ''}`}
+              onAnimationEnd={(event) => {
+                if (event.animationName === 'output-download-shine') {
+                  setDownloadPanelShimmer(false);
+                }
+              }}
+            >
+              <p className="output-download-meta">
+                {store.name}
+                {storeOutput.outputGeneratedAt
+                  ? ` · ${new Date(storeOutput.outputGeneratedAt).toLocaleString('ru-RU')}`
+                  : ''}
+              </p>
+              <div className="output-download-actions">
+                {storeOutput.hasOutput.ozon && (
+                  <a
+                    className="clay-btn clay-btn-secondary output-download-btn"
+                    href={api.downloadUrl(store.id, 'ozon')}
+                  >
+                    {store.shortLabel} Ozon
+                  </a>
+                )}
+                {storeOutput.hasOutput.wb && (
+                  <a
+                    className="clay-btn clay-btn-secondary output-download-btn"
+                    href={api.downloadUrl(store.id, 'wb')}
+                  >
+                    {store.shortLabel} WB
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })}
 
         {error && <span className="text-error">{error}</span>}
       </section>

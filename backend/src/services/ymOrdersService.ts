@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { YM_API_BASE_URL } from '../constants';
-import type { RawOrderLine } from '../types';
+import type { MarketplaceOrderLine } from '../types';
 import { buildYmFbsOrdersListRequestBody, isYmFbsAssemblyEligible } from './ymOrderFilter';
 import { fetchFbsCampaignContext, ymHeaders } from './ymApiUtils';
 import { lookupYmProductImage } from './ymProductCacheService';
@@ -45,9 +45,9 @@ async function fetchYmOrderPage(
   return response.data ?? {};
 }
 
-export async function fetchYmOrders(apiToken: string): Promise<RawOrderLine[]> {
+export async function fetchYmOrders(apiToken: string): Promise<MarketplaceOrderLine[]> {
   const { businessId, campaignIds } = await fetchFbsCampaignContext(apiToken);
-  const lines: RawOrderLine[] = [];
+  const lines: MarketplaceOrderLine[] = [];
   let pageToken: string | undefined;
 
   do {

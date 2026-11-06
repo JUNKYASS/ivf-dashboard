@@ -59,7 +59,9 @@ ivf-dashboard/
 
 | Переменная | Описание |
 |------------|----------|
-| `AUTH_USER` / `AUTH_PASSWORD` | Basic auth (сейчас middleware закомментирован) |
+| `AUTH_USER` / `AUTH_PASSWORD` | Basic auth (по умолчанию только при `NODE_ENV=production`; в dev выкл.) |
+| `AUTH_ENABLED=1` | Включить basic auth и в dev |
+| `AUTH_DISABLED=1` | Выключить basic auth даже в production |
 | `PORT` | Порт backend (3000) |
 | `NODE_ENV` | `production` — отдача статики фронта |
 

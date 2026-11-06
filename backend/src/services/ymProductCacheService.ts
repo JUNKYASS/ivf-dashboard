@@ -2,7 +2,8 @@ import axios from 'axios';
 import fs from 'fs';
 import path from 'path';
 import { YM_API_BASE_URL } from '../constants';
-import { STORAGE_DIR, YM_PRODUCT_CACHE_PATH } from '../types';
+import type { StoreId } from '../stores/registry';
+import { storePaths } from '../stores/storePaths';
 import { fetchYmBusinessId, ymHeaders } from './ymApiUtils';
 import { normalizeArticle } from './mappingLookupService';
 
@@ -36,7 +37,7 @@ const MIN_REQUEST_INTERVAL_MS = 650;
 const MAX_PAGES = 500;
 
 let lastRequestAt = 0;
-let memoryCache: YmProductCacheFile | null = null;
+const memoryCacheByStore = new Map<StoreId, YmProductCacheFile>();
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -61,36 +62,38 @@ export function pickYmImageUrl(pictures: string[] | null | undefined): string | 
   return first?.trim() || null;
 }
 
-function readCacheFromDisk(): YmProductCacheFile {
-  if (!fs.existsSync(YM_PRODUCT_CACHE_PATH)) {
+function readCacheFromDisk(storeId: StoreId): YmProductCacheFile {
+  const filePath = storePaths(storeId).ymProductCache;
+  if (!fs.existsSync(filePath)) {
     return emptyCache();
   }
 
   try {
-    const raw = fs.readFileSync(YM_PRODUCT_CACHE_PATH, 'utf-8');
+    const raw = fs.readFileSync(filePath, 'utf-8');
     return normalizeCache(JSON.parse(raw) as Partial<YmProductCacheFile>);
   } catch {
     return emptyCache();
   }
 }
 
-function writeCacheToDisk(cache: YmProductCacheFile): void {
-  fs.mkdirSync(STORAGE_DIR, { recursive: true });
-  const tempPath = path.join(STORAGE_DIR, 'ym-product-cache.tmp.json');
+function writeCacheToDisk(storeId: StoreId, cache: YmProductCacheFile): void {
+  const filePath = storePaths(storeId).ymProductCache;
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const tempPath = `${filePath}.tmp`;
   fs.writeFileSync(tempPath, JSON.stringify(cache, null, 2), 'utf-8');
-  fs.renameSync(tempPath, YM_PRODUCT_CACHE_PATH);
-  memoryCache = cache;
+  fs.renameSync(tempPath, filePath);
+  memoryCacheByStore.set(storeId, cache);
 }
 
-export function getYmProductCache(): YmProductCacheFile {
-  if (!memoryCache) {
-    memoryCache = readCacheFromDisk();
+export function getYmProductCache(storeId: StoreId = 'ivf'): YmProductCacheFile {
+  if (!memoryCacheByStore.has(storeId)) {
+    memoryCacheByStore.set(storeId, readCacheFromDisk(storeId));
   }
-  return memoryCache;
+  return memoryCacheByStore.get(storeId)!;
 }
 
-export function getYmProductCacheStatus(): YmProductCacheStatus {
-  const cache = getYmProductCache();
+export function getYmProductCacheStatus(storeId: StoreId = 'ivf'): YmProductCacheStatus {
+  const cache = getYmProductCache(storeId);
   const count = Object.keys(cache.imageByOfferId).length;
 
   return {
@@ -136,7 +139,10 @@ async function fetchOfferMappingsPage(
   return response.data?.result ?? {};
 }
 
-export async function syncYmProductCache(apiToken: string): Promise<YmProductCacheStatus> {
+export async function syncYmProductCache(
+  apiToken: string,
+  storeId: StoreId = 'ivf',
+): Promise<YmProductCacheStatus> {
   const businessId = await fetchYmBusinessId(apiToken);
   const cache = emptyCache();
   let pageToken: string | undefined;
@@ -160,7 +166,7 @@ export async function syncYmProductCache(apiToken: string): Promise<YmProductCac
   }
 
   cache.updatedAt = new Date().toISOString();
-  writeCacheToDisk(cache);
+  writeCacheToDisk(storeId, cache);
 
-  return getYmProductCacheStatus();
+  return getYmProductCacheStatus(storeId);
 }

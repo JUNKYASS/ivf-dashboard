@@ -1,7 +1,9 @@
 import fs from 'fs';
 import path from 'path';
 import { OZON_API_BASE_URL } from '../constants';
-import { OZON_PRODUCT_CACHE_PATH, STORAGE_DIR } from '../types';
+import type { StoreId } from '../stores/registry';
+import { storePaths } from '../stores/storePaths';
+import { STORAGE_DIR } from '../types';
 import { normalizeArticle } from './mappingLookupService';
 import { ozonPost, ozonRequestHeaders } from './ozonHttpClient';
 import { pickOzonSkuFromInfo } from './ozonSkuResolver';
@@ -57,7 +59,7 @@ const LIST_LIMIT = 1000;
 const INFO_BATCH_SIZE = 100;
 const MAX_LIST_PAGES = 200;
 
-let memoryCache: OzonProductCacheFile | null = null;
+const memoryCacheByStore = new Map<StoreId, OzonProductCacheFile>();
 
 function emptyCache(): OzonProductCacheFile {
   return {
@@ -79,36 +81,42 @@ function normalizeCache(raw: Partial<OzonProductCacheFile> | null | undefined): 
   };
 }
 
-function readCacheFromDisk(): OzonProductCacheFile {
-  if (!fs.existsSync(OZON_PRODUCT_CACHE_PATH)) {
+function cachePath(storeId: StoreId): string {
+  return storePaths(storeId).ozonProductCache;
+}
+
+function readCacheFromDisk(storeId: StoreId): OzonProductCacheFile {
+  const filePath = cachePath(storeId);
+  if (!fs.existsSync(filePath)) {
     return emptyCache();
   }
 
   try {
-    const raw = fs.readFileSync(OZON_PRODUCT_CACHE_PATH, 'utf-8');
+    const raw = fs.readFileSync(filePath, 'utf-8');
     return normalizeCache(JSON.parse(raw) as Partial<OzonProductCacheFile>);
   } catch {
     return emptyCache();
   }
 }
 
-function writeCacheToDisk(cache: OzonProductCacheFile): void {
-  fs.mkdirSync(STORAGE_DIR, { recursive: true });
-  const tempPath = path.join(STORAGE_DIR, 'ozon-product-cache.tmp.json');
+function writeCacheToDisk(storeId: StoreId, cache: OzonProductCacheFile): void {
+  const filePath = cachePath(storeId);
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const tempPath = `${filePath}.tmp`;
   fs.writeFileSync(tempPath, JSON.stringify(cache, null, 2), 'utf-8');
-  fs.renameSync(tempPath, OZON_PRODUCT_CACHE_PATH);
-  memoryCache = cache;
+  fs.renameSync(tempPath, filePath);
+  memoryCacheByStore.set(storeId, cache);
 }
 
-export function getOzonProductCache(): OzonProductCacheFile {
-  if (!memoryCache) {
-    memoryCache = readCacheFromDisk();
+export function getOzonProductCache(storeId: StoreId = 'ivf'): OzonProductCacheFile {
+  if (!memoryCacheByStore.has(storeId)) {
+    memoryCacheByStore.set(storeId, readCacheFromDisk(storeId));
   }
-  return memoryCache;
+  return memoryCacheByStore.get(storeId)!;
 }
 
-export function getOzonProductCacheStatus(): OzonProductCacheStatus {
-  const cache = getOzonProductCache();
+export function getOzonProductCacheStatus(storeId: StoreId = 'ivf'): OzonProductCacheStatus {
+  const cache = getOzonProductCache(storeId);
   const count = Object.keys(cache.imageByOfferId).length;
 
   return {
@@ -118,8 +126,8 @@ export function getOzonProductCacheStatus(): OzonProductCacheStatus {
   };
 }
 
-export function lookupOzonProductImage(offerId: string): string | null {
-  const cache = getOzonProductCache();
+export function lookupOzonProductImage(offerId: string, storeId: StoreId = 'ivf'): string | null {
+  const cache = getOzonProductCache(storeId);
   return cache.imageByOfferId[normalizeArticle(offerId)] ?? null;
 }
 
@@ -176,6 +184,7 @@ async function fetchProductInfoBatch(
 export async function syncOzonProductCache(
   clientId: string,
   apiKey: string,
+  storeId: StoreId = 'ivf',
 ): Promise<OzonProductCacheStatus> {
   const offerIds: string[] = [];
   let lastId = '';
@@ -234,7 +243,7 @@ export async function syncOzonProductCache(
   }
 
   cache.updatedAt = new Date().toISOString();
-  writeCacheToDisk(cache);
+  writeCacheToDisk(storeId, cache);
 
-  return getOzonProductCacheStatus();
+  return getOzonProductCacheStatus(storeId);
 }

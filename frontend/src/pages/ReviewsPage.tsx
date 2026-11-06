@@ -152,11 +152,15 @@ export function ReviewsPage() {
 
   const ozonNeedsOfferResolver =
     ozonArticle.trim().length > 0 && !/^\d+$/.test(ozonArticle.trim());
+  const ivfApi = apiConfig?.stores.ivf;
 
   return (
     <div className="page reviews-page">
       <header className="page-header">
         <h1>Отзывы</h1>
+        <p className="section-hint">
+          Данные и API относятся к кабинету <strong>IVANOVOFABRIC (IVF)</strong>.
+        </p>
       </header>
 
       {pageError && <p className="error-banner">{pageError}</p>}
@@ -179,7 +183,7 @@ export function ReviewsPage() {
 
           <div className="reviews-sync-block">
             <h3 className="reviews-sync-title">Ozon</h3>
-            {ozonNeedsOfferResolver && !apiConfig?.ozon.clientIdConfigured && (
+            {ozonNeedsOfferResolver && !ivfApi?.ozon.clientIdConfigured && (
               <p className="reviews-result-error">
                 Для offer_id также нужны OZON_CLIENT_ID и OZON_API_KEY
               </p>
@@ -202,7 +206,7 @@ export function ReviewsPage() {
             <button
               type="button"
               className="clay-btn"
-              disabled={wbLoading || !wbArticle.trim() || !apiConfig?.mpstats.apiTokenConfigured}
+              disabled={wbLoading || !wbArticle.trim() || !ivfApi?.mpstats.apiTokenConfigured}
               onClick={() => void handleCheckWb()}
             >
               {wbLoading ? 'Проверка...' : 'Проверить WB'}
@@ -227,9 +231,9 @@ export function ReviewsPage() {
               disabled={
                 ozonLoading ||
                 !ozonArticle.trim() ||
-                !apiConfig?.mpstats.apiTokenConfigured ||
+                !ivfApi?.mpstats.apiTokenConfigured ||
                 (ozonNeedsOfferResolver &&
-                  (!apiConfig?.ozon.clientIdConfigured || !apiConfig?.ozon.apiKeyConfigured))
+                  (!ivfApi?.ozon.clientIdConfigured || !ivfApi?.ozon.apiKeyConfigured))
               }
               onClick={() => void handleCheckOzon()}
             >

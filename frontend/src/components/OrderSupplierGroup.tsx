@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { getStoreDefinition } from '../stores/registry';
 import type { FabricSaleType, OrderGroup, OrderRow } from '../types';
 import { formatOrderRowForCopy, sortRowsForSupplierCopy } from '../utils/fabricMaterial';
+import { isBeddingOrderRow } from '../utils/beddingArticle';
 import { fabricSaleTypeLabel, splitRowsByFabricSaleType } from '../utils/fabricSaleType';
 import { getFabricSplitMode } from '../utils/orderGroupLayout';
 import { copyToClipboard } from '../utils/copyToClipboard';
@@ -49,6 +51,30 @@ function FabricTypeBadge({ type }: { type: FabricSaleType }) {
     <span className={`fabric-type-badge fabric-type-badge-${type}`}>
       {fabricSaleTypeLabel(type)}
     </span>
+  );
+}
+
+function BeddingBadge() {
+  return <span className="product-kind-badge product-kind-badge-bedding">постель</span>;
+}
+
+function OrderArticleBadges({
+  row,
+  showFabricTypeBadge,
+}: {
+  row: OrderRow;
+  showFabricTypeBadge: boolean;
+}) {
+  return (
+    <div className="order-article-badges-row">
+      <span className={`order-store-badge order-store-badge-${row.storeId}`}>
+        {getStoreDefinition(row.storeId).shortLabel}
+      </span>
+      {showFabricTypeBadge && row.fabricSaleType && (
+        <FabricTypeBadge type={row.fabricSaleType} />
+      )}
+      {isBeddingOrderRow(row) && <BeddingBadge />}
+    </div>
   );
 }
 
@@ -298,26 +324,31 @@ function OrdersTable({
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.marketplaceArticle}>
+            <tr key={`${row.storeId}:${row.marketplaceArticle}`}>
               <td>
                 <div className="order-article-cell">
                   <div className="order-article-main">
                     <ProductThumb src={row.imageUrl} alt={row.marketplaceArticle} />
                     <div className="order-article-text">
-                      <div className="order-article-code-row">
-                        <span className="order-article-code">{row.marketplaceArticle}</span>
-                        {showBadges && row.fabricSaleType && (
-                          <FabricTypeBadge type={row.fabricSaleType} />
-                        )}
-                      </div>
-                      {row.productTitle && (
-                        <span className="order-article-title">{row.productTitle}</span>
-                      )}
+                      <span
+                        className="order-article-code"
+                        title={row.productTitle ?? undefined}
+                      >
+                        {row.marketplaceArticle}
+                      </span>
+                      <OrderArticleBadges row={row} showFabricTypeBadge={showBadges} />
                     </div>
                   </div>
                 </div>
               </td>
-              <td>{row.supplierArticle ?? '—'}</td>
+              <td className="orders-table-supplier">
+                <span
+                  className="orders-table-supplier-text"
+                  title={row.supplierArticle ?? undefined}
+                >
+                  {row.supplierArticle ?? '—'}
+                </span>
+              </td>
               <td>{row.quantity}</td>
               {warehouseStockEnabled && (
                 <td className={row.warehouseStock > 0 ? 'warehouse-stock-available' : undefined}>
@@ -334,23 +365,21 @@ function OrdersTable({
 
       <ul className="orders-mobile-list">
         {rows.map((row) => {
-          const hasDetails =
-            Boolean(row.productTitle) ||
-            Boolean(row.supplierArticle) ||
-            row.postingNumbers.length > 0;
+          const hasDetails = Boolean(row.supplierArticle) || row.postingNumbers.length > 0;
           const expanded = expandedArticles.has(row.marketplaceArticle);
 
           return (
-            <li key={row.marketplaceArticle} className="orders-mobile-card">
+            <li key={`${row.storeId}:${row.marketplaceArticle}`} className="orders-mobile-card">
               <div className="orders-mobile-card-main">
                 <ProductThumb src={row.imageUrl} alt={row.marketplaceArticle} />
                 <div className="orders-mobile-article">
-                  <div className="order-article-code-row">
-                    <span className="order-article-code">{row.marketplaceArticle}</span>
-                    {showBadges && row.fabricSaleType && (
-                      <FabricTypeBadge type={row.fabricSaleType} />
-                    )}
-                  </div>
+                  <span
+                    className="order-article-code"
+                    title={row.productTitle ?? undefined}
+                  >
+                    {row.marketplaceArticle}
+                  </span>
+                  <OrderArticleBadges row={row} showFabricTypeBadge={showBadges} />
                 </div>
                 <div className="orders-mobile-qty">
                   <span className="orders-mobile-qty-value">×{row.quantity}</span>
@@ -376,12 +405,6 @@ function OrdersTable({
                   </button>
                   {expanded && (
                     <div className="orders-mobile-details">
-                      {row.productTitle && (
-                        <div className="orders-mobile-detail">
-                          <span className="orders-mobile-detail-label">Название</span>
-                          <span className="orders-mobile-detail-value">{row.productTitle}</span>
-                        </div>
-                      )}
                       {row.supplierArticle && (
                         <div className="orders-mobile-detail">
                           <span className="orders-mobile-detail-label">Арт. поставщика</span>

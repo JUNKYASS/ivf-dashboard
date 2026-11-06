@@ -32,6 +32,11 @@ export function parseFabricLengthMeters(article: string): number | null {
   const lengthRaw = segments[materialIndex + 1];
   if (!lengthRaw || !/^\d+$/.test(lengthRaw)) return null;
 
+  // 065 → 0.65 м (отрез); без ведущего нуля 65 → 65 м (рулон)
+  if (lengthRaw.length > 1 && lengthRaw.startsWith('0')) {
+    return Number.parseInt(lengthRaw, 10) / 100;
+  }
+
   return Number.parseInt(lengthRaw, 10);
 }
 

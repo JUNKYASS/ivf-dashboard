@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api/client';
 import { OrderSupplierGroup } from '../components/OrderSupplierGroup';
-import type { FabricSaleType, OrdersFetchResponse } from '../types';
+import { STORES } from '../stores/registry';
+import type { CabinetFilter } from '../utils/storeCabinetFilter';
+import type { FabricSaleType, OrdersFetchResponse, StoreId } from '../types';
 import {
   FABRIC_SUPPLIER_FILTERS,
   resolveFilteredOrdersView,
 } from '../utils/orderSupplierFilters';
+import { isCabinetFilterDisabled, toggleCabinetFilter } from '../utils/storeCabinetFilter';
 import {
   readStoredWarehouseStockEnabled,
+  storeWarehouseStockEnabled,
   WAREHOUSE_STOCK_ENABLED_CHANGE_EVENT,
 } from '../utils/warehouseStockDisplay';
 
@@ -16,7 +20,7 @@ function MarketplaceStatusLine({
   status,
 }: {
   label: string;
-  status: OrdersFetchResponse['marketplaceStatus']['ozon'];
+  status: OrdersFetchResponse['marketplaceStatus']['ivf']['ozon'];
 }) {
   if (status.status === 'success') {
     return (
@@ -36,10 +40,23 @@ function MarketplaceStatusLine({
 export function OrdersPage() {
   const [warehouseStockEnabled, setWarehouseStockEnabled] = useState(readStoredWarehouseStockEnabled);
   const [ordersData, setOrdersData] = useState<OrdersFetchResponse | null>(null);
+  const [cabinetFilter, setCabinetFilter] = useState<CabinetFilter>(null);
   const [fabricTypeFilter, setFabricTypeFilter] = useState<FabricSaleType | null>(null);
   const [supplierFilter, setSupplierFilter] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    void api.getConfig().then(
+      (data) => {
+        setWarehouseStockEnabled(data.warehouseStockEnabled);
+        storeWarehouseStockEnabled(data.warehouseStockEnabled);
+      },
+      () => {
+        setWarehouseStockEnabled(readStoredWarehouseStockEnabled());
+      },
+    );
+  }, []);
 
   useEffect(() => {
     const syncEnabled = () => setWarehouseStockEnabled(readStoredWarehouseStockEnabled());
@@ -61,6 +78,7 @@ export function OrdersPage() {
       const data = await api.fetchOrders();
       setFabricTypeFilter(null);
       setSupplierFilter(null);
+      setCabinetFilter(null);
       setOrdersData(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Ошибка получения заказов');
@@ -77,8 +95,17 @@ export function OrdersPage() {
     setSupplierFilter((current) => (current === key ? null : key));
   };
 
+  const handleCabinetFilter = (storeId: StoreId) => {
+    setCabinetFilter((current) => toggleCabinetFilter(current, storeId));
+  };
+
   const filteredView = ordersData
-    ? resolveFilteredOrdersView(ordersData.groups, supplierFilter, fabricTypeFilter)
+    ? resolveFilteredOrdersView(
+      ordersData.groups,
+      cabinetFilter,
+      supplierFilter,
+      fabricTypeFilter,
+    )
     : null;
 
   return (
@@ -96,9 +123,17 @@ export function OrdersPage() {
       {ordersData && (
         <section className="section">
           <div className="marketplace-status-list">
-            <MarketplaceStatusLine label="Ozon" status={ordersData.marketplaceStatus.ozon} />
-            <MarketplaceStatusLine label="WB" status={ordersData.marketplaceStatus.wb} />
-            <MarketplaceStatusLine label="Яндекс Маркет" status={ordersData.marketplaceStatus.ym} />
+            {STORES.map((store) => {
+              const status = ordersData.marketplaceStatus[store.id];
+              return (
+                <div key={store.id} className="marketplace-status-group">
+                  <p className="marketplace-status-group-title">{store.name}</p>
+                  <MarketplaceStatusLine label="Ozon" status={status.ozon} />
+                  <MarketplaceStatusLine label="WB" status={status.wb} />
+                  <MarketplaceStatusLine label="Яндекс Маркет" status={status.ym} />
+                </div>
+              );
+            })}
           </div>
 
           {ordersData.groups.length === 0 ? (
@@ -109,15 +144,34 @@ export function OrdersPage() {
             <>
               <div className="orders-filter-rows">
                 <div
+                  className="orders-cabinet-filters orders-catalog-filters"
+                  role="group"
+                  aria-label="Фильтр по кабинету"
+                >
+                  {STORES.map((store) => (
+                    <button
+                      key={store.id}
+                      type="button"
+                      className={`clay-btn clay-btn-secondary${cabinetFilter === store.id ? ' is-active' : ''
+                        }`}
+                      aria-pressed={cabinetFilter === store.id}
+                      disabled={isCabinetFilterDisabled(cabinetFilter, store.id)}
+                      onClick={() => handleCabinetFilter(store.id)}
+                    >
+                      {store.name}
+                    </button>
+                  ))}
+                </div>
+
+                <div
                   className="orders-fabric-type-filters orders-catalog-filters"
                   role="group"
                   aria-label="Фильтр по типу ткани"
                 >
                   <button
                     type="button"
-                    className={`clay-btn clay-btn-secondary${
-                      fabricTypeFilter === 'cut' ? ' is-active' : ''
-                    }`}
+                    className={`clay-btn clay-btn-secondary${fabricTypeFilter === 'cut' ? ' is-active' : ''
+                      }`}
                     aria-pressed={fabricTypeFilter === 'cut'}
                     onClick={() => toggleFabricTypeFilter('cut')}
                   >
@@ -125,9 +179,8 @@ export function OrdersPage() {
                   </button>
                   <button
                     type="button"
-                    className={`clay-btn clay-btn-secondary${
-                      fabricTypeFilter === 'roll' ? ' is-active' : ''
-                    }`}
+                    className={`clay-btn clay-btn-secondary${fabricTypeFilter === 'roll' ? ' is-active' : ''
+                      }`}
                     aria-pressed={fabricTypeFilter === 'roll'}
                     onClick={() => toggleFabricTypeFilter('roll')}
                   >
@@ -144,9 +197,8 @@ export function OrdersPage() {
                     <button
                       type="button"
                       key={supplier.key}
-                      className={`clay-btn clay-btn-secondary${
-                        supplierFilter === supplier.key ? ' is-active' : ''
-                      }`}
+                      className={`clay-btn clay-btn-secondary${supplierFilter === supplier.key ? ' is-active' : ''
+                        }`}
                       aria-pressed={supplierFilter === supplier.key}
                       onClick={() => toggleSupplierFilter(supplier.key)}
                     >
@@ -157,7 +209,7 @@ export function OrdersPage() {
               </div>
 
               {filteredView?.kind === 'all' &&
-                ordersData.groups.map((group) => (
+                filteredView.groups.map((group) => (
                   <OrderSupplierGroup
                     key={group.key}
                     group={group}

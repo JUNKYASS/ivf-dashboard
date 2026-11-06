@@ -2,7 +2,8 @@ import axios, { isAxiosError } from 'axios';
 import fs from 'fs';
 import path from 'path';
 import { WB_CONTENT_API_BASE_URL } from '../constants';
-import { STORAGE_DIR, WB_TITLES_CACHE_PATH } from '../types';
+import type { StoreId } from '../stores/registry';
+import { storePaths } from '../stores/storePaths';
 import { normalizeArticle } from './mappingLookupService';
 
 type WbCardPhoto = {
@@ -65,7 +66,7 @@ const MAX_PAGES = 500;
 const MAX_RETRIES = 5;
 
 let lastRequestAt = 0;
-let memoryCache: WbTitlesCacheFile | null = null;
+const memoryCacheByStore = new Map<StoreId, WbTitlesCacheFile>();
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -111,36 +112,38 @@ function pickCardImageUrl(photos: WbCardPhoto[] | undefined): string | null {
   return url || null;
 }
 
-function readCacheFromDisk(): WbTitlesCacheFile {
-  if (!fs.existsSync(WB_TITLES_CACHE_PATH)) {
+function readCacheFromDisk(storeId: StoreId): WbTitlesCacheFile {
+  const filePath = storePaths(storeId).wbTitlesCache;
+  if (!fs.existsSync(filePath)) {
     return emptyCache();
   }
 
   try {
-    const raw = fs.readFileSync(WB_TITLES_CACHE_PATH, 'utf-8');
+    const raw = fs.readFileSync(filePath, 'utf-8');
     return normalizeCache(JSON.parse(raw) as Partial<WbTitlesCacheFile>);
   } catch {
     return emptyCache();
   }
 }
 
-function writeCacheToDisk(cache: WbTitlesCacheFile): void {
-  fs.mkdirSync(STORAGE_DIR, { recursive: true });
-  const tempPath = path.join(STORAGE_DIR, 'wb-titles-cache.tmp.json');
+function writeCacheToDisk(storeId: StoreId, cache: WbTitlesCacheFile): void {
+  const filePath = storePaths(storeId).wbTitlesCache;
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const tempPath = `${filePath}.tmp`;
   fs.writeFileSync(tempPath, JSON.stringify(cache, null, 2), 'utf-8');
-  fs.renameSync(tempPath, WB_TITLES_CACHE_PATH);
-  memoryCache = cache;
+  fs.renameSync(tempPath, filePath);
+  memoryCacheByStore.set(storeId, cache);
 }
 
-export function getWbTitlesCache(): WbTitlesCacheFile {
-  if (!memoryCache) {
-    memoryCache = readCacheFromDisk();
+export function getWbTitlesCache(storeId: StoreId = 'ivf'): WbTitlesCacheFile {
+  if (!memoryCacheByStore.has(storeId)) {
+    memoryCacheByStore.set(storeId, readCacheFromDisk(storeId));
   }
-  return memoryCache;
+  return memoryCacheByStore.get(storeId)!;
 }
 
-export function getWbTitlesCacheStatus(): WbTitlesCacheStatus {
-  const cache = getWbTitlesCache();
+export function getWbTitlesCacheStatus(storeId: StoreId = 'ivf'): WbTitlesCacheStatus {
+  const cache = getWbTitlesCache(storeId);
   const count = Object.keys(cache.byArticle).length;
 
   return {
@@ -366,7 +369,10 @@ function addCardsToCache(cache: WbTitlesCacheFile, cards: WbCard[]): void {
   }
 }
 
-export async function syncWbTitlesCache(apiToken: string): Promise<WbTitlesCacheStatus> {
+export async function syncWbTitlesCache(
+  apiToken: string,
+  storeId: StoreId = 'ivf',
+): Promise<WbTitlesCacheStatus> {
   const cache = emptyCache();
   let pageCursor: { updatedAt: string; nmID: number } | undefined;
 
@@ -386,7 +392,7 @@ export async function syncWbTitlesCache(apiToken: string): Promise<WbTitlesCache
   }
 
   cache.updatedAt = new Date().toISOString();
-  writeCacheToDisk(cache);
+  writeCacheToDisk(storeId, cache);
 
-  return getWbTitlesCacheStatus();
+  return getWbTitlesCacheStatus(storeId);
 }

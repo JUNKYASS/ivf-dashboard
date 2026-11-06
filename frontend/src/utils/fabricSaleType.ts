@@ -1,3 +1,4 @@
+import { toLogicalMarketplaceArticle } from '../stores/articleLogic';
 import type { FabricSaleType, OrderGroup, OrderRow } from '../types';
 
 const FABRIC_SUPPLIER_PREFIXES = [
@@ -32,18 +33,22 @@ export function splitRowsByFabricSaleType(rows: OrderRow[]): FabricRowBuckets {
   const nonFabric: OrderRow[] = [];
 
   for (const row of rows) {
-    if (!isFabricArticle(row.marketplaceArticle)) {
+    if (row.fabricSaleType === 'cut') {
+      cuts.push(row);
+      continue;
+    }
+    if (row.fabricSaleType === 'roll') {
+      rolls.push(row);
+      continue;
+    }
+
+    const logicalArticle = toLogicalMarketplaceArticle(row.marketplaceArticle, row.storeId);
+    if (!isFabricArticle(logicalArticle)) {
       nonFabric.push(row);
       continue;
     }
 
-    if (row.fabricSaleType === 'cut') {
-      cuts.push(row);
-    } else if (row.fabricSaleType === 'roll') {
-      rolls.push(row);
-    } else {
-      otherFabric.push(row);
-    }
+    otherFabric.push(row);
   }
 
   return { cuts, rolls, otherFabric, nonFabric };

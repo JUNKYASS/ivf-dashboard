@@ -1,7 +1,6 @@
 import fs from 'fs';
 import path from 'path';
 import * as XLSX from 'xlsx';
-import { WAREHOUSE_ID } from '../constants';
 import type { OzonRow, StockRow, WbRow } from '../types';
 
 export const stringToInt = (str: unknown): number => {
@@ -48,11 +47,11 @@ const isValidStockArticle = (article: string | undefined): boolean => {
   return normalized !== '' && normalized !== 'undefined';
 };
 
-export const toOzonRows = (data: StockRow[]): OzonRow[] =>
+export const toOzonRows = (data: StockRow[], ozonStockWarehouseId: string): OzonRow[] =>
   data
     .filter((item) => isValidStockArticle(item[0]))
     .map((item) => ({
-      'Название склада (идентификатор склада)': WAREHOUSE_ID,
+      'Название склада (идентификатор склада)': ozonStockWarehouseId,
       Артикул: String(item[0]).trim(),
       'Название товара': '',
       'Доступно на складе, шт': item[2],

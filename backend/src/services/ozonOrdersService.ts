@@ -1,9 +1,12 @@
-import type { RawOrderLine } from '../types';
+import type { MarketplaceOrderLine } from '../types';
 import { listOzonFbsPostings } from './ozonPostingFbsListService';
 
-async function fetchOzonOrdersFromApi(clientId: string, apiKey: string): Promise<RawOrderLine[]> {
+async function fetchOzonOrdersFromApi(
+  clientId: string,
+  apiKey: string,
+): Promise<MarketplaceOrderLine[]> {
   const postings = await listOzonFbsPostings(clientId, apiKey, 'awaiting_packaging');
-  const lines: RawOrderLine[] = [];
+  const lines: MarketplaceOrderLine[] = [];
 
   for (const posting of postings) {
     const postingNumber = posting.posting_number;
@@ -29,6 +32,9 @@ async function fetchOzonOrdersFromApi(clientId: string, apiKey: string): Promise
   return lines;
 }
 
-export async function fetchOzonOrders(clientId: string, apiKey: string): Promise<RawOrderLine[]> {
+export async function fetchOzonOrders(
+  clientId: string,
+  apiKey: string,
+): Promise<MarketplaceOrderLine[]> {
   return fetchOzonOrdersFromApi(clientId, apiKey);
 }

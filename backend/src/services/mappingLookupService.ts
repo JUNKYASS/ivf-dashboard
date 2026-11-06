@@ -1,5 +1,6 @@
 import { MAPPING_SHEETS } from '../constants';
-import { MAPPING_PATH } from '../types';
+import type { StoreId } from '../stores/registry';
+import { storePaths } from '../stores/storePaths';
 import { readWorkbookFile, sheetToMatrix } from './parserUtils';
 
 export type MappingMatch = {
@@ -23,8 +24,9 @@ export function getArticlePrefix(article: string): string {
   return (dashIndex === -1 ? trimmed : trimmed.slice(0, dashIndex)).toUpperCase();
 }
 
-export function buildMappingIndex(): Map<string, MappingMatch> {
-  const workbook = readWorkbookFile(MAPPING_PATH);
+export function buildMappingIndex(storeId: StoreId = 'ivf'): Map<string, MappingMatch> {
+  const mappingPath = storePaths(storeId).mapping;
+  const workbook = readWorkbookFile(mappingPath);
   const index = new Map<string, MappingMatch>();
 
   for (const sheet of MAPPING_SHEETS) {

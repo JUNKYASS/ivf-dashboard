@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { YM_API_BASE_URL } from '../constants';
+import { getStoreDefinition, type StoreId } from '../stores/registry';
 import {
   appendYmPdfSource,
   createLabelsDocument,
@@ -121,10 +122,11 @@ export function isYmReportFailed(status: YmReportStatus | undefined): boolean {
 
 export async function generateYmStickers(
   apiToken: string,
+  storeId: StoreId,
   scope: StickersScope = 'all',
 ): Promise<YmStickersResult> {
   try {
-    return await generateYmStickersUnsafe(apiToken, scope);
+    return await generateYmStickersUnsafe(apiToken, storeId, scope);
   } catch (error) {
     if (error instanceof StickersError) throw error;
     throw new StickersError(formatYmError(error));
@@ -133,8 +135,10 @@ export async function generateYmStickers(
 
 async function generateYmStickersUnsafe(
   apiToken: string,
+  storeId: StoreId,
   scope: StickersScope,
 ): Promise<YmStickersResult> {
+  const bandLineStyle = getStoreDefinition(storeId).labelBandLineStyle;
   const allOrders = await listYmFbsStickerOrders(apiToken);
   if (allOrders.length === 0) {
     throw new StickersError(
@@ -143,6 +147,7 @@ async function generateYmStickersUnsafe(
   }
 
   pruneMarketplace(
+    storeId,
     'ym',
     allOrders.map((order) => String(order.orderId)),
   );
@@ -151,6 +156,7 @@ async function generateYmStickersUnsafe(
   if (scope === 'unprinted') {
     const unprintedIds = new Set(
       filterUnprinted(
+        storeId,
         'ym',
         allOrders.map((order) => String(order.orderId)),
       ),
@@ -175,7 +181,7 @@ async function generateYmStickersUnsafe(
 
     try {
       const pdfBytes = await fetchMassLabelsPdfWithRetry(apiToken, businessId, batch);
-      await appendYmPdfSource(doc, font, pdfBytes, expandCaptionsForOrders(batch));
+      await appendYmPdfSource(doc, font, pdfBytes, expandCaptionsForOrders(batch), bandLineStyle);
       printedIds.push(...batch.map((order) => String(order.orderId)));
     } catch (error) {
       console.error('YM labels batch failed, retrying singles:', axiosErrorMessage(error));
@@ -187,7 +193,7 @@ async function generateYmStickersUnsafe(
             order.campaignId,
             order.orderId,
           );
-          await appendYmPdfSource(doc, font, pdfBytes, [order.caption]);
+          await appendYmPdfSource(doc, font, pdfBytes, [order.caption], bandLineStyle);
           printedIds.push(String(order.orderId));
         } catch (singleError) {
           console.error(`YM label skipped ${order.orderId}:`, axiosErrorMessage(singleError));

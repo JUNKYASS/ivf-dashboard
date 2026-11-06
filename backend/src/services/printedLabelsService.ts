@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import { BACKEND_ROOT } from '../types';
+import type { StoreId } from '../stores/registry';
+import { storePaths } from '../stores/storePaths';
 
 export type PrintedMarketplace = 'ozon' | 'wb' | 'ym';
 
@@ -15,20 +16,12 @@ type PrintedLabelsStore = {
   ym: Record<string, string>;
 };
 
-function storageDir(): string {
-  return process.env.STORAGE_DIR ?? path.join(BACKEND_ROOT, 'storage');
-}
-
-function printedLabelsPath(): string {
-  return path.join(storageDir(), 'printed-labels.json');
-}
-
 function emptyStore(): PrintedLabelsStore {
   return { ozon: {}, wb: {}, ym: {} };
 }
 
-function readStore(): PrintedLabelsStore {
-  const filePath = printedLabelsPath();
+function readStore(storeId: StoreId): PrintedLabelsStore {
+  const filePath = storePaths(storeId).printedLabels;
   if (!fs.existsSync(filePath)) return emptyStore();
 
   try {
@@ -44,9 +37,10 @@ function readStore(): PrintedLabelsStore {
   }
 }
 
-function writeStore(store: PrintedLabelsStore): void {
-  fs.mkdirSync(storageDir(), { recursive: true });
-  fs.writeFileSync(printedLabelsPath(), JSON.stringify(store, null, 2), 'utf-8');
+function writeStore(storeId: StoreId, store: PrintedLabelsStore): void {
+  const filePath = storePaths(storeId).printedLabels;
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, JSON.stringify(store, null, 2), 'utf-8');
 }
 
 export function isExpiredPrintedAt(printedAt: string, nowMs = Date.now()): boolean {
@@ -72,29 +66,41 @@ export function pruneExpiredEntries(store: PrintedLabelsStore, nowMs = Date.now(
   store.ym = pruneExpiredBucket(store.ym, nowMs);
 }
 
-export function isPrinted(marketplace: PrintedMarketplace, id: string): boolean {
-  const store = readStore();
+export function isPrinted(
+  storeId: StoreId,
+  marketplace: PrintedMarketplace,
+  id: string,
+): boolean {
+  const store = readStore(storeId);
   const printedAt = store[marketplace][id.trim()];
   if (!printedAt) return false;
   return !isExpiredPrintedAt(printedAt);
 }
 
-export function markPrinted(marketplace: PrintedMarketplace, ids: string[]): void {
+export function markPrinted(
+  storeId: StoreId,
+  marketplace: PrintedMarketplace,
+  ids: string[],
+): void {
   const uniqueIds = [...new Set(ids.map((id) => id.trim()).filter(Boolean))];
   if (uniqueIds.length === 0) return;
 
-  const store = readStore();
+  const store = readStore(storeId);
   pruneExpiredEntries(store);
   const now = new Date().toISOString();
   for (const id of uniqueIds) {
     store[marketplace][id] = now;
   }
-  writeStore(store);
+  writeStore(storeId, store);
 }
 
-export function pruneMarketplace(marketplace: PrintedMarketplace, currentIds: string[]): void {
+export function pruneMarketplace(
+  storeId: StoreId,
+  marketplace: PrintedMarketplace,
+  currentIds: string[],
+): void {
   const current = new Set(currentIds.map((id) => id.trim()).filter(Boolean));
-  const store = readStore();
+  const store = readStore(storeId);
   pruneExpiredEntries(store);
 
   const next: Record<string, string> = {};
@@ -105,11 +111,15 @@ export function pruneMarketplace(marketplace: PrintedMarketplace, currentIds: st
   }
 
   store[marketplace] = next;
-  writeStore(store);
+  writeStore(storeId, store);
 }
 
-export function filterUnprinted(marketplace: PrintedMarketplace, ids: string[]): string[] {
-  const store = readStore();
+export function filterUnprinted(
+  storeId: StoreId,
+  marketplace: PrintedMarketplace,
+  ids: string[],
+): string[] {
+  const store = readStore(storeId);
   const nowMs = Date.now();
   return ids.filter((id) => {
     const printedAt = store[marketplace][id.trim()];
