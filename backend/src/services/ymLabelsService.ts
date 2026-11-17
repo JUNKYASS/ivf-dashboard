@@ -40,14 +40,26 @@ export type YmReportStatus = 'PENDING' | 'PROCESSING' | 'DONE' | 'FAILED' | 'NO_
 export type YmOrderLabel = {
   orderId: number;
   campaignId: number;
-  caption: string;
   primaryArticle: string;
-  boxCount: number;
+  /** Подпись на каждое грузоместо, в порядке мест */
+  boxCaptions: string[];
 };
 
 type YmOrderItem = {
+  id?: number;
   offerId?: string;
   count?: number;
+};
+
+type YmBoxLayoutItem = {
+  id?: number;
+  fullCount?: number;
+  partialCount?: { current?: number; total?: number };
+};
+
+type YmBoxLayout = {
+  barcode?: string;
+  items?: YmBoxLayoutItem[];
 };
 
 type YmOrder = {
@@ -57,7 +69,7 @@ type YmOrder = {
   substatus?: string;
   items?: YmOrderItem[];
   delivery?: {
-    boxesLayout?: unknown[];
+    boxesLayout?: YmBoxLayout[];
   };
 };
 
@@ -101,15 +113,48 @@ export function buildYmOrderCaption(items: YmOrderItem[]): string {
   return formatArticleCaption(captionItems);
 }
 
-export function resolveYmBoxCount(order: Pick<YmOrder, 'delivery'>): number {
-  const layoutCount = order.delivery?.boxesLayout?.length ?? 0;
-  return layoutCount > 0 ? layoutCount : 1;
+/** Номер места из штрихкода грузоместа `{orderId}-{place}` */
+function boxPlace(box: YmBoxLayout): number {
+  const match = /-(\d+)$/.exec(box.barcode?.trim() ?? '');
+  return match?.[1] ? Number.parseInt(match[1], 10) : Number.POSITIVE_INFINITY;
+}
+
+function formatBoxItem(item: YmBoxLayoutItem, articleById: Map<number, string>): string {
+  const article = item.id === undefined ? undefined : articleById.get(item.id);
+  if (!article) return '';
+
+  const { current, total } = item.partialCount ?? {};
+  if (current && total) return `${article} (${current}/${total})`;
+
+  return formatArticleCaption([{ article, quantity: item.fullCount ?? 1 }]);
+}
+
+export function buildYmBoxCaptions(order: Pick<YmOrder, 'items' | 'delivery'>): string[] {
+  const items = order.items ?? [];
+  const orderCaption = buildYmOrderCaption(items);
+  const boxes = order.delivery?.boxesLayout ?? [];
+  if (boxes.length <= 1) return [orderCaption];
+
+  const articleById = new Map<number, string>();
+  for (const item of items) {
+    const article = item.offerId?.trim();
+    if (item.id !== undefined && article) articleById.set(item.id, article);
+  }
+
+  return boxes
+    .map((box, index) => ({ box, index, place: boxPlace(box) }))
+    .sort((left, right) => left.place - right.place || left.index - right.index)
+    .map(({ box }) => {
+      const caption = (box.items ?? [])
+        .map((item) => formatBoxItem(item, articleById))
+        .filter(Boolean)
+        .join(', ');
+      return caption || orderCaption;
+    });
 }
 
 export function expandCaptionsForOrders(orders: YmOrderLabel[]): string[] {
-  return orders.flatMap((order) =>
-    Array.from({ length: Math.max(order.boxCount, 1) }, () => order.caption),
-  );
+  return orders.flatMap((order) => order.boxCaptions);
 }
 
 export function isYmReportReady(status: YmReportStatus | undefined): boolean {
@@ -193,7 +238,7 @@ async function generateYmStickersUnsafe(
             order.campaignId,
             order.orderId,
           );
-          await appendYmPdfSource(doc, font, pdfBytes, [order.caption], bandLineStyle);
+          await appendYmPdfSource(doc, font, pdfBytes, order.boxCaptions, bandLineStyle);
           printedIds.push(String(order.orderId));
         } catch (singleError) {
           console.error(`YM label skipped ${order.orderId}:`, axiosErrorMessage(singleError));
@@ -248,9 +293,8 @@ async function listYmFbsStickerOrders(apiToken: string): Promise<YmOrderLabel[]>
       orders.push({
         orderId,
         campaignId,
-        caption: buildYmOrderCaption(items),
         primaryArticle,
-        boxCount: resolveYmBoxCount(order),
+        boxCaptions: buildYmBoxCaptions(order),
       });
     }
 

@@ -10,7 +10,7 @@
 | Парсер остатков (`/parser`) | ✅ Готово | Galtex, TD, AD, TDL, Logos, TT; фильтр undefined в Ozon; конфиг вынесен в Settings |
 | Обработка заказов (`/orders`) | ✅ Готово | Ozon + WB + YM, склад, отрез/рулон, фильтры, фото (кэш WB/Ozon/YM), mobile; настройки в Settings |
 | Настройки (`/settings`) | ✅ Готово | mapping, пороги, API keys (Ozon/WB/YM/MPSTATS), кэши WB/Ozon/YM, склад |
-| Генерация стикеров (`/stickers`) | ✅ Готово | Ozon/WB/YM 58×40 + артикул; нераспечатанные (local JSON) |
+| Генерация стикеров (`/stickers`) | ✅ Готово | Ozon/WB/YM 58×40 + артикул; сортировка cut→roll→bedding (2026-11-18); YM captions per `boxesLayout`; нераспечатанные |
 | Basic Auth | ⚠️ Отключён | Middleware закомментирован |
 | Docker деплой | ✅ Готово | docker-compose + nginx |
 | Memory Bank | ✅ Инициализирован | 2026-08-09 |
@@ -39,6 +39,7 @@
 
 | Дата | Task ID | Архив |
 |------|---------|-------|
+| 2026-11-18 | `sticker-sort-cut-length` | `memory-bank/archive/archive-sticker-sort-cut-length.md` |
 | 2026-09-04 | `stickers-ozon-unprinted-filter` | `memory-bank/archive/archive-stickers-ozon-unprinted-filter.md` |
 | 2026-08-25 | `settings-page-consolidation` | `memory-bank/archive/archive-settings-page-consolidation.md` |
 | 2026-08-25 | `stickers-label-generation` | `memory-bank/archive/archive-stickers-label-generation.md` |
@@ -54,6 +55,7 @@
 | 2026-08-10 | `orders-warehouse-stock` | `memory-bank/archive/archive-orders-warehouse-stock.md` |
 
 ## История инициализации
+- **2026-11-18**: ARCHIVE — `sticker-sort-cut-length` — sort cut/roll/bedding + YM `boxCaptions` per `boxesLayout`
 - **2026-09-05**: BUILD — `reviews-average-rating-page` фазы A–C — article→nmId fallback, live WB rating, UX, tests 26/26 → REFLECT
 - **2026-09-04**: BUILD — `stickers-ozon-unprinted-filter` — split UI + local printed labels Ozon/WB
 - **2026-08-25**: ARCHIVE — `settings-page-consolidation`

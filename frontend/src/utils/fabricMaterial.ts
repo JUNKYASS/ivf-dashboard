@@ -1,3 +1,5 @@
+import { getStoreDefinition, STORE_IDS_SUPPLIER_COPY_ORDER, type StoreId } from '../stores/registry';
+
 const FABRIC_MATERIAL_CODES: Record<string, string> = {
   BZ: 'Бязь',
   PP: 'Поплин',
@@ -173,6 +175,45 @@ function formatMarketplaceArticleCopyLine(marketplaceArticle: string, quantity: 
     text: `${prefix}${qtyPart}`,
     html: `${escapeHtml(prefix)}${boldHtml(qtyPart)}`,
   };
+}
+
+function formatCopySectionHeader(legalName: string): FormattedCopyLine {
+  return {
+    text: legalName,
+    html: escapeHtml(legalName),
+  };
+}
+
+function formatCopyBlockSeparator(): FormattedCopyLine {
+  return { text: '', html: '' };
+}
+
+export function buildStoreGroupedSupplierCopyLines<
+  T extends { marketplaceArticle: string; supplierArticle: string | null; quantity: number; storeId: StoreId },
+>(
+  rows: T[],
+  getCopyAsMarketplace: (row: T) => boolean,
+  options?: { naturalArticleSort?: boolean },
+): FormattedCopyLine[] {
+  const result: FormattedCopyLine[] = [];
+
+  for (const storeId of STORE_IDS_SUPPLIER_COPY_ORDER) {
+    const storeRows = rows.filter((row) => row.storeId === storeId);
+    if (storeRows.length === 0) continue;
+
+    if (result.length > 0) {
+      result.push(formatCopyBlockSeparator());
+    }
+
+    result.push(formatCopySectionHeader(getStoreDefinition(storeId).supplierCopyLegalName));
+
+    const sorted = sortRowsForSupplierCopy(storeRows, options);
+    for (const row of sorted) {
+      result.push(formatOrderRowForCopy(row, getCopyAsMarketplace(row)));
+    }
+  }
+
+  return result;
 }
 
 export function formatOrderRowForCopy(

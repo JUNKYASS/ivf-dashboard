@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { getStoreDefinition } from '../stores/registry';
 import type { FabricSaleType, OrderGroup, OrderRow } from '../types';
-import { formatOrderRowForCopy, sortRowsForSupplierCopy } from '../utils/fabricMaterial';
+import {
+  buildStoreGroupedSupplierCopyLines,
+  formatOrderRowForCopy,
+  sortRowsForSupplierCopy,
+} from '../utils/fabricMaterial';
 import { isBeddingOrderRow } from '../utils/beddingArticle';
 import { fabricSaleTypeLabel, splitRowsByFabricSaleType } from '../utils/fabricSaleType';
 import { getFabricSplitMode } from '../utils/orderGroupLayout';
@@ -182,11 +186,15 @@ async function copyRows(
   groupKey?: string,
 ): Promise<'ok' | 'empty'> {
   const useSupplierSort = rows.some((row) => !getCopyAsMarketplace(row));
-  const prepared = prepareRowsForCopy(rows, warehouseStockEnabled, useSupplierSort, groupKey);
+  const prepared = prepareRowsForCopy(rows, warehouseStockEnabled, false, groupKey);
 
   if (prepared.length === 0) return 'empty';
 
-  const formattedLines = prepared.map((row) => formatOrderRowForCopy(row, getCopyAsMarketplace(row)));
+  const formattedLines = useSupplierSort
+    ? buildStoreGroupedSupplierCopyLines(prepared, getCopyAsMarketplace, {
+        naturalArticleSort: groupKey === 'galtex',
+      })
+    : prepared.map((row) => formatOrderRowForCopy(row, getCopyAsMarketplace(row)));
   const text = formattedLines.map((line) => line.text).join('\n');
   const html = formattedLines.map((line) => line.html).join('<br>');
 
