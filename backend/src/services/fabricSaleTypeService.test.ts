@@ -27,3 +27,8 @@ test('classifyFabricSaleType: LT MCFS отрез и рулон', () => {
   assert.equal(classifyFabricSaleType('LT-240105-MCFS-8-1x1orange'), 'cut');
   assert.equal(classifyFabricSaleType('LT-240105-MCFS-50-rollname'), 'roll');
 });
+
+test('classifyFabricSaleType: CHN FLS отрез и рулон', () => {
+  assert.equal(classifyFabricSaleType('CHN-150230-FLS-8-black'), 'cut');
+  assert.equal(classifyFabricSaleType('CHN-150230-FLS-50-black'), 'roll');
+});

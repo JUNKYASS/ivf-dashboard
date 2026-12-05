@@ -10,6 +10,7 @@ const FABRIC_MATERIAL_CODES: Record<string, string> = {
   MCFS: 'Микрофибра страйп',
   SPST: 'Страйп полисатин',
   OXF600D: 'Оксфорд 600D',
+  FLS: 'Флис',
 };
 
 export const FABRIC_MATERIAL_NAME_SORT_ORDER = [
@@ -24,10 +25,12 @@ export const FABRIC_MATERIAL_NAME_SORT_ORDER = [
   'Микрофибра страйп',
   'Страйп полисатин',
   'Оксфорд 600D',
+  'Флис',
 ] as const;
 
 const FABRIC_MATERIAL_CODE_ORDER = [
   'OXF600D',
+  'FLS',
   'SPST',
   'MCFS',
   'SST',

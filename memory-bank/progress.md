@@ -53,10 +53,12 @@
 | 2026-08-21 | `orders-mobile-responsive` | `memory-bank/archive/archive-orders-mobile-responsive.md` |
 | 2026-08-10 | `orders-fabric-cut-roll` | `memory-bank/archive/archive-orders-fabric-cut-roll.md` |
 | 2026-08-10 | `orders-warehouse-stock` | `memory-bank/archive/archive-orders-warehouse-stock.md` |
+| 2026-12-05 | `chn-fls-fabric` | `memory-bank/archive/archive-chn-fls-fabric.md` |
 | 2026-12-05 | `vps-env-persist` | `memory-bank/archive/archive-vps-env-persist.md` |
 | 2026-12-05 | `mapping-download` | `memory-bank/archive/archive-mapping-download.md` |
 
 ## История инициализации
+- **2026-12-05**: ARCHIVE — `chn-fls-fabric` — код материала FLS (Чаншу), отрез/рулон
 - **2026-12-05**: ARCHIVE — `vps-env-persist` — bind-mount `.env` на VPS, `resolveEnvFilePath`, tests
 - **2026-12-05**: ARCHIVE — `mapping-download` — скачивание mapping на Settings (GET + иконка ↓)
 - **2026-11-18**: ARCHIVE — `sticker-sort-cut-length` — sort cut/roll/bedding + YM `boxCaptions` per `boxesLayout`

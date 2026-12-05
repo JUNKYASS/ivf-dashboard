@@ -103,6 +103,7 @@ export const FABRIC_CUT_MAX_LENGTH_M = 20;
 /** Длинные коды первыми, чтобы SST не совпал как ST */
 export const FABRIC_MATERIAL_CODE_ORDER = [
   'OXF600D',
+  'FLS',
   'SPST',
   'MCFS',
   'SST',
