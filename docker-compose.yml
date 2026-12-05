@@ -10,6 +10,8 @@ services:
     volumes:
       - app-storage:/app/backend/storage
       - app-config:/app/backend/config
+      # UI пишет ключи в /app/.env — без bind-mount правки жили только в слое контейнера
+      - ./.env:/app/.env
     restart: unless-stopped
 
   nginx:

@@ -2,7 +2,7 @@
 
 ## Focus
 
-Нет активной задачи. Последняя: **mapping-download** (archived 2026-12-05).
+Нет активной задачи. Последняя: **vps-env-persist** (archived 2026-12-05).
 
 ## Next
 

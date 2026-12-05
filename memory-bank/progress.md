@@ -9,7 +9,7 @@
 |--------|--------|------------|
 | Парсер остатков (`/parser`) | ✅ Готово | Galtex, TD, AD, TDL, Logos, TT; фильтр undefined в Ozon; конфиг вынесен в Settings |
 | Обработка заказов (`/orders`) | ✅ Готово | Ozon + WB + YM, склад, отрез/рулон, фильтры, фото (кэш WB/Ozon/YM), mobile; настройки в Settings |
-| Настройки (`/settings`) | ✅ Готово | mapping, пороги, API keys (Ozon/WB/YM/MPSTATS), кэши WB/Ozon/YM, склад |
+| Настройки (`/settings`) | ✅ Готово | mapping, пороги, API keys (Ozon/WB/YM/MPSTATS), кэши WB/Ozon/YM, склад; keys → host `.env` через compose bind-mount |
 | Генерация стикеров (`/stickers`) | ✅ Готово | Ozon/WB/YM 58×40 + артикул; сортировка cut→roll→bedding (2026-11-18); YM captions per `boxesLayout`; нераспечатанные |
 | Basic Auth | ⚠️ Отключён | Middleware закомментирован |
 | Docker деплой | ✅ Готово | docker-compose + nginx |
@@ -53,9 +53,11 @@
 | 2026-08-21 | `orders-mobile-responsive` | `memory-bank/archive/archive-orders-mobile-responsive.md` |
 | 2026-08-10 | `orders-fabric-cut-roll` | `memory-bank/archive/archive-orders-fabric-cut-roll.md` |
 | 2026-08-10 | `orders-warehouse-stock` | `memory-bank/archive/archive-orders-warehouse-stock.md` |
+| 2026-12-05 | `vps-env-persist` | `memory-bank/archive/archive-vps-env-persist.md` |
 | 2026-12-05 | `mapping-download` | `memory-bank/archive/archive-mapping-download.md` |
 
 ## История инициализации
+- **2026-12-05**: ARCHIVE — `vps-env-persist` — bind-mount `.env` на VPS, `resolveEnvFilePath`, tests
 - **2026-12-05**: ARCHIVE — `mapping-download` — скачивание mapping на Settings (GET + иконка ↓)
 - **2026-11-18**: ARCHIVE — `sticker-sort-cut-length` — sort cut/roll/bedding + YM `boxCaptions` per `boxesLayout`
 - **2026-09-05**: BUILD — `reviews-average-rating-page` фазы A–C — article→nmId fallback, live WB rating, UX, tests 26/26 → REFLECT

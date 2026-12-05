@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { resolveEnvFilePath } from '../envFilePath';
 import { STORES, type StoreId } from '../stores/registry';
 
 type MarketplaceEnvKey =
@@ -34,7 +35,7 @@ function envMapForStore(storeId: StoreId) {
 }
 
 function getEnvPath(): string {
-  return path.resolve(__dirname, '../../../.env');
+  return resolveEnvFilePath();
 }
 
 function maskSecret(value: string | undefined): string | null {
