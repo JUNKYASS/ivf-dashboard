@@ -1,5 +1,6 @@
 services:
   app:
+    image: ghcr.io/junkyass/ivf-dashboard:latest
     build: .
     ports:
       - "${PORT:-3000}:3000"
