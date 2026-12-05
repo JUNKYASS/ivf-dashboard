@@ -153,6 +153,7 @@ export function SettingsPage() {
             defaultOpen={store.id === 'ivf'}
           >
             <MappingBlock
+              storeId={store.id}
               mappingFile={storeConfig.mappingFile}
               hasMapping={storeConfig.hasMapping}
               file={mappingFiles[store.id] ?? null}

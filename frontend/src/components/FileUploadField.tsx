@@ -7,6 +7,7 @@ type Props = {
   placeholder?: string;
   loadedFileName?: string | null;
   loadedFileMeta?: string | null;
+  downloadHref?: string | null;
 };
 
 export function FileUploadField({
@@ -16,12 +17,14 @@ export function FileUploadField({
   placeholder = 'Загрузить файл остатков',
   loadedFileName,
   loadedFileMeta,
+  downloadHref,
 }: Props) {
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
   const displayedFileName = file?.name ?? loadedFileName ?? null;
   const hasFile = Boolean(displayedFileName);
+  const canDownload = Boolean(downloadHref && loadedFileName && !file);
 
   const handlePick = (picked: File | null) => {
     onChange(picked);
@@ -46,7 +49,19 @@ export function FileUploadField({
   };
 
   return (
-    <div className="file-upload-wrap">
+    <div className={`file-upload-wrap${canDownload ? ' has-download' : ''}`}>
+      {canDownload && (
+        <a
+          className="file-upload-download"
+          href={downloadHref!}
+          download={loadedFileName ?? undefined}
+          title="Скачать файл"
+          aria-label="Скачать файл"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <span aria-hidden>↓</span>
+        </a>
+      )}
       <label
         htmlFor={id}
         className={`file-upload${hasFile ? ' has-file' : ''}${dragOver ? ' drag-over' : ''}`}

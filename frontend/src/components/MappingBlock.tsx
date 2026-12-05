@@ -1,8 +1,10 @@
-import type { MappingFileInfo } from '../types';
+import { api } from '../api/client';
+import type { MappingFileInfo, StoreId } from '../types';
 import { FileUploadField } from './FileUploadField';
 import { CollapsibleSection } from './CollapsibleSection';
 
 type Props = {
+  storeId: StoreId;
   mappingFile: MappingFileInfo;
   hasMapping: boolean;
   file: File | null;
@@ -11,6 +13,7 @@ type Props = {
 };
 
 export function MappingBlock({
+  storeId,
   mappingFile,
   hasMapping,
   file,
@@ -40,6 +43,7 @@ export function MappingBlock({
             ? `Загружен: ${new Date(mappingFile.uploadedAt).toLocaleString('ru-RU')}`
             : null
         }
+        downloadHref={hasMapping ? api.downloadMappingUrl(storeId) : null}
         onChange={onFileChange}
       />
       {uploading && <p className="warehouse-stock-uploading">Загрузка файла...</p>}

@@ -31,6 +31,8 @@ export const api = {
     return request<AppConfig>(`/api/config/stores/${storeId}/mapping`, { method: 'POST', body: form });
   },
 
+  downloadMappingUrl: (storeId: StoreId) => `/api/config/stores/${storeId}/mapping`,
+
   saveTexdesignUrl: (url: string) =>
     request<AppConfig>('/api/config/texdesign-url', {
       method: 'POST',

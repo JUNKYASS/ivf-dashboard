@@ -23,6 +23,25 @@ router.get('/config', (_req, res) => {
   res.json(getPublicAppConfig());
 });
 
+router.get('/config/stores/:storeId/mapping', (req, res) => {
+  const storeId = String(req.params.storeId);
+  if (!isStoreId(storeId)) {
+    res.status(400).json({ error: 'Неизвестный кабинет' });
+    return;
+  }
+
+  const mappingPath = storePaths(storeId).mapping;
+  if (!fs.existsSync(mappingPath)) {
+    res.status(404).json({ error: 'Файл не найден' });
+    return;
+  }
+
+  const settings = readSettings();
+  const originalFileName =
+    settings.stores[storeId].mappingFile?.originalFileName ?? 'mapping.xlsx';
+  res.download(mappingPath, originalFileName);
+});
+
 router.post('/config/stores/:storeId/mapping', upload.single('file'), (req, res) => {
   const storeId = String(req.params.storeId);
   if (!isStoreId(storeId)) {

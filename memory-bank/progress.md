@@ -18,7 +18,7 @@
 | Отзывы (`/reviews`) | ✅ Готово | WB live API + Ozon MPSTATS; sync WB в Settings; lookup по артикулу |
 
 ## Что работает
-- Загрузка mapping.xlsx
+- Загрузка и скачивание mapping.xlsx (Settings, per-store)
 - Настройка порогов по поставщикам
 - Генерация ozon/wb stocks (без undefined в артикулах Ozon)
 - Fetch заказов с Ozon, WB и Яндекс Маркета (FBS)
@@ -53,8 +53,10 @@
 | 2026-08-21 | `orders-mobile-responsive` | `memory-bank/archive/archive-orders-mobile-responsive.md` |
 | 2026-08-10 | `orders-fabric-cut-roll` | `memory-bank/archive/archive-orders-fabric-cut-roll.md` |
 | 2026-08-10 | `orders-warehouse-stock` | `memory-bank/archive/archive-orders-warehouse-stock.md` |
+| 2026-12-05 | `mapping-download` | `memory-bank/archive/archive-mapping-download.md` |
 
 ## История инициализации
+- **2026-12-05**: ARCHIVE — `mapping-download` — скачивание mapping на Settings (GET + иконка ↓)
 - **2026-11-18**: ARCHIVE — `sticker-sort-cut-length` — sort cut/roll/bedding + YM `boxCaptions` per `boxesLayout`
 - **2026-09-05**: BUILD — `reviews-average-rating-page` фазы A–C — article→nmId fallback, live WB rating, UX, tests 26/26 → REFLECT
 - **2026-09-04**: BUILD — `stickers-ozon-unprinted-filter` — split UI + local printed labels Ozon/WB
