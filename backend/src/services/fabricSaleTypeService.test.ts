@@ -17,3 +17,13 @@ test('classifyFabricSaleType: 065 segment is cut', () => {
 test('classifyFabricSaleType: 33 m roll', () => {
   assert.equal(classifyFabricSaleType('GT-220120-BZ-33-JungleTurqGreen'), 'roll');
 });
+
+test('parseFabricLengthMeters: MCFS (микрофибра страйп) как у PST', () => {
+  assert.equal(parseFabricLengthMeters('LT-240105-MCFS-8-1x1orange'), 8);
+  assert.equal(parseFabricLengthMeters('LT-240105-MCFS-50-rollname'), 50);
+});
+
+test('classifyFabricSaleType: LT MCFS отрез и рулон', () => {
+  assert.equal(classifyFabricSaleType('LT-240105-MCFS-8-1x1orange'), 'cut');
+  assert.equal(classifyFabricSaleType('LT-240105-MCFS-50-rollname'), 'roll');
+});

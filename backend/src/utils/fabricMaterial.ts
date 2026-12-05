@@ -7,6 +7,7 @@ const FABRIC_MATERIAL_CODES: Record<string, string> = {
   VFP: 'Вафельное полотно',
   RG: 'Рогожка',
   PST: 'Полисатин',
+  MCFS: 'Микрофибра страйп',
   SPST: 'Страйп полисатин',
   OXF600D: 'Оксфорд 600D',
 };
@@ -20,6 +21,7 @@ export const FABRIC_MATERIAL_NAME_SORT_ORDER = [
   'Вафельное полотно',
   'Рогожка',
   'Полисатин',
+  'Микрофибра страйп',
   'Страйп полисатин',
   'Оксфорд 600D',
 ] as const;
@@ -27,6 +29,7 @@ export const FABRIC_MATERIAL_NAME_SORT_ORDER = [
 const FABRIC_MATERIAL_CODE_ORDER = [
   'OXF600D',
   'SPST',
+  'MCFS',
   'SST',
   'PST',
   'VFP',

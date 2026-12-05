@@ -104,6 +104,7 @@ export const FABRIC_CUT_MAX_LENGTH_M = 20;
 export const FABRIC_MATERIAL_CODE_ORDER = [
   'OXF600D',
   'SPST',
+  'MCFS',
   'SST',
   'PST',
   'VFP',
