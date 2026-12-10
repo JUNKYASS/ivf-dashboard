@@ -4,6 +4,7 @@ import type {
   MarketplaceApiPublicConfig,
   OrdersFetchResponse,
   OzonProductCacheStatus,
+  PriceControlResponse,
   StoreId,
   YmProductCacheStatus,
   ReviewRatingLookupResult,
@@ -114,6 +115,13 @@ export const api = {
   syncYmProductCache: (storeId: StoreId) =>
     request<YmProductCacheStatus>(`/api/marketplace/stores/${storeId}/ym-products/sync`, {
       method: 'POST',
+    }),
+
+  analyzePrices: (storeId: StoreId) =>
+    request<PriceControlResponse>(`/api/marketplace/stores/${storeId}/price-control`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ marketplace: 'ozon' }),
     }),
 
   getReviewsCacheStatus: () => request<ReviewsCacheStatus>('/api/marketplace/reviews/status'),

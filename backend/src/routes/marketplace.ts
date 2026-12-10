@@ -27,6 +27,7 @@ import {
   getWarehouseStockStatus,
   saveWarehouseStock,
 } from '../services/warehouseStockService';
+import { analyzeOzonPrices } from '../services/priceControlService';
 import { decodeUploadedFileName } from '../utils/uploadedFileName';
 
 const router = Router();
@@ -222,6 +223,33 @@ router.post('/marketplace/ym-products/sync', async (_req, res, next) => {
     }
     const status = await syncYmProductCache(credentials.ymApiToken, 'ivf');
     res.json(status);
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post('/marketplace/stores/:storeId/price-control', async (req, res, next) => {
+  const storeId = String(req.params.storeId);
+  if (!isStoreId(storeId)) {
+    res.status(400).json({ error: 'Неизвестный кабинет' });
+    return;
+  }
+
+  const marketplace = (req.body as { marketplace?: unknown } | undefined)?.marketplace;
+  if (marketplace !== 'ozon') {
+    res.status(400).json({ error: 'Контроль цен пока доступен только для Ozon' });
+    return;
+  }
+
+  try {
+    const credentials = getStoreCredentials(storeId);
+    if (!credentials.ozonClientId || !credentials.ozonApiKey) {
+      res.status(400).json({ error: 'Не настроены Ozon API ключи' });
+      return;
+    }
+
+    const result = await analyzeOzonPrices(storeId, credentials.ozonClientId, credentials.ozonApiKey);
+    res.json(result);
   } catch (error) {
     next(error);
   }

@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { to: '/orders', label: 'Обработка заказов' },
   { to: '/stickers', label: 'Генерация стикеров' },
   { to: '/reviews', label: 'Отзывы' },
+  { to: '/price-control', label: 'Контроль цен' },
   { to: '/settings', label: 'Настройки' },
 ] as const;
 

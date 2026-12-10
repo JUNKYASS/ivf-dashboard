@@ -1,14 +1,212 @@
-# Active Task
+# Task: Контроль цен Ozon
 
-_Нет активной задачи. Запуск: `/van` + описание._
+**ID:** `price-control-ozon`  
+**Complexity:** Level 3 — Feature  
+**Status:** BUILD complete. Следующий режим: REFLECT.
 
----
+## Description
 
-## Последняя архивация
+Страница «Контроль цен»: кабинет IVF или ТК, маркетплейс пока только Ozon, кнопка «Анализ цен». Показываем товары Ozon «В продаже», у которых предельная цена вышла из коридора относительно ограничения для акций и стратегий. Цены в Ozon не пишем.
 
-| ID | Архив |
-|----|--------|
-| `chn-fls-fabric` | `memory-bank/archive/archive-chn-fls-fabric.md` |
-| `vps-env-persist` | `memory-bank/archive/archive-vps-env-persist.md` |
-| `mapping-download` | `memory-bank/archive/archive-mapping-download.md` |
-| `sticker-sort-cut-length` | `memory-bank/archive/archive-sticker-sort-cut-length.md` |
+Порог верхней границы: **7%** (было 8% на VAN, пользователь сменил на PLAN).
+
+## Technology Stack
+
+- Frontend: React 18, TypeScript, Vite, React Router. Новых пакетов нет.
+- Backend: Express, TypeScript, axios через `ozonHttpClient`. Новых пакетов нет.
+- Storage: нет. Результат только в ответе API.
+- Тесты: `node:test` + `tsx`, как `marketplaceEnvService.test.ts`.
+
+## Technology Validation Checkpoints
+
+- [x] Проект уже инициализирован (`npm run dev` / workspaces)
+- [x] Зависимости на месте: express, axios, react, react-router. Новых нет
+- [x] Конфиг сборки валиден: `npx tsc -p backend --noEmit` и `npx tsc -p frontend --noEmit` — exit 0 (2026-12-10)
+- [x] Proof of concept: живой `POST /v5/product/info/prices` по эталону вернул 200, поля сверены в VAN
+- [x] Hello world / test build: typecheck обоих пакетов зелёный. Полный `npm run build` на PLAN не гонялся — скрипт тот же `tsc` + vite, конфиг не меняется
+
+## Requirements
+
+- [ ] Роут `/price-control`, пункт навигации «Контроль цен»
+- [ ] Один кабинет за запрос: IVF или ТК. Ключи из `getStoreCredentials`
+- [ ] Маркетплейс: Ozon работает. WB и Яндекс Маркет на экране, кнопки disabled
+- [ ] Кнопка «Анализ цен», без фонового опроса и без записи цен
+- [ ] Товары `visibility: IN_SALE`
+- [ ] Предельная цена = `price.price`. Ограничение = `price.min_price`
+- [ ] Коридор включительно: `min <= price <= round(min * 1.07)` в копейках
+- [ ] `price < min` → «занижена»
+- [ ] `price > верх` → «завышена»
+- [ ] `min <= 0` или `price <= 0` → группа «нет ограничения», не смешивать с нарушениями
+- [ ] В ответе и на экране нет товаров внутри коридора
+- [ ] Название и SKU добираем только для строк результата
+
+## Algorithm
+
+Чистая функция `classifyOzonPrice(price, minPrice)` в `priceControlService.ts`.
+
+```ts
+const PRICE_CONTROL_UPPER_RATIO = 1.07;
+
+const priceK = Math.round(price * 100);
+const minK = Math.round(minPrice * 100);
+if (priceK <= 0 || minK <= 0) return 'no_limit';
+if (priceK < minK) return 'low';
+const upperK = Math.round(minK * PRICE_CONTROL_UPPER_RATIO);
+if (priceK > upperK) return 'high';
+return 'ok';
+```
+
+Эталон IVF `CHN-150230-OXF600D-10-n-70-multicam`: price 5100, min 4630. Верх `Math.round(463000 * 1.07) = 495410` (4954.10 ₽). 5100 → `high`.
+
+`marketing_seller_price` не читаем: на срезе VAN по 762 IN_SALE IVF он совпал с `price.price`.
+
+Сортировка ответа: `low`, затем `high`, затем `no_limit`. Внутри low/high — по модулю отклонения в копейках, по убыванию. Внутри `no_limit` — `offerId` localeCompare `ru`.
+
+Отклонение: `(price - min)` в рублях и процентах от min. Для `no_limit` оба поля `null`.
+
+## API contract
+
+`POST /api/marketplace/stores/:storeId/price-control`
+
+Body: `{ "marketplace": "ozon" }`. Иной marketplace → 400. Неизвестный store → 400. Нет ключей Ozon → 400.
+
+```ts
+type PriceControlRow = {
+  offerId: string;
+  productId: number;
+  sku: number | null;
+  name: string | null;
+  price: number;
+  minPrice: number | null;
+  deviationRub: number | null;
+  deviationPercent: number | null;
+  status: 'low' | 'high' | 'no_limit';
+};
+
+type PriceControlResponse = {
+  storeId: 'ivf' | 'tk';
+  marketplace: 'ozon';
+  analyzedAt: string;
+  upperRatio: 1.07;
+  totalInSale: number;
+  counts: { low: number; high: number; noLimit: number };
+  rows: PriceControlRow[];
+};
+```
+
+Ozon:
+
+1. `POST /v5/product/info/prices`, `filter.visibility = IN_SALE`, `limit: 1000`, cursor до пустой страницы, потолок 20 страниц.
+2. Классификация.
+3. Для строк не `ok`: `POST /v3/product/info/list` пачками по 100 `offer_id` — `name`, `sku`. Ошибка этой догрузки не роняет анализ: имя остаётся `null`.
+
+Таймаут Ozon 60 с, клиент `ozonPost`.
+
+## Components Affected
+
+Новые:
+
+- `backend/src/services/priceControlService.ts` — fetch, classify, sort
+- `backend/src/services/priceControlService.test.ts` — только чистая классификация, без HTTP
+- `frontend/src/pages/PriceControlPage.tsx`
+
+Меняем:
+
+- `backend/src/routes/marketplace.ts` — тонкий POST
+- `backend/package.json` — добавить тест в скрипт `test`
+- `frontend/src/App.tsx` — роут
+- `frontend/src/components/Layout.tsx` — пункт меню после «Отзывы»
+- `frontend/src/api/client.ts` — `analyzePrices(storeId)`
+- `frontend/src/types.ts` — типы ответа
+- `frontend/src/styles/global.css` — модификаторы строк таблицы, без новой визуальной системы
+
+Не трогаем: парсер, заказы, стикеры, кэш товаров, запись цен `/v1/product/import/prices`.
+
+## UI
+
+Решение: `memory-bank/creative/creative-price-control.md`.
+
+- Заголовок «Контроль цен»
+- `clay-card`: кабинет IVF/ТК, один активный, default `ivf`. Маркетплейс: Ozon активен, WB и Яндекс Маркет `disabled`
+- Кнопка `clay-btn` «Анализ цен» / «Считаем...»
+- Сводка-фильтр: три кнопки «Занижена / Завышена / Нет ограничения» со счётчиками API. По умолчанию все группы. Клик оставляет одну, повтор показывает все. Фильтр клиентский
+- Одна таблица `.orders-table`. Фон строки: orange 16% `low`, red 16% `high`, gray 16% `no_limit` через `color-mix` и системные токены
+- Колонки: Товар (артикул, название до 30 символов + `...`, `title` с полным названием, SKU мелко), предельная, ограничение, отклонение `₽ (%)`, статус
+- `< 900px`: таблица скрыта, карточки как `.orders-mobile-card`
+- Пустой результат: «Все цены в коридоре». До первого анализа этот текст не показываем
+- Ошибка: `.error-banner`
+- Смена кабинета сбрасывает результат и фильтр сводки. `StatusBadge` не используем
+
+## Implementation Plan
+
+1. [x] Чистая классификация и unit-тесты (границы копеек, эталон 5100/4630, `no_limit`)
+2. [x] `priceControlService`: пагинация цен, фильтр, догрузка имён
+3. [x] Роут POST и проверка store / marketplace / ключей
+4. [x] Типы, `api.analyzePrices`, страница, роут, пункт меню, стили строк
+5. [x] `npm test` бэкенда 68/68, `tsc` обоих пакетов
+6. [x] Браузер: IVF 762 / завышена 22 / нет ограничения 12; ТК завышена 39; фильтр; сброс при смене кабинета; карточки на 390px
+7. [x] `techContext.md`, `projectbrief.md`, `progress.md`
+8. [x] Колонки сжаты: «Товар» (название 30 + `...`, `title`, SKU) и одно «Отклонение». Браузер IVF: 22 завышено, `580,00 (40,8%)`, карточки 390px
+9. [x] Карточка < 900px компактная: название и SKU в одну строку, три цены в ряд, высота 87px на 390px. Кнопка копирования артикула в таблице и в карточке; клик пишет `offerId` и показывает «Скопировано»
+10. [x] Результаты в `clay-card`, как таблица заказов: фон, скругление, padding 16px вокруг таблицы и карточек
+
+## Creative Phases Required
+
+- [x] UI/UX — `memory-bank/creative/creative-price-control.md`. Одна таблица, фон строки, сводка-фильтр, карточки до 900px
+- [x] Architecture — без изменений плана. Сервис + POST, ключи только на сервере
+- [x] Algorithm — без изменений плана. Копейки, `× 1.07`, границы включительно
+
+## Dependencies
+
+- `getStoreCredentials(storeId)` — `OZON_CLIENT_ID` / `OZON_API_KEY` и `TK_OZON_*`
+- `ozonPost` + rate limit 250 мс
+- `OZON_API_BASE_URL`
+- `isStoreId` / `STORES`
+
+## Challenges & Mitigations
+
+- Каталог вырастет больше 1000: цикл по `cursor`, стоп на 20 страницах с явной ошибкой, если cursor ещё есть
+- 429 Ozon: уже обрабатывает `ozonHttpClient`, текст ошибки уходит на баннер
+- Имена не приехали: строка остаётся, `name: null`, артикул на месте
+- `price` и `marketing_seller_price` когда-нибудь разойдутся: источник истины `price.price`, как в кабинете на эталоне
+- Долгий ответ: кнопка блокируется. Сейчас IVF 762 и ТК 175 укладываются в одну страницу цен
+
+## Testing Strategy
+
+Unit:
+
+- [x] `min` и `price` равны → `ok`
+- [x] `price` равен верхней границе в копейках → `ok`
+- [x] на 1 копейку выше → `high`
+- [x] на 1 копейку ниже min → `low`
+- [x] 5100 / 4630 → `high`
+- [x] min 0, price 0, отрицательные → `no_limit`
+- [x] сортировка групп
+
+Integration с живым Ozon в тест не входит.
+
+Browser: оба кабинета, оба направления подсветки если придут, группа без ограничения на IVF (на срезе 8% их было 15), disabled маркетплейсы, сброс результата при смене кабинета.
+
+## Documentation Plan
+
+- [x] `memory-bank/techContext.md` — endpoint
+- [x] `memory-bank/projectbrief.md` — статус страницы после BUILD
+- [x] `memory-bank/progress.md` — модуль
+- Пользовательский гайд не пишем
+
+## Checkpoints
+
+- [x] Requirements
+- [x] Components
+- [x] Creative: UI зафиксирован, архитектура и формула без изменений
+- [x] Implementation
+- [x] Testing: backend 68/68, браузер IVF и ТК
+- [x] Documentation
+
+## Current Status
+
+- Phase: BUILD complete
+- Status: ready for REFLECT
+- Blockers: нет
+- Команды: `npm test -w backend` 68 pass; `tsc -p backend` и `tsc -p frontend` exit 0
+- Порт 3000 занят Docker, проверка шла на backend `PORT=3010` и `API_PROXY_TARGET`

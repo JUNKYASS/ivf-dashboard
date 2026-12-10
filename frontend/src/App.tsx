@@ -5,6 +5,7 @@ import { OrdersPage } from './pages/OrdersPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { StickersPage } from './pages/StickersPage';
 import { ReviewsPage } from './pages/ReviewsPage';
+import { PriceControlPage } from './pages/PriceControlPage';
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/orders" element={<OrdersPage />} />
         <Route path="/stickers" element={<StickersPage />} />
         <Route path="/reviews" element={<ReviewsPage />} />
+        <Route path="/price-control" element={<PriceControlPage />} />
         <Route path="/settings" element={<SettingsPage />} />
       </Route>
     </Routes>

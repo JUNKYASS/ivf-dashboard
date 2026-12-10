@@ -223,3 +223,27 @@ export type OrdersFetchResponse = {
   marketplaceStatus: Record<StoreId, StoreMarketplaceStatus>;
   groups: OrderGroup[];
 };
+
+export type PriceControlStatus = 'low' | 'high' | 'no_limit';
+
+export type PriceControlRow = {
+  offerId: string;
+  productId: number;
+  sku: number | null;
+  name: string | null;
+  price: number;
+  minPrice: number | null;
+  deviationRub: number | null;
+  deviationPercent: number | null;
+  status: PriceControlStatus;
+};
+
+export type PriceControlResponse = {
+  storeId: StoreId;
+  marketplace: 'ozon';
+  analyzedAt: string;
+  upperRatio: number;
+  totalInSale: number;
+  counts: { low: number; high: number; noLimit: number };
+  rows: PriceControlRow[];
+};

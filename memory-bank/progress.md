@@ -16,6 +16,7 @@
 | Memory Bank | ✅ Инициализирован | 2026-08-09 |
 | Живая документация (`docs/`) | 🔄 В процессе | Структура создана |
 | Отзывы (`/reviews`) | ✅ Готово | WB live API + Ozon MPSTATS; sync WB в Settings; lookup по артикулу |
+| Контроль цен (`/price-control`) | ✅ Готово | Ozon IVF/ТК, `price` vs `min_price` + 7%, только нарушения |
 
 ## Что работает
 - Загрузка и скачивание mapping.xlsx (Settings, per-store)
@@ -53,11 +54,20 @@
 | 2026-08-21 | `orders-mobile-responsive` | `memory-bank/archive/archive-orders-mobile-responsive.md` |
 | 2026-08-10 | `orders-fabric-cut-roll` | `memory-bank/archive/archive-orders-fabric-cut-roll.md` |
 | 2026-08-10 | `orders-warehouse-stock` | `memory-bank/archive/archive-orders-warehouse-stock.md` |
+| 2026-12-06 | `vps-deploy-git-pull` | `memory-bank/archive/archive-vps-deploy-git-pull.md` |
 | 2026-12-05 | `chn-fls-fabric` | `memory-bank/archive/archive-chn-fls-fabric.md` |
 | 2026-12-05 | `vps-env-persist` | `memory-bank/archive/archive-vps-env-persist.md` |
 | 2026-12-05 | `mapping-download` | `memory-bank/archive/archive-mapping-download.md` |
 
 ## История инициализации
+- **2026-12-10**: BUILD — таблица контроля цен в `clay-card`, как таблица заказов
+- **2026-12-10**: BUILD — компактные карточки цен и копирование артикула в буфер
+- **2026-12-10**: BUILD — колонки «Товар» и одно «Отклонение». IVF 762: завышено 22, без ограничения 0
+- **2026-12-10**: BUILD — `price-control-ozon` — страница, API, тесты 68/68. IVF 762: завышено 22, без ограничения 12. ТК: завышено 39
+- **2026-12-10**: CREATIVE — `price-control-ozon` — одна таблица, фон строки, сводка-фильтр → BUILD
+- **2026-12-10**: PLAN — `price-control-ozon` (Level 3), порог 7%
+- **2026-12-10**: VAN — `price-control-ozon` (Level 3). Страница контроля цен Ozon, кабинеты IVF/ТК.
+- **2026-12-06**: ARCHIVE — `vps-deploy-git-pull` — git pull в deploy, GHCR image в compose
 - **2026-12-05**: ARCHIVE — `chn-fls-fabric` — код материала FLS (Чаншу), отрез/рулон
 - **2026-12-05**: ARCHIVE — `vps-env-persist` — bind-mount `.env` на VPS, `resolveEnvFilePath`, tests
 - **2026-12-05**: ARCHIVE — `mapping-download` — скачивание mapping на Settings (GET + иконка ↓)

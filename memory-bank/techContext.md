@@ -47,6 +47,7 @@ ivf-dashboard/
 - `POST /api/marketplace/wb-titles/sync`
 - `POST /api/marketplace/ozon-products/sync`
 - `POST /api/marketplace/orders/fetch`
+- `POST /api/marketplace/stores/:storeId/price-control` — Ozon IN_SALE, коридор `min_price` + 7%
 - `POST /api/marketplace/stickers/ozon` — PDF этикеток FBS awaiting_deliver
 - `POST /api/marketplace/stickers/wb` — PDF стикеров WB на сборке (`confirm` + `waiting` + `supplyId`)
 
