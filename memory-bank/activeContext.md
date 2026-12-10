@@ -2,7 +2,9 @@
 
 ## Focus
 
-**price-control-ozon** (Level 3). BUILD завершён 2026-12-10. Дальше REFLECT.
+**ci-config-storeid-type** (Level 1). Сборка Docker в Actions падала на `tsc`. Фикс в `backend/src/routes/config.ts`, локальный `tsc` зелёный. На сервер уедет после commit + push.
+
+Предыдущая задача **price-control-ozon** (Level 3) всё ещё ждёт `/reflect`.
 
 Страница `/price-control`. Коридор: `min_price <= price.price <= round(min * 1.07)` в копейках.
 

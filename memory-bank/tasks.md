@@ -1,3 +1,19 @@
+# Task: CI build — storeId на `{}`
+
+**ID:** `ci-config-storeid-type`  
+**Complexity:** Level 1 — Quick Bug Fix  
+**Status:** исправлено локально, нужен commit + push
+
+## Bug Fixes
+
+- [x] [Level 1] Fixed: `tsc` падает на `req.params.storeId` (2026-12-11)
+  - Issue: GitHub Actions `build-and-push` → `npm run build` в backend. `TS2339: Property 'storeId' does not exist on type '{}'` в `backend/src/routes/config.ts:65`. Образ не собрался, на сервер ничего не уехало.
+  - Solution: строка была мёртвой. Роут `POST /config/mapping` без `:storeId`, Express 5 типизирует `req.params` как `{}`. Хендлер и так пишет в IVF напрямую. Присвоение удалено.
+  - Files changed: `backend/src/routes/config.ts`
+  - Verification: `npx tsc --noEmit` в `backend` — exit 0
+
+---
+
 # Task: Контроль цен Ozon
 
 **ID:** `price-control-ozon`  

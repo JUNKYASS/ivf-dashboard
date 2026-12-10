@@ -60,9 +60,8 @@ router.post('/config/stores/:storeId/mapping', upload.single('file'), (req, res)
   res.json(getPublicAppConfig());
 });
 
-/** @deprecated */
+/** @deprecated legacy upload, always IVF */
 router.post('/config/mapping', upload.single('file'), (req, res) => {
-  req.params.storeId = 'ivf';
   if (!req.file) {
     res.status(400).json({ error: 'Файл не передан' });
     return;

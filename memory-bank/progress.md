@@ -17,6 +17,7 @@
 | Живая документация (`docs/`) | 🔄 В процессе | Структура создана |
 | Отзывы (`/reviews`) | ✅ Готово | WB live API + Ozon MPSTATS; sync WB в Settings; lookup по артикулу |
 | Контроль цен (`/price-control`) | ✅ Готово | Ozon IVF/ТК, `price` vs `min_price` + 7%, только нарушения |
+| CI build 2026-12-11 | ✅ Фикс локально | `POST /config/mapping`: убрано присвоение `req.params.storeId` на роуте без параметра. Деплой — после push |
 
 ## Что работает
 - Загрузка и скачивание mapping.xlsx (Settings, per-store)
