@@ -85,6 +85,13 @@ export function parseMarketplaceArticleDimensions(marketplaceArticle: string): {
   };
 }
 
+const GOST_DENSITY_MIN_GR = 140;
+
+function formatDensityLabel(densityGr: number): string {
+  const base = `${densityGr}гр`;
+  return densityGr >= GOST_DENSITY_MIN_GR ? `${base} ГОСТ` : base;
+}
+
 export function formatSupplierArticleForCopy(
   marketplaceArticle: string,
   supplierArticle: string,
@@ -93,7 +100,7 @@ export function formatSupplierArticleForCopy(
   const { materialName, widthCm, densityGr } = parseMarketplaceArticleDimensions(marketplaceArticle);
 
   if (materialName && widthCm && densityGr) {
-    return `${materialName} ${widthCm}см ${densityGr}гр / ${quantity} шт / ${supplierArticle}`;
+    return `${materialName} ${widthCm}см ${formatDensityLabel(densityGr)} / ${quantity} шт / ${supplierArticle}`;
   }
 
   if (materialName) {

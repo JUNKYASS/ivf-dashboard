@@ -1,3 +1,101 @@
+# Task: ГОСТ в строке копирования при плотности ≥ 140
+
+**ID:** `supplier-copy-gost-density`
+**Complexity:** Level 2 — Enhancement
+**Status:** BUILD complete. Next: `/reflect`
+**Priority:** High
+**Estimated effort:** Small (~30 мин)
+
+## Description
+
+Кнопка «Скопировать арт. поставщика» на `/orders` собирает текст в `formatSupplierCopyLine`. Для строки с шириной и плотностью, если плотность **≥ 140**, после граммовки пишем ` ГОСТ`.
+
+Было: `Бязь 150см 140гр / 1 шт / 315 рис. Креатив, …`
+Стало: `Бязь 150см 140гр ГОСТ / 1 шт / 315 рис. Креатив, …`
+
+Плотность берётся как сейчас: сегмент `[1]` артикула маркетплейса, 6 цифр, последние 3 (`GT-150140-BZ-…` → 140). Порядок материалов, ширина, количество, артикул поставщика, группировка по кабинетам, жирное количество в HTML — без изменений.
+
+## Requirements
+
+- [x] `densityGr >= 140` → `{density}гр ГОСТ`
+- [x] `densityGr < 140` → `{density}гр` как сейчас (`GT-220120-BZ` → `120гр`)
+- [x] Граница 140 включительно
+- [x] Правило на любой материал, не только бязь (`CHN-150230-OXF600D` → `230гр ГОСТ`)
+- [x] Ветки без пары ширина+плотность не трогаем (`артикул (материал) Кол-во:` и `артикул Кол-во:`)
+- [x] Копирование артикула маркетплейса не трогаем
+- [x] В HTML жирным остаётся только `{quantity} шт`, ` ГОСТ` в префиксе
+
+## Technology Stack
+
+- Frontend: React 19, TypeScript, Vite. Новых пакетов нет.
+- Backend: дубль форматтера, Express + TypeScript. Новых пакетов нет.
+- Тест: `tsx --test` + `node:test`, как остальные тесты репозитория.
+
+## Technology Validation Checkpoints
+
+- [x] Проект уже поднят: frontend `http://localhost:5173/`, backend `http://localhost:3000`
+- [x] Зависимости на месте, новых нет
+- [x] `npx tsc -p frontend --noEmit` — exit 0 (2026-12-11)
+- [x] Hello world не нужен: чистая подстановка строки в существующей функции
+- [x] Тест форматтера: frontend 6/6, backend `npm test` 71/71, `tsc` обоих пакетов exit 0 (2026-12-11)
+
+## Components
+
+Меняем:
+
+- `frontend/src/utils/fabricMaterial.ts` — буфер кнопки. `formatDensityLabel(densityGr)` и вызов в `formatSupplierCopyLine`
+- `backend/src/utils/fabricMaterial.ts` — тот же суффикс в `formatSupplierArticleForCopy`. На кнопку не влияет (вызовов нет), держим близнеца в синхроне
+
+Новый тест:
+
+- `frontend/src/utils/fabricMaterial.test.ts` — `formatOrderRowForCopy`
+
+Не трогаем: сортировку, `OrderSupplierGroup.tsx`, парсер, стикеры, подписи листов Galtex «140гр».
+
+## Implementation Plan
+
+1. [x] `formatDensityLabel`: `>= 140` → `` `${n}гр ГОСТ` ``, иначе `` `${n}гр` ``
+2. [x] Подставить в префикс frontend: `` `${materialName} ${widthCm}см ${formatDensityLabel(densityGr)} / ` ``
+3. [x] Та же подстановка в backend `formatSupplierArticleForCopy`
+4. [x] Тест `npx tsx --test frontend/src/utils/fabricMaterial.test.ts` — 6/6. Backend `src/utils/fabricMaterial.test.ts` в `npm test` — 71/71
+5. [ ] Браузер: страница `/orders` открылась, «Получить заказы» отработал, кнопка «Скопировать арт. поставщика» есть. Клик и чтение буфера не дожаты: инструменты браузера после этого стали отклоняться классификатором. Текст строки закрыт тестом `formatOrderRowForCopy`, его и вызывает кнопка
+
+## Creative Phases Required
+
+Нет. Формат задан, UI кнопки не меняется.
+
+## Dependencies
+
+- `parseMarketplaceArticleDimensions` — плотность уже есть
+- `formatOrderRowForCopy` → `copyRows` в `OrderSupplierGroup.tsx`
+
+## Challenges & Mitigations
+
+- Плотность не распарсилась (нет 6 цифр в сегменте `[1]`): строка остаётся в старой ветке, ГОСТ не приписываем
+- Близнец на backend никто не вызывает: всё равно правим, чтобы формат не разъехался
+- В буфере два MIME (text/plain и text/html): суффикс в обоих, жирный только у количества
+
+## Status
+
+- [x] Initialization complete
+- [x] Planning complete
+- [x] Technology validation complete
+- [x] Implementation
+
+## Commands
+
+- `npx tsx --test frontend/src/utils/fabricMaterial.test.ts` — 6 pass
+- `npm test -w backend` — 71 pass (скрипт гоняет все тесты, включая `src/utils/fabricMaterial.test.ts`)
+- `npx tsc -p frontend --noEmit` и `npx tsc -p backend --noEmit` — exit 0
+
+## Current Status
+
+- Phase: BUILD complete
+- Next: `/reflect`
+- Браузерный буфер не прочитан: см. шаг 5 плана
+
+---
+
 # Task: CI build — storeId на `{}`
 
 **ID:** `ci-config-storeid-type`  

@@ -2,21 +2,21 @@
 
 ## Focus
 
-**ci-config-storeid-type** (Level 1). Сборка Docker в Actions падала на `tsc`. Фикс в `backend/src/routes/config.ts`, локальный `tsc` зелёный. На сервер уедет после commit + push.
+**supplier-copy-gost-density** (Level 2). BUILD complete.
 
-Предыдущая задача **price-control-ozon** (Level 3) всё ещё ждёт `/reflect`.
-
-Страница `/price-control`. Коридор: `min_price <= price.price <= round(min * 1.07)` в копейках.
+Кнопка «Скопировать арт. поставщика» пишет `140гр ГОСТ`, если плотность из сегмента артикула ≥ 140. Ниже порога строка прежняя.
 
 ## Status
 
-Живой прогон: IVF 762 товара, завышена 22, без ограничения 12, занижена 0. ТК завышена 39, без ограничения 0. Тесты бэкенда 68/68.
+Тесты: frontend `fabricMaterial.test.ts` 6/6, backend `npm test` 71/71, `tsc` обоих пакетов exit 0.
+
+Браузер: `/orders` загрузил заказы, кнопка на месте. Клик и буфер не проверены — инструменты браузера отклонил классификатор.
 
 ## Latest Changes
 
-- `priceControlService` + `POST /api/marketplace/stores/:storeId/price-control`
-- `PriceControlPage`: сводка-фильтр, фон строки, компактные карточки до 900px, копирование артикула, результаты в `clay-card`
-- Vite: `API_PROXY_TARGET`, по умолчанию `http://localhost:3000`
+- `formatDensityLabel` в `frontend/src/utils/fabricMaterial.ts` и `backend/src/utils/fabricMaterial.ts`
+- Тесты обоих форматтеров. Frontend `tsconfig.json` исключает `src/**/*.test.ts`, иначе `tsc` видит `node:test`
+- Backend-тест добавлен в скрипт `test`
 
 ## Next
 

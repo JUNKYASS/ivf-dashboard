@@ -33,4 +33,4 @@ Monorepo (npm workspaces):
 - `docs/specs/orders-spec-v1.md` — бывший `md spec 2.md`
 
 ## Текущий фокус
-Инициализация Memory Bank и живая документация проекта.
+Копирование артикулов поставщика на `/orders`: плотность ≥ 140 пишется как `гр ГОСТ`. Сборка `supplier-copy-gost-density` готова, дальше `/reflect`.

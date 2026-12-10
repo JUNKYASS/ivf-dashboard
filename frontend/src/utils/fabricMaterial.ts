@@ -140,6 +140,13 @@ export type FormattedCopyLine = {
   html: string;
 };
 
+const GOST_DENSITY_MIN_GR = 140;
+
+function formatDensityLabel(densityGr: number): string {
+  const base = `${densityGr}гр`;
+  return densityGr >= GOST_DENSITY_MIN_GR ? `${base} ГОСТ` : base;
+}
+
 function formatSupplierCopyLine(
   marketplaceArticle: string,
   supplierArticle: string,
@@ -148,7 +155,7 @@ function formatSupplierCopyLine(
   const { materialName, widthCm, densityGr } = parseMarketplaceArticleDimensions(marketplaceArticle);
 
   if (materialName && widthCm && densityGr) {
-    const prefix = `${materialName} ${widthCm}см ${densityGr}гр / `;
+    const prefix = `${materialName} ${widthCm}см ${formatDensityLabel(densityGr)} / `;
     const qtyPart = `${quantity} шт`;
     const suffix = ` / ${supplierArticle}`;
     return {
