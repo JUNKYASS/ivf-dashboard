@@ -1942,6 +1942,10 @@ select {
   gap: 12px;
 }
 
+.price-control-page .orders-actions .file-upload-wrap {
+  width: min(100%, 480px);
+}
+
 .price-control-summary {
   display: flex;
   flex-wrap: wrap;

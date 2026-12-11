@@ -240,7 +240,7 @@ export type PriceControlRow = {
 
 export type PriceControlResponse = {
   storeId: StoreId;
-  marketplace: 'ozon';
+  marketplace: 'ozon' | 'wb' | 'ym';
   analyzedAt: string;
   upperRatio: number;
   totalInSale: number;

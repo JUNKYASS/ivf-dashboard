@@ -117,12 +117,22 @@ export const api = {
       method: 'POST',
     }),
 
-  analyzePrices: (storeId: StoreId) =>
-    request<PriceControlResponse>(`/api/marketplace/stores/${storeId}/price-control`, {
+  analyzePrices: (storeId: StoreId, marketplace: 'ozon' | 'wb' | 'ym' = 'ozon', file?: File) => {
+    if (marketplace === 'wb') {
+      const form = new FormData();
+      form.append('marketplace', 'wb');
+      if (file) form.append('file', file);
+      return request<PriceControlResponse>(`/api/marketplace/stores/${storeId}/price-control`, {
+        method: 'POST',
+        body: form,
+      });
+    }
+    return request<PriceControlResponse>(`/api/marketplace/stores/${storeId}/price-control`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ marketplace: 'ozon' }),
-    }),
+      body: JSON.stringify({ marketplace }),
+    });
+  },
 
   getReviewsCacheStatus: () => request<ReviewsCacheStatus>('/api/marketplace/reviews/status'),
 

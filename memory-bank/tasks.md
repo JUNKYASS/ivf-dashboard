@@ -143,7 +143,7 @@
 
 - [ ] Роут `/price-control`, пункт навигации «Контроль цен»
 - [ ] Один кабинет за запрос: IVF или ТК. Ключи из `getStoreCredentials`
-- [ ] Маркетплейс: Ozon работает. WB и Яндекс Маркет на экране, кнопки disabled
+- [x] Маркетплейс: Ozon, Wildberries, Яндекс Маркет. Кнопка читает только выбранный. Яндекс: только `offer-prices` кабинета, без карточек и без обхода FBS/FBY/DBS
 - [ ] Кнопка «Анализ цен», без фонового опроса и без записи цен
 - [ ] Товары `visibility: IN_SALE`
 - [ ] Предельная цена = `price.price`. Ограничение = `price.min_price`
@@ -319,8 +319,7 @@ Browser: оба кабинета, оба направления подсветк
 
 ## Current Status
 
-- Phase: BUILD complete
-- Status: ready for REFLECT
+- Phase: BUILD — Яндекс Маркет
+- Status: Яндекс только `offer-prices`. IVF: 3,4 с, проверено 2343, занижена 31, завышена 2047, нет ограничения 157. Фильтр `PUBLISHED` снят вместе с обходом магазинов
 - Blockers: нет
-- Команды: `npm test -w backend` 68 pass; `tsc -p backend` и `tsc -p frontend` exit 0
-- Порт 3000 занят Docker, проверка шла на backend `PORT=3010` и `API_PROXY_TARGET`
+- Команды: `ymPriceControlService.test.ts` и `priceControlService.test.ts` зелёные; `tsc` backend и frontend exit 0

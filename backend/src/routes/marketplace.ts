@@ -28,6 +28,8 @@ import {
   saveWarehouseStock,
 } from '../services/warehouseStockService';
 import { analyzeOzonPrices } from '../services/priceControlService';
+import { analyzeWbPrices } from '../services/wbPriceControlService';
+import { analyzeYmPrices } from '../services/ymPriceControlService';
 import { decodeUploadedFileName } from '../utils/uploadedFileName';
 
 const router = Router();
@@ -228,7 +230,7 @@ router.post('/marketplace/ym-products/sync', async (_req, res, next) => {
   }
 });
 
-router.post('/marketplace/stores/:storeId/price-control', async (req, res, next) => {
+router.post('/marketplace/stores/:storeId/price-control', upload.single('file'), async (req, res, next) => {
   const storeId = String(req.params.storeId);
   if (!isStoreId(storeId)) {
     res.status(400).json({ error: 'Неизвестный кабинет' });
@@ -236,20 +238,41 @@ router.post('/marketplace/stores/:storeId/price-control', async (req, res, next)
   }
 
   const marketplace = (req.body as { marketplace?: unknown } | undefined)?.marketplace;
-  if (marketplace !== 'ozon') {
-    res.status(400).json({ error: 'Контроль цен пока доступен только для Ozon' });
-    return;
-  }
 
   try {
-    const credentials = getStoreCredentials(storeId);
-    if (!credentials.ozonClientId || !credentials.ozonApiKey) {
-      res.status(400).json({ error: 'Не настроены Ozon API ключи' });
+    if (marketplace === 'ozon') {
+      const credentials = getStoreCredentials(storeId);
+      if (!credentials.ozonClientId || !credentials.ozonApiKey) {
+        res.status(400).json({ error: 'Не настроены Ozon API ключи' });
+        return;
+      }
+      const result = await analyzeOzonPrices(storeId, credentials.ozonClientId, credentials.ozonApiKey);
+      res.json(result);
       return;
     }
 
-    const result = await analyzeOzonPrices(storeId, credentials.ozonClientId, credentials.ozonApiKey);
-    res.json(result);
+    if (marketplace === 'wb') {
+      if (!req.file?.buffer) {
+        res.status(400).json({ error: 'Загрузите Excel с минимальными ценами' });
+        return;
+      }
+      const result = analyzeWbPrices(storeId, req.file.buffer);
+      res.json(result);
+      return;
+    }
+
+    if (marketplace === 'ym') {
+      const credentials = getStoreCredentials(storeId);
+      if (!credentials.ymApiToken) {
+        res.status(400).json({ error: 'Не настроен YM API токен для этого кабинета' });
+        return;
+      }
+      const result = await analyzeYmPrices(storeId, credentials.ymApiToken);
+      res.json(result);
+      return;
+    }
+
+    res.status(400).json({ error: 'Контроль цен пока доступен только для Ozon, Wildberries и Яндекс Маркета' });
   } catch (error) {
     next(error);
   }

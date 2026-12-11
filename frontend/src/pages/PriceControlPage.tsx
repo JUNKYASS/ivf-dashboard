@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api/client';
+import { FileUploadField } from '../components/FileUploadField';
 import { STORES } from '../stores/registry';
 import type { PriceControlResponse, PriceControlRow, PriceControlStatus, StoreId } from '../types';
 import { copyToClipboard } from '../utils/copyToClipboard';
 
-const MARKETPLACES = [
+type MarketplaceId = 'ozon' | 'wb' | 'ym';
+
+const MARKETPLACES: { id: MarketplaceId; label: string; enabled: boolean }[] = [
   { id: 'ozon', label: 'Ozon', enabled: true },
-  { id: 'wb', label: 'Wildberries', enabled: false },
-  { id: 'ym', label: 'Яндекс Маркет', enabled: false },
-] as const;
+  { id: 'wb', label: 'Wildberries', enabled: true },
+  { id: 'ym', label: 'Яндекс Маркет', enabled: true },
+];
 
 const STATUS_FILTERS: { id: PriceControlStatus; label: string; countKey: keyof PriceControlResponse['counts'] }[] = [
   { id: 'low', label: 'Занижена', countKey: 'low' },
@@ -47,6 +50,8 @@ function statusLabel(status: PriceControlStatus): string {
 
 export function PriceControlPage() {
   const [storeId, setStoreId] = useState<StoreId>('ivf');
+  const [marketplace, setMarketplace] = useState<MarketplaceId>('ozon');
+  const [minPriceFile, setMinPriceFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<PriceControlResponse | null>(null);
@@ -60,12 +65,20 @@ export function PriceControlPage() {
     setStatusFilter(null);
   };
 
+  const selectMarketplace = (next: MarketplaceId) => {
+    if (next === marketplace || loading) return;
+    setMarketplace(next);
+    setResult(null);
+    setError(null);
+    setStatusFilter(null);
+  };
+
   const analyze = async () => {
     setLoading(true);
     setError(null);
     setStatusFilter(null);
     try {
-      const data = await api.analyzePrices(storeId);
+      const data = await api.analyzePrices(storeId, marketplace, minPriceFile ?? undefined);
       setResult(data);
     } catch (reason) {
       setResult(null);
@@ -100,20 +113,35 @@ export function PriceControlPage() {
             ))}
           </div>
           <div className="orders-catalog-filters" role="group" aria-label="Маркетплейс">
-            {MARKETPLACES.map((marketplace) => (
+            {MARKETPLACES.map((item) => (
               <button
-                key={marketplace.id}
+                key={item.id}
                 type="button"
-                className={`clay-btn clay-btn-secondary${marketplace.id === 'ozon' ? ' is-active' : ''}`}
-                aria-pressed={marketplace.id === 'ozon'}
-                disabled={!marketplace.enabled || loading}
+                className={`clay-btn clay-btn-secondary${item.id === marketplace ? ' is-active' : ''}`}
+                aria-pressed={item.id === marketplace}
+                disabled={!item.enabled || loading}
+                onClick={() => {
+                  if (item.enabled) selectMarketplace(item.id);
+                }}
               >
-                {marketplace.label}
+                {item.label}
               </button>
             ))}
           </div>
         </div>
-        <button type="button" className="clay-btn" disabled={loading} onClick={() => void analyze()}>
+        {marketplace === 'wb' && (
+          <FileUploadField
+            file={minPriceFile}
+            onChange={setMinPriceFile}
+            placeholder="Цены WB"
+          />
+        )}
+        <button
+          type="button"
+          className="clay-btn"
+          disabled={loading || (marketplace === 'wb' && !minPriceFile)}
+          onClick={() => void analyze()}
+        >
           {loading ? 'Считаем...' : 'Анализ цен'}
         </button>
       </section>

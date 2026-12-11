@@ -2,9 +2,9 @@
 
 ## Focus
 
-**supplier-copy-gost-density** (Level 2). BUILD complete.
+**price-control-ozon** — Яндекс: только `POST /v2/businesses/{id}/offer-prices` (`value` и `minimumForBestseller`). Без обхода магазинов и без карточек. WB по-прежнему из Excel.
 
-Кнопка «Скопировать арт. поставщика» пишет `140гр ГОСТ`, если плотность из сегмента артикула ≥ 140. Ниже порога строка прежняя.
+ГОСТ в копировании артикула поставщика (`supplier-copy-gost-density`) собран и ждёт `/reflect`.
 
 ## Status
 

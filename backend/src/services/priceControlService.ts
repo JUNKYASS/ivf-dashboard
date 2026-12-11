@@ -23,9 +23,11 @@ export type PriceControlRow = {
   status: Exclude<PriceControlStatus, 'ok'>;
 };
 
+export type PriceControlMarketplace = 'ozon' | 'wb' | 'ym';
+
 export type PriceControlResponse = {
   storeId: StoreId;
-  marketplace: 'ozon';
+  marketplace: PriceControlMarketplace;
   analyzedAt: string;
   upperRatio: typeof PRICE_CONTROL_UPPER_RATIO;
   totalInSale: number;
@@ -33,7 +35,7 @@ export type PriceControlResponse = {
   rows: PriceControlRow[];
 };
 
-type RawPriceItem = {
+export type RawPriceItem = {
   product_id?: number;
   offer_id?: string;
   price?: {
@@ -166,11 +168,12 @@ export function assemblePriceControl(
   storeId: StoreId,
   items: RawPriceItem[],
   analyzedAt: string,
+  marketplace: PriceControlMarketplace = 'ozon',
 ): PriceControlResponse {
   const rows = buildPriceControlRows(items);
   return {
     storeId,
-    marketplace: 'ozon',
+    marketplace,
     analyzedAt,
     upperRatio: PRICE_CONTROL_UPPER_RATIO,
     totalInSale: countInSale(items),
