@@ -6,6 +6,7 @@ import {
   applyInSaleAvailability,
   assemblePriceControl,
   type PriceControlResponse,
+  type RawPriceItem,
 } from './priceControlService';
 import { fetchYmBusinessContext, ymHeaders } from './ymApiUtils';
 
