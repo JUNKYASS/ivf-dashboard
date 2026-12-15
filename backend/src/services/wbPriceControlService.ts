@@ -2,12 +2,13 @@ import * as XLSX from 'xlsx';
 import type { StoreId } from '../stores/registry';
 import { normalizeArticle } from './mappingLookupService';
 import {
+  applyInSaleAvailability,
   assemblePriceControl,
   type PriceControlResponse,
   type PriceControlRow,
   type RawPriceItem,
 } from './priceControlService';
-import { getWbTitlesCache } from './wbTitlesCacheService';
+import { fetchWbVendorCodesOnSale, getWbTitlesCache } from './wbTitlesCacheService';
 
 const SELLER_ARTICLE_HEADER = 'артикул продавца';
 const WB_ARTICLE_HEADER = 'артикул wb';
@@ -107,7 +108,15 @@ function attachWbNames(storeId: StoreId, rows: PriceControlRow[]): void {
   }
 }
 
-export function analyzeWbPrices(storeId: StoreId, file: Buffer): PriceControlResponse {
+export async function analyzeWbPrices(
+  storeId: StoreId,
+  file: Buffer,
+  apiToken: string,
+): Promise<PriceControlResponse> {
+  const saleTask = fetchWbVendorCodesOnSale(apiToken)
+    .then((offerIds) => ({ ok: true as const, offerIds }))
+    .catch((error: unknown) => ({ ok: false as const, error }));
+
   const result = assemblePriceControl(
     storeId,
     wbSheetToPriceItems(parseWbPriceSheet(file)),
@@ -115,5 +124,13 @@ export function analyzeWbPrices(storeId: StoreId, file: Buffer): PriceControlRes
     'wb',
   );
   attachWbNames(storeId, result.rows);
+
+  const sale = await saleTask;
+  applyInSaleAvailability(
+    result,
+    sale,
+    'Не удалось получить карточки WB (Content API)',
+  );
+
   return result;
 }

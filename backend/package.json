@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "test": "tsx --test src/services/labelPdfService.test.ts src/services/wbLabelsService.test.ts src/services/stickersSortService.test.ts src/services/printedLabelsService.test.ts src/services/reviewsCacheService.test.ts src/services/mpstatsService.test.ts src/services/ymProductCacheService.test.ts src/services/ymOrderFilter.test.ts src/services/ymLabelsService.test.ts src/services/fabricSaleTypeService.test.ts src/services/marketplaceEnvService.test.ts src/services/priceControlService.test.ts src/services/wbPriceControlService.test.ts src/services/ymPriceControlService.test.ts src/utils/fabricMaterial.test.ts",
+    "test": "tsx --test src/services/labelPdfService.test.ts src/services/wbLabelsService.test.ts src/services/stickersSortService.test.ts src/services/printedLabelsService.test.ts src/services/reviewsCacheService.test.ts src/services/mpstatsService.test.ts src/services/ymProductCacheService.test.ts src/services/ymOrderFilter.test.ts src/services/ymLabelsService.test.ts src/services/fabricSaleTypeService.test.ts src/services/marketplaceEnvService.test.ts src/services/priceControlService.test.ts src/services/priceMedianWatchService.test.ts src/services/ozonActionsSnapshot.test.ts src/services/ozonActionsBoost.test.ts src/services/wbPriceControlService.test.ts src/services/ymPriceControlService.test.ts src/utils/fabricMaterial.test.ts",
     "start": "cross-env NODE_ENV=production node dist/index.js"
   },
   "dependencies": {
@@ -16,6 +16,7 @@
     "express-basic-auth": "^1.2.1",
     "fast-xml-parser": "^5.2.3",
     "multer": "^2.0.1",
+    "pg": "^8.16.3",
     "pdf-lib": "^1.17.1",
     "xlsx": "^0.18.5"
   },
@@ -24,6 +25,7 @@
     "@types/express": "^5.0.2",
     "@types/multer": "^1.4.12",
     "@types/node": "^22.15.21",
+    "@types/pg": "^8.15.5",
     "cross-env": "^7.0.3",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3"

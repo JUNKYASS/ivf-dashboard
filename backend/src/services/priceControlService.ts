@@ -1,5 +1,6 @@
 import { OZON_API_BASE_URL } from '../constants';
 import type { StoreId } from '../stores/registry';
+import type { ElasticCandidateFit, PriceActionRef, PriceBoost } from './ozonActionsBoost';
 import { ozonPost, ozonRequestHeaders } from './ozonHttpClient';
 
 /** Верх коридора: ограничение + 7%, граница включительно. */
@@ -7,9 +8,10 @@ export const PRICE_CONTROL_UPPER_RATIO = 1.07;
 
 const PRICE_PAGE_LIMIT = 1000;
 const MAX_PRICE_PAGES = 20;
-const INFO_BATCH_SIZE = 100;
+const IN_SALE_PAGE_LIMIT = 1000;
+const MAX_IN_SALE_PAGES = 200;
 
-export type PriceControlStatus = 'low' | 'high' | 'no_limit' | 'ok';
+export type PriceControlStatus = 'low' | 'high' | 'no_limit' | 'ok' | 'raise';
 
 export type PriceControlRow = {
   offerId: string;
@@ -20,7 +22,11 @@ export type PriceControlRow = {
   minPrice: number | null;
   deviationRub: number | null;
   deviationPercent: number | null;
-  status: Exclude<PriceControlStatus, 'ok'>;
+  status: PriceControlStatus;
+  inSale?: boolean;
+  boost?: PriceBoost | null;
+  actions?: PriceActionRef[];
+  elasticFit?: ElasticCandidateFit | null;
 };
 
 export type PriceControlMarketplace = 'ozon' | 'wb' | 'ym';
@@ -31,8 +37,14 @@ export type PriceControlResponse = {
   analyzedAt: string;
   upperRatio: typeof PRICE_CONTROL_UPPER_RATIO;
   totalInSale: number;
-  counts: { low: number; high: number; noLimit: number };
+  counts: { low: number; high: number; noLimit: number; raise: number };
   rows: PriceControlRow[];
+  /** Сколько offerId «в продаже» вернул маркетплейс (не только строки с отклонением цены). */
+  inSaleOfferTotal?: number;
+  inSaleStatus?: 'ok' | 'unavailable';
+  inSaleError?: string | null;
+  boostStatus?: 'ok' | 'unavailable';
+  boostError?: string | null;
 };
 
 export type RawPriceItem = {
@@ -49,21 +61,12 @@ type PricesResponse = {
   cursor?: string;
 };
 
-type ProductInfo = {
-  offer_id?: string;
-  name?: string;
-  sku?: number | string;
-};
-
-type ProductInfoResponse = {
-  items?: ProductInfo[];
-  result?: { items?: ProductInfo[] };
-};
-
 const STATUS_ORDER: Record<PriceControlRow['status'], number> = {
-  low: 0,
-  high: 1,
-  no_limit: 2,
+  raise: 0,
+  low: 1,
+  high: 2,
+  no_limit: 3,
+  ok: 4,
 };
 
 function parseMoney(value: unknown): number {
@@ -83,7 +86,7 @@ function roundPercent(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
-export function classifyOzonPrice(price: number, minPrice: number): PriceControlStatus {
+export function classifyOzonPrice(price: number, minPrice: number): Exclude<PriceControlStatus, 'raise'> {
   const priceK = Math.round(price * 100);
   const minK = Math.round(minPrice * 100);
   if (priceK <= 0 || minK <= 0) return 'no_limit';
@@ -105,7 +108,7 @@ export function comparePriceControlRows(left: PriceControlRow, right: PriceContr
   return left.offerId.localeCompare(right.offerId, 'ru');
 }
 
-export function buildPriceControlRows(items: RawPriceItem[]): PriceControlRow[] {
+export function buildPriceControlRows(items: RawPriceItem[], keepOk = false): PriceControlRow[] {
   const rows: PriceControlRow[] = [];
 
   for (const item of items) {
@@ -115,7 +118,7 @@ export function buildPriceControlRows(items: RawPriceItem[]): PriceControlRow[] 
     const price = parseMoney(item.price?.price);
     const minPrice = parseMoney(item.price?.min_price);
     const status = classifyOzonPrice(price, minPrice);
-    if (status === 'ok') continue;
+    if (status === 'ok' && !keepOk) continue;
 
     const limited = status !== 'no_limit';
     rows.push({
@@ -139,20 +142,73 @@ export function countInSale(items: RawPriceItem[]): number {
   return items.filter((item) => item.offer_id?.trim()).length;
 }
 
-export function applyProductInfo(rows: PriceControlRow[], infos: ProductInfo[]): void {
-  const byOffer = new Map<string, ProductInfo>();
-  for (const info of infos) {
-    const offerId = info.offer_id?.trim();
-    if (offerId) byOffer.set(offerId, info);
+export function appendPublishedInSaleOkRows(
+  rows: PriceControlRow[],
+  items: RawPriceItem[],
+  published: ReadonlySet<string>,
+): PriceControlRow[] {
+  const existing = new Set(rows.map((row) => row.offerId.trim()));
+  const extra: PriceControlRow[] = [];
+
+  for (const item of items) {
+    const offerId = item.offer_id?.trim();
+    if (!offerId || !published.has(offerId) || existing.has(offerId)) continue;
+
+    const price = parseMoney(item.price?.price);
+    const minPrice = parseMoney(item.price?.min_price);
+    const status = classifyOzonPrice(price, minPrice);
+    if (status !== 'ok') continue;
+
+    extra.push({
+      offerId,
+      productId: item.product_id ?? 0,
+      sku: null,
+      name: null,
+      price,
+      minPrice,
+      deviationRub: 0,
+      deviationPercent: 0,
+      status: 'ok',
+    });
+    existing.add(offerId);
   }
 
+  if (extra.length === 0) return rows;
+  return [...rows, ...extra].sort(comparePriceControlRows);
+}
+
+export function applyInSaleAvailability(
+  result: PriceControlResponse,
+  sale: { ok: true; offerIds: Iterable<string> } | { ok: false; error: unknown },
+  unavailableMessage: string,
+): void {
+  if (sale.ok) {
+    const onSale = new Set<string>();
+    for (const offerId of sale.offerIds) {
+      const key = offerId.trim();
+      if (key) onSale.add(key);
+    }
+    markInSale(result.rows, onSale);
+    result.inSaleOfferTotal = onSale.size;
+    result.inSaleStatus = 'ok';
+    result.inSaleError = null;
+    return;
+  }
+  markInSale(result.rows, []);
+  result.inSaleOfferTotal = undefined;
+  result.inSaleStatus = 'unavailable';
+  const { error } = sale;
+  result.inSaleError = error instanceof Error ? error.message : unavailableMessage;
+}
+
+export function markInSale(rows: { offerId: string; inSale?: boolean }[], offerIds: Iterable<string>): void {
+  const onSale = new Set<string>();
+  for (const offerId of offerIds) {
+    const key = offerId.trim();
+    if (key) onSale.add(key);
+  }
   for (const row of rows) {
-    const info = byOffer.get(row.offerId);
-    if (!info) continue;
-    const name = info.name?.trim();
-    row.name = name || null;
-    const sku = typeof info.sku === 'number' ? info.sku : Number(info.sku);
-    row.sku = Number.isFinite(sku) && sku > 0 ? sku : null;
+    row.inSale = onSale.has(row.offerId.trim());
   }
 }
 
@@ -161,6 +217,7 @@ function countsOf(rows: PriceControlRow[]): PriceControlResponse['counts'] {
     low: rows.filter((row) => row.status === 'low').length,
     high: rows.filter((row) => row.status === 'high').length,
     noLimit: rows.filter((row) => row.status === 'no_limit').length,
+    raise: rows.filter((row) => row.boost?.signal === 'raise').length,
   };
 }
 
@@ -170,7 +227,7 @@ export function assemblePriceControl(
   analyzedAt: string,
   marketplace: PriceControlMarketplace = 'ozon',
 ): PriceControlResponse {
-  const rows = buildPriceControlRows(items);
+  const rows = buildPriceControlRows(items, marketplace === 'ozon');
   return {
     storeId,
     marketplace,
@@ -182,7 +239,7 @@ export function assemblePriceControl(
   };
 }
 
-async function fetchInSalePrices(clientId: string, apiKey: string): Promise<RawPriceItem[]> {
+async function fetchOzonPrices(clientId: string, apiKey: string): Promise<RawPriceItem[]> {
   const items: RawPriceItem[] = [];
   let cursor = '';
   const headers = ozonRequestHeaders(clientId, apiKey);
@@ -192,7 +249,7 @@ async function fetchInSalePrices(clientId: string, apiKey: string): Promise<RawP
       `${OZON_API_BASE_URL}/v5/product/info/prices`,
       {
         cursor,
-        filter: { visibility: 'IN_SALE' },
+        filter: { visibility: 'ALL' },
         limit: PRICE_PAGE_LIMIT,
       },
       headers,
@@ -214,24 +271,49 @@ async function fetchInSalePrices(clientId: string, apiKey: string): Promise<RawP
   return items;
 }
 
-async function attachNames(clientId: string, apiKey: string, rows: PriceControlRow[]): Promise<void> {
-  if (rows.length === 0) return;
+type OzonListItem = {
+  offer_id?: string;
+};
+
+type OzonProductListResponse = {
+  result?: {
+    items?: OzonListItem[];
+    last_id?: string;
+  };
+};
+
+async function fetchInSaleOfferIds(clientId: string, apiKey: string): Promise<Set<string>> {
+  const offerIds = new Set<string>();
+  let lastId = '';
   const headers = ozonRequestHeaders(clientId, apiKey);
 
-  for (let index = 0; index < rows.length; index += INFO_BATCH_SIZE) {
-    const offerIds = rows.slice(index, index + INFO_BATCH_SIZE).map((row) => row.offerId);
-    try {
-      const data = await ozonPost<ProductInfoResponse>(
-        `${OZON_API_BASE_URL}/v3/product/info/list`,
-        { offer_id: offerIds, product_id: [], sku: [] },
-        headers,
-        { timeout: 60_000 },
-      );
-      applyProductInfo(rows, data.items ?? data.result?.items ?? []);
-    } catch {
-      // Имя не критично: строка остаётся с артикулом.
+  for (let page = 0; page < MAX_IN_SALE_PAGES; page += 1) {
+    const data = await ozonPost<OzonProductListResponse>(
+      `${OZON_API_BASE_URL}/v3/product/list`,
+      {
+        filter: { visibility: 'IN_SALE' },
+        last_id: lastId,
+        limit: IN_SALE_PAGE_LIMIT,
+      },
+      headers,
+      { timeout: 60_000 },
+    );
+    const items = data.result?.items ?? [];
+    for (const item of items) {
+      const offerId = item.offer_id?.trim();
+      if (offerId) offerIds.add(offerId);
     }
+
+    const nextLastId = data.result?.last_id?.trim() ?? '';
+    const done = items.length === 0 || !nextLastId || nextLastId === lastId || items.length < IN_SALE_PAGE_LIMIT;
+    if (done) return offerIds;
+    if (page === MAX_IN_SALE_PAGES - 1) {
+      throw new Error('Ozon вернул слишком много страниц товаров в продаже.');
+    }
+    lastId = nextLastId;
   }
+
+  return offerIds;
 }
 
 export async function analyzeOzonPrices(
@@ -239,8 +321,14 @@ export async function analyzeOzonPrices(
   clientId: string,
   apiKey: string,
 ): Promise<PriceControlResponse> {
-  const items = await fetchInSalePrices(clientId, apiKey);
+  const saleTask = fetchInSaleOfferIds(clientId, apiKey)
+    .then((offerIds) => ({ ok: true as const, offerIds }))
+    .catch((error: unknown) => ({ ok: false as const, error }));
+  const items = await fetchOzonPrices(clientId, apiKey);
   const result = assemblePriceControl(storeId, items, new Date().toISOString());
-  await attachNames(clientId, apiKey, result.rows);
+  const sale = await saleTask;
+
+  applyInSaleAvailability(result, sale, 'Не удалось получить товары в продаже');
+
   return result;
 }

@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { assemblePriceControl } from './priceControlService';
-import { ymOffersToPriceItems, type YmPricedOffer } from './ymPriceControlService';
+import {
+  mergeYmPublishedOfferIds,
+  ymOffersToPriceItems,
+  type YmPricedOffer,
+} from './ymPriceControlService';
+
+test('объединение PUBLISHED offerId дедуплицирует и режет пробелы', () => {
+  const merged = mergeYmPublishedOfferIds([' A ', 'B', 'A', '  ', 'C']);
+  assert.deepEqual([...merged].sort(), ['A', 'B', 'C']);
+});
 
 test('ваша цена 12952 при минимуме 7950 завышена, пустой минимум — нет ограничения', () => {
   const prices = new Map<string, YmPricedOffer>([

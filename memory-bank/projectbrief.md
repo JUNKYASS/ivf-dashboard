@@ -19,7 +19,7 @@
 | `/parser` | Парсер остатков | Реализовано |
 | `/orders` | Обработка заказов | Реализовано |
 | `/stickers` | Генерация стикеров | Этикетки 58×40 + артикул МП |
-| `/price-control` | Контроль цен | Ozon IVF/ТК, коридор +7% к ограничению |
+| `/price-control` | Контроль цен | Ozon ALL, WB Excel, Яндекс цены кабинета. Коридор +7%. Архив `archive-price-control-ozon` |
 
 ## Архитектура
 Monorepo (npm workspaces):
@@ -33,4 +33,4 @@ Monorepo (npm workspaces):
 - `docs/specs/orders-spec-v1.md` — бывший `md spec 2.md`
 
 ## Текущий фокус
-Копирование артикулов поставщика на `/orders`: плотность ≥ 140 пишется как `гр ГОСТ`. Сборка `supplier-copy-gost-density` готова, дальше `/reflect`.
+Контроль цен Ozon: к коридору добавлен снимок эластичного буста (`price-control-ozon-boost`). На живом IVF чип «Поднять» пустой. ГОСТ в копировании артикула собран, `/reflect` отложен.

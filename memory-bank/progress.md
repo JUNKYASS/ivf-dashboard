@@ -16,7 +16,7 @@
 | Memory Bank | ✅ Инициализирован | 2026-08-09 |
 | Живая документация (`docs/`) | 🔄 В процессе | Структура создана |
 | Отзывы (`/reviews`) | ✅ Готово | WB live API + Ozon MPSTATS; sync WB в Settings; lookup по артикулу |
-| Контроль цен (`/price-control`) | ✅ Готово | Ozon и Яндекс по API, WB из Excel. Коридор 7%. Яндекс: только цены кабинета, без карточек и без обхода магазинов |
+| Контроль цен (`/price-control`) | 🔄 Метки «ждут медиану» в Postgres per `ivf`/`tk` | Ozon ALL, тогл «В продаже», снимок в localStorage. Чип «Ждут медиану», колонка toggle |
 | CI build 2026-12-11 | ✅ Фикс локально | `POST /config/mapping`: убрано присвоение `req.params.storeId` на роуте без параметра. Деплой — после push |
 
 ## Что работает
@@ -41,6 +41,8 @@
 
 | Дата | Task ID | Архив |
 |------|---------|-------|
+| 2026-12-13 | `price-control-ozon-filters` | `memory-bank/archive/archive-price-control-ozon-filters.md` |
+| 2026-12-12 | `price-control-ozon` | `memory-bank/archive/archive-price-control-ozon.md` |
 | 2026-11-18 | `sticker-sort-cut-length` | `memory-bank/archive/archive-sticker-sort-cut-length.md` |
 | 2026-09-04 | `stickers-ozon-unprinted-filter` | `memory-bank/archive/archive-stickers-ozon-unprinted-filter.md` |
 | 2026-08-25 | `settings-page-consolidation` | `memory-bank/archive/archive-settings-page-consolidation.md` |
@@ -61,6 +63,8 @@
 | 2026-12-05 | `mapping-download` | `memory-bank/archive/archive-mapping-download.md` |
 
 ## История инициализации
+- **2026-12-13**: ARCHIVE — `price-control-ozon-filters` — весь кабинет Ozon, тогл «В продаже», снимок в localStorage, акции с кнопки сняты
+- **2026-12-12**: ARCHIVE — `price-control-ozon` — Ozon ALL, WB Excel, Яндекс только цены кабинета
 - **2026-12-10**: BUILD — таблица контроля цен в `clay-card`, как таблица заказов
 - **2026-12-10**: BUILD — компактные карточки цен и копирование артикула в буфер
 - **2026-12-10**: BUILD — колонки «Товар» и одно «Отклонение». IVF 762: завышено 22, без ограничения 0

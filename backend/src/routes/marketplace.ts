@@ -27,6 +27,17 @@ import {
   getWarehouseStockStatus,
   saveWarehouseStock,
 } from '../services/warehouseStockService';
+import {
+  assertMedianWatchMarketplace,
+  listMedianWatch,
+  MedianWatchStorageError,
+  setMedianWatchActive,
+  type MedianWatchMarketplace,
+} from '../services/priceMedianWatchService';
+import {
+  enrichOzonRowsWithBoost,
+  type PriceControlBoostRequestRow,
+} from '../services/ozonPriceControlBoost';
 import { analyzeOzonPrices } from '../services/priceControlService';
 import { analyzeWbPrices } from '../services/wbPriceControlService';
 import { analyzeYmPrices } from '../services/ymPriceControlService';
@@ -34,6 +45,18 @@ import { decodeUploadedFileName } from '../utils/uploadedFileName';
 
 const router = Router();
 const upload = multer({ storage: multer.memoryStorage() });
+
+async function medianWatchOfferIdsForResponse(
+  storeId: Parameters<typeof listMedianWatch>[0],
+  marketplace: MedianWatchMarketplace,
+): Promise<string[]> {
+  try {
+    return await listMedianWatch(storeId, marketplace);
+  } catch (error) {
+    if (error instanceof MedianWatchStorageError) return [];
+    throw error;
+  }
+}
 
 function buildMarketplaceApiResponse() {
   const stores = {} as Record<
@@ -247,7 +270,8 @@ router.post('/marketplace/stores/:storeId/price-control', upload.single('file'),
         return;
       }
       const result = await analyzeOzonPrices(storeId, credentials.ozonClientId, credentials.ozonApiKey);
-      res.json(result);
+      const medianWatchOfferIds = await medianWatchOfferIdsForResponse(storeId, 'ozon');
+      res.json({ ...result, medianWatchOfferIds });
       return;
     }
 
@@ -256,8 +280,14 @@ router.post('/marketplace/stores/:storeId/price-control', upload.single('file'),
         res.status(400).json({ error: 'Загрузите Excel с минимальными ценами' });
         return;
       }
-      const result = analyzeWbPrices(storeId, req.file.buffer);
-      res.json(result);
+      const credentials = getStoreCredentials(storeId);
+      if (!credentials.wbApiToken) {
+        res.status(400).json({ error: 'Не настроен WB_API_TOKEN' });
+        return;
+      }
+      const result = await analyzeWbPrices(storeId, req.file.buffer, credentials.wbApiToken);
+      const medianWatchOfferIds = await medianWatchOfferIdsForResponse(storeId, 'wb');
+      res.json({ ...result, medianWatchOfferIds });
       return;
     }
 
@@ -268,12 +298,119 @@ router.post('/marketplace/stores/:storeId/price-control', upload.single('file'),
         return;
       }
       const result = await analyzeYmPrices(storeId, credentials.ymApiToken);
-      res.json(result);
+      const medianWatchOfferIds = await medianWatchOfferIdsForResponse(storeId, 'ym');
+      res.json({ ...result, medianWatchOfferIds });
       return;
     }
 
     res.status(400).json({ error: 'Контроль цен пока доступен только для Ozon, Wildberries и Яндекс Маркета' });
   } catch (error) {
+    next(error);
+  }
+});
+
+router.post('/marketplace/stores/:storeId/price-control/boost', async (req, res, next) => {
+  const storeId = String(req.params.storeId);
+  if (!isStoreId(storeId)) {
+    res.status(400).json({ error: 'Неизвестный кабинет' });
+    return;
+  }
+
+  const body = req.body as { rows?: unknown };
+  if (!Array.isArray(body.rows) || body.rows.length === 0) {
+    res.status(400).json({ error: 'Сначала выполните анализ цен' });
+    return;
+  }
+
+  try {
+    const credentials = getStoreCredentials(storeId);
+    if (!credentials.ozonClientId || !credentials.ozonApiKey) {
+      res.status(400).json({ error: 'Не настроены Ozon API ключи' });
+      return;
+    }
+
+    const rows = body.rows as PriceControlBoostRequestRow[];
+    const invalid = rows.some(
+      (row) =>
+        typeof row?.offerId !== 'string'
+        || !row.offerId.trim()
+        || typeof row?.productId !== 'number'
+        || !Number.isFinite(row.productId),
+    );
+    if (invalid) {
+      res.status(400).json({ error: 'Некорректный список товаров для буста' });
+      return;
+    }
+
+    const enriched = await enrichOzonRowsWithBoost(
+      credentials.ozonClientId,
+      credentials.ozonApiKey,
+      rows,
+    );
+    res.json({
+      patches: enriched.patches,
+      boostStatus: enriched.boostStatus,
+      boostError: enriched.boostError,
+      boostFetchedAt: enriched.boostFetchedAt,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.get('/marketplace/stores/:storeId/price-median-watch', async (req, res, next) => {
+  const storeId = String(req.params.storeId);
+  if (!isStoreId(storeId)) {
+    res.status(400).json({ error: 'Неизвестный кабинет' });
+    return;
+  }
+
+  const marketplaceRaw = typeof req.query.marketplace === 'string' ? req.query.marketplace : '';
+  try {
+    const marketplace = assertMedianWatchMarketplace(marketplaceRaw);
+    const offerIds = await listMedianWatch(storeId, marketplace);
+    res.json({ offerIds });
+  } catch (error) {
+    if (error instanceof MedianWatchStorageError) {
+      res.status(error.message.includes('DATABASE') ? 503 : 400).json({ error: error.message });
+      return;
+    }
+    next(error);
+  }
+});
+
+router.put('/marketplace/stores/:storeId/price-median-watch', async (req, res, next) => {
+  const storeId = String(req.params.storeId);
+  if (!isStoreId(storeId)) {
+    res.status(400).json({ error: 'Неизвестный кабинет' });
+    return;
+  }
+
+  const { marketplace: marketplaceRaw, offerId, active } = req.body as {
+    marketplace?: unknown;
+    offerId?: unknown;
+    active?: unknown;
+  };
+
+  try {
+    const marketplace = assertMedianWatchMarketplace(
+      typeof marketplaceRaw === 'string' ? marketplaceRaw : '',
+    );
+    if (typeof offerId !== 'string') {
+      res.status(400).json({ error: 'Нужен offerId' });
+      return;
+    }
+    if (typeof active !== 'boolean') {
+      res.status(400).json({ error: 'Нужен active: boolean' });
+      return;
+    }
+    const offerIds = await setMedianWatchActive(storeId, marketplace, offerId, active);
+    res.json({ offerIds });
+  } catch (error) {
+    if (error instanceof MedianWatchStorageError) {
+      res.status(error.message.includes('DATABASE') ? 503 : 400).json({ error: error.message });
+      return;
+    }
     next(error);
   }
 });

@@ -18,21 +18,40 @@ export function ymHeaders(apiToken: string): Record<string, string> {
   };
 }
 
-export async function fetchYmBusinessId(apiToken: string): Promise<number> {
+export async function fetchYmBusinessContext(apiToken: string): Promise<{
+  businessId: number;
+  campaignIds: number[];
+}> {
   const response = await axios.get<YmCampaignsResponse>(`${YM_API_BASE_URL}/v2/campaigns`, {
     headers: ymHeaders(apiToken),
     params: { limit: 100 },
     timeout: 60_000,
   });
 
-  const businessId = response.data?.campaigns?.find((campaign) => campaign.business?.id)?.business
-    ?.id;
+  const campaigns = response.data?.campaigns ?? [];
+  const businessId = campaigns.find((campaign) => campaign.business?.id)?.business?.id;
 
   if (!businessId) {
     throw new Error('Не найден businessId в кабинете Яндекс Маркета');
   }
 
-  return businessId;
+  const campaignIds = campaigns
+    .filter((campaign) => campaign.business?.id === businessId && campaign.id)
+    .map((campaign) => campaign.id!);
+
+  return { businessId, campaignIds };
+}
+
+export async function fetchYmBusinessId(apiToken: string): Promise<number> {
+  return (await fetchYmBusinessContext(apiToken)).businessId;
+}
+
+export async function listYmCampaignIds(apiToken: string, businessId: number): Promise<number[]> {
+  const context = await fetchYmBusinessContext(apiToken);
+  if (context.businessId !== businessId) {
+    throw new Error('businessId не совпадает с кабинетом по токену Яндекс Маркета');
+  }
+  return context.campaignIds;
 }
 
 export async function fetchFbsCampaignContext(apiToken: string): Promise<{

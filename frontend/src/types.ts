@@ -224,7 +224,32 @@ export type OrdersFetchResponse = {
   groups: OrderGroup[];
 };
 
-export type PriceControlStatus = 'low' | 'high' | 'no_limit';
+export type PriceControlStatus = 'low' | 'high' | 'no_limit' | 'ok' | 'raise';
+
+export type PriceBoostSignal = 'raise' | 'hold';
+
+export type PriceBoost = {
+  actionId: number;
+  actionTitle: string;
+  currentBoost: number;
+  minBoost: number;
+  maxBoost: number;
+  priceMinElastic: number | null;
+  priceMaxElastic: number | null;
+  signal: PriceBoostSignal | null;
+};
+
+export type PriceActionRef = {
+  actionId: number;
+  actionTitle: string;
+};
+
+export type ElasticCandidateFit = {
+  actionId: number;
+  actionTitle: string;
+  priceMinElastic: number;
+  fitsMinBoost: boolean;
+};
 
 export type PriceControlRow = {
   offerId: string;
@@ -236,6 +261,14 @@ export type PriceControlRow = {
   deviationRub: number | null;
   deviationPercent: number | null;
   status: PriceControlStatus;
+  inSale?: boolean;
+  boost?: PriceBoost | null;
+  actions?: PriceActionRef[];
+  elasticFit?: ElasticCandidateFit | null;
+};
+
+export type PriceMedianWatchResponse = {
+  offerIds: string[];
 };
 
 export type PriceControlResponse = {
@@ -244,6 +277,35 @@ export type PriceControlResponse = {
   analyzedAt: string;
   upperRatio: number;
   totalInSale: number;
-  counts: { low: number; high: number; noLimit: number };
+  counts: { low: number; high: number; noLimit: number; raise: number };
   rows: PriceControlRow[];
+  medianWatchOfferIds?: string[];
+  /** Всего SKU «в продаже» по API маркетплейса (в ЛК ЯМ/Ozon и т.д.). */
+  inSaleOfferTotal?: number;
+  inSaleStatus?: 'ok' | 'unavailable';
+  inSaleError?: string | null;
+  boostStatus?: 'ok' | 'unavailable';
+  boostError?: string | null;
+  boostFetchedAt?: string | null;
+};
+
+/** Минимальный срез строки для запроса буста (без всего кабинета). */
+export type PriceControlBoostRequestRow = {
+  offerId: string;
+  productId: number;
+  price: number;
+  minPrice: number | null;
+  status: PriceControlStatus;
+};
+
+export type PriceControlBoostPatch = Pick<
+  PriceControlRow,
+  'offerId' | 'boost' | 'actions' | 'elasticFit' | 'status'
+>;
+
+export type PriceControlBoostResponse = {
+  patches: PriceControlBoostPatch[];
+  boostStatus: 'ok' | 'unavailable';
+  boostError: string | null;
+  boostFetchedAt: string | null;
 };

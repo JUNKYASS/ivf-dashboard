@@ -4,7 +4,11 @@ import type {
   MarketplaceApiPublicConfig,
   OrdersFetchResponse,
   OzonProductCacheStatus,
+  PriceControlBoostRequestRow,
+  PriceControlBoostResponse,
   PriceControlResponse,
+  PriceControlRow,
+  PriceMedianWatchResponse,
   StoreId,
   YmProductCacheStatus,
   ReviewRatingLookupResult,
@@ -117,6 +121,20 @@ export const api = {
       method: 'POST',
     }),
 
+  getPriceMedianWatch: (storeId: StoreId, marketplace: 'ozon' | 'wb' | 'ym') =>
+    request<PriceMedianWatchResponse>(
+      `/api/marketplace/stores/${storeId}/price-median-watch?${new URLSearchParams({ marketplace }).toString()}`,
+    ),
+
+  setPriceMedianWatch: (storeId: StoreId, marketplace: 'ozon' | 'wb' | 'ym', offerId: string, active: boolean) =>
+    request<PriceMedianWatchResponse>(`/api/marketplace/stores/${storeId}/price-median-watch`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ marketplace, offerId, active }),
+    }),
+
+  fetchOzonPriceBoost,
+
   analyzePrices: (storeId: StoreId, marketplace: 'ozon' | 'wb' | 'ym' = 'ozon', file?: File) => {
     if (marketplace === 'wb') {
       const form = new FormData();
@@ -179,6 +197,14 @@ export const api = {
     }
   },
 };
+
+export function fetchOzonPriceBoost(storeId: StoreId, rows: PriceControlBoostRequestRow[]) {
+  return request<PriceControlBoostResponse>(`/api/marketplace/stores/${storeId}/price-control/boost`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ rows }),
+  });
+}
 
 export function buildStickersFilename(
   marketplace: 'ozon' | 'wb' | 'ym',

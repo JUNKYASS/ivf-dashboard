@@ -2,7 +2,7 @@
 
 **Feature:** `price-control-ozon`  
 **Дата:** 2026-12-10  
-**Статус:** Решения приняты  
+**Статус:** ARCHIVED → `memory-bank/archive/archive-price-control-ozon.md`  
 **Style guide:** `memory-bank/style-guide.md` + токены `:root` в `frontend/src/styles/global.css`
 
 Архитектура и формула закрыты на PLAN. Здесь одно открытое решение: как оператор видит нарушения.

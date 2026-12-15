@@ -1,11 +1,21 @@
 import axios, { isAxiosError } from 'axios';
 import { YM_API_BASE_URL } from '../constants';
 import type { StoreId } from '../stores/registry';
-import { assemblePriceControl, type PriceControlResponse, type RawPriceItem } from './priceControlService';
-import { fetchYmBusinessId, ymHeaders } from './ymApiUtils';
+import {
+  appendPublishedInSaleOkRows,
+  applyInSaleAvailability,
+  assemblePriceControl,
+  type PriceControlResponse,
+} from './priceControlService';
+import { fetchYmBusinessContext, ymHeaders } from './ymApiUtils';
 
 const PAGE_LIMIT = 200;
 const MAX_PAGES = 100;
+const CAMPAIGN_OFFERS_LIMIT = 200;
+const MAX_CAMPAIGN_OFFER_PAGES = 50;
+
+/** «В продаже» в кабинете ЯМ — статус «Готов к продаже». */
+export const YM_ON_SALE_STATUSES = ['PUBLISHED'] as const;
 
 type YmOfferPrice = {
   offerId?: string;
@@ -104,14 +114,99 @@ export function ymOffersToPriceItems(offerIds: string[], prices: Map<string, YmP
   });
 }
 
-export async function analyzeYmPrices(storeId: StoreId, apiToken: string): Promise<PriceControlResponse> {
-  const businessId = await fetchYmBusinessId(apiToken);
-  const offers = await fetchYmCabinetPrices(apiToken, businessId);
-  const prices = new Map(offers.map((offer) => [offer.offerId, offer]));
-  return assemblePriceControl(
-    storeId,
-    ymOffersToPriceItems(offers.map((offer) => offer.offerId), prices),
-    new Date().toISOString(),
-    'ym',
+type YmCampaignOffer = {
+  offerId?: string;
+};
+
+type YmCampaignOffersResponse = {
+  result?: {
+    offers?: YmCampaignOffer[];
+    paging?: { nextPageToken?: string };
+  };
+  errors?: { message?: string }[];
+};
+
+export function mergeYmPublishedOfferIds(chunks: Iterable<string>): Set<string> {
+  const offerIds = new Set<string>();
+  for (const offerId of chunks) {
+    const trimmed = offerId.trim();
+    if (trimmed) offerIds.add(trimmed);
+  }
+  return offerIds;
+}
+
+async function fetchPublishedOffersForCampaign(
+  apiToken: string,
+  campaignId: number,
+): Promise<string[]> {
+  const offerIds: string[] = [];
+  let pageToken: string | undefined;
+
+  for (let page = 0; page < MAX_CAMPAIGN_OFFER_PAGES; page += 1) {
+    const response = await axios.post<YmCampaignOffersResponse>(
+      `${YM_API_BASE_URL}/v2/campaigns/${campaignId}/offers`,
+      { statuses: [...YM_ON_SALE_STATUSES] },
+      {
+        headers: ymHeaders(apiToken),
+        params: {
+          limit: CAMPAIGN_OFFERS_LIMIT,
+          ...(pageToken ? { pageToken } : {}),
+        },
+        timeout: 60_000,
+      },
+    );
+
+    if (response.data.errors?.[0]?.message) {
+      throw new Error(response.data.errors[0].message);
+    }
+
+    for (const offer of response.data.result?.offers ?? []) {
+      const offerId = offer.offerId?.trim();
+      if (offerId) offerIds.push(offerId);
+    }
+
+    pageToken = response.data.result?.paging?.nextPageToken;
+    if (!pageToken) break;
+  }
+
+  return offerIds;
+}
+
+export async function fetchYmPublishedOfferIds(
+  apiToken: string,
+  campaignIds: number[],
+): Promise<Set<string>> {
+  if (campaignIds.length === 0) return new Set();
+
+  const chunks = await Promise.all(
+    campaignIds.map((campaignId) => fetchPublishedOffersForCampaign(apiToken, campaignId)),
   );
+  return mergeYmPublishedOfferIds(chunks.flat());
+}
+
+export async function analyzeYmPrices(storeId: StoreId, apiToken: string): Promise<PriceControlResponse> {
+  const { businessId, campaignIds } = await fetchYmBusinessContext(apiToken);
+
+  const [offers, sale] = await Promise.all([
+    fetchYmCabinetPrices(apiToken, businessId),
+    fetchYmPublishedOfferIds(apiToken, campaignIds)
+      .then((offerIds) => ({ ok: true as const, offerIds }))
+      .catch((error: unknown) => ({ ok: false as const, error })),
+  ]);
+
+  const prices = new Map(offers.map((offer) => [offer.offerId, offer]));
+  const rawItems = ymOffersToPriceItems(offers.map((offer) => offer.offerId), prices);
+  const result = assemblePriceControl(storeId, rawItems, new Date().toISOString(), 'ym');
+
+  if (sale.ok) {
+    result.rows = appendPublishedInSaleOkRows(result.rows, rawItems, sale.offerIds);
+  }
+
+  applyInSaleAvailability(
+    result,
+    sale,
+    'Не удалось получить товары в продаже (статус PUBLISHED)',
+  );
+
+  return result;
 }

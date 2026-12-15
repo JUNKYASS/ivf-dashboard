@@ -1,13 +1,28 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ivf}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ivf}
+      POSTGRES_DB: ${POSTGRES_DB:-ivf_dashboard}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
   app:
     image: ghcr.io/junkyass/ivf-dashboard:latest
     build: .
+    depends_on:
+      - postgres
     ports:
       - "${PORT:-3000}:3000"
     env_file:
       - .env
     environment:
       NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL:-postgres://ivf:ivf@postgres:5432/ivf_dashboard}
     volumes:
       - app-storage:/app/backend/storage
       - app-config:/app/backend/config
@@ -28,3 +43,4 @@ services:
 volumes:
   app-storage:
   app-config:
+  postgres-data:

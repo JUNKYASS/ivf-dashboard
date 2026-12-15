@@ -132,11 +132,14 @@ export function ozonRequestHeaders(clientId: string, apiKey: string): Record<str
   };
 }
 
-export async function ozonPost<T>(
+type OzonRequestConfig = Omit<AxiosRequestConfig, 'method' | 'url' | 'data' | 'headers'>;
+
+async function ozonRequest<T>(
+  method: 'GET' | 'POST',
   url: string,
   body: unknown,
   headers: Record<string, string>,
-  config?: Omit<AxiosRequestConfig, 'method' | 'url' | 'data' | 'headers'>,
+  config?: OzonRequestConfig,
 ): Promise<T> {
   const pathKey = requestPathKey(url);
   assertCircuitClosed(pathKey);
@@ -149,8 +152,11 @@ export async function ozonPost<T>(
     lastRequestAt = Date.now();
 
     try {
-      const response = await axios.post<T>(url, body, {
+      const response = await axios.request<T>({
         ...config,
+        method,
+        url,
+        data: method === 'POST' ? body : undefined,
         headers,
       });
       circuitOpenUntil.delete(pathKey);
@@ -177,4 +183,21 @@ export async function ozonPost<T>(
   }
 
   throw toOzonError(lastError);
+}
+
+export function ozonGet<T>(
+  url: string,
+  headers: Record<string, string>,
+  config?: OzonRequestConfig,
+): Promise<T> {
+  return ozonRequest<T>('GET', url, undefined, headers, config);
+}
+
+export async function ozonPost<T>(
+  url: string,
+  body: unknown,
+  headers: Record<string, string>,
+  config?: OzonRequestConfig,
+): Promise<T> {
+  return ozonRequest<T>('POST', url, body, headers, config);
 }

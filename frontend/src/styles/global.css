@@ -69,6 +69,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -1948,10 +1952,27 @@ select {
 
 .price-control-summary {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.price-control-summary-toolbar {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 12px 20px;
+}
+
+.price-control-summary-filters {
+  width: 100%;
+}
+
+.price-control-boost-age {
+  margin: 0;
+  font-size: 13px;
+  color: var(--label-secondary);
 }
 
 .price-control-total {
@@ -1960,12 +1981,86 @@ select {
   font-size: 14px;
 }
 
+.price-control-run {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.price-control-age {
+  margin: 0;
+  font-size: 13px;
+  color: var(--label-secondary);
+}
+
+.price-control-sale-toggle.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.price-status-ok {
+  color: var(--label-secondary);
+  font-weight: 500;
+}
+
+.price-control-results .orders-table-wrap {
+  overflow: visible;
+}
+
 .orders-table.price-control-table {
-  table-layout: auto;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.price-col-corridor {
+  width: 168px;
+}
+
+.price-th-corridor {
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.price-corridor-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.25;
+}
+
+.price-corridor-cell {
+  vertical-align: top;
+}
+
+.price-col-median {
+  width: 168px;
+}
+
+.price-col-status {
+  width: 156px;
+}
+
+.price-col-boost {
+  width: 96px;
+}
+
+.price-col-actions {
+  width: 72px;
+}
+
+.price-control-table .price-product-offer .order-article-code {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .orders-table.price-control-table th {
+  position: sticky;
+  top: 63px;
+  z-index: 2;
   white-space: nowrap;
+  background: var(--bg-tertiary);
 }
 
 .price-num {
@@ -1985,6 +2080,14 @@ select {
   background: color-mix(in srgb, var(--system-gray) 16%, transparent);
 }
 
+.price-row-raise {
+  background: color-mix(in srgb, var(--system-blue) 16%, transparent);
+}
+
+.price-row-median-watch {
+  background: color-mix(in srgb, var(--system-purple, #9b59b6) 14%, transparent);
+}
+
 .orders-mobile-card.price-row-low {
   background: color-mix(in srgb, var(--system-orange) 16%, var(--bg-secondary));
 }
@@ -1995,6 +2098,14 @@ select {
 
 .orders-mobile-card.price-row-no-limit {
   background: color-mix(in srgb, var(--system-gray) 16%, var(--bg-secondary));
+}
+
+.orders-mobile-card.price-row-raise {
+  background: color-mix(in srgb, var(--system-blue) 16%, var(--bg-secondary));
+}
+
+.orders-mobile-card.price-row-median-watch {
+  background: color-mix(in srgb, var(--system-purple, #9b59b6) 14%, var(--bg-secondary));
 }
 
 .price-status {
@@ -2012,6 +2123,170 @@ select {
 
 .price-status-no-limit {
   color: var(--label-secondary);
+}
+
+.price-status-raise {
+  color: var(--system-blue);
+}
+
+.price-status-median {
+  color: var(--system-purple, #8e44ad);
+}
+
+.price-median-toggle {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.price-median-toggle .toggle-label {
+  font-size: 12px;
+  line-height: 1.2;
+  max-width: 9rem;
+}
+
+.price-median-toggle.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.price-median-toggle.is-pending-enter .toggle-label,
+.price-median-toggle.is-pending-exit .toggle-label,
+.price-median-toggle.is-exiting .toggle-label {
+  color: var(--label-secondary);
+}
+
+.price-row-median-exit td {
+  border-bottom-color: transparent;
+}
+
+.price-median-exit-meter-row .price-median-exit-meter-cell {
+  padding: 0;
+  height: 3px;
+  line-height: 0;
+  border: none;
+  background: color-mix(in srgb, var(--label-secondary) 20%, transparent);
+}
+
+.price-median-exit-bar {
+  height: 3px;
+  width: 0;
+  background: var(--system-purple, #8e44ad);
+  animation: price-median-exit-grow 3s linear forwards;
+}
+
+.orders-mobile-card.price-row-median-exit {
+  position: relative;
+  overflow: hidden;
+}
+
+.orders-mobile-card.price-row-median-exit::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0;
+  background: var(--system-purple, #8e44ad);
+  animation: price-median-exit-grow 3s linear forwards;
+}
+
+@keyframes price-median-exit-grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.price-control-cards .price-median-toggle {
+  margin-top: 10px;
+  flex-direction: row;
+  align-items: center;
+}
+
+.price-status-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.price-status-note {
+  color: var(--label-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.price-boost-warning {
+  margin: 0 0 12px;
+  color: var(--system-orange);
+}
+
+.price-boost {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 72px;
+}
+
+.price-actions {
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+}
+
+.price-actions.is-empty {
+  cursor: default;
+  color: var(--label-secondary);
+}
+
+.price-ozon-extra {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.price-actions-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.price-ozon-extra-label {
+  color: var(--label-tertiary);
+  font-size: 12px;
+}
+
+.price-boost-value {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.price-boost-meta {
+  color: var(--label-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.price-boost-raise {
+  color: var(--system-blue);
+  font-weight: 600;
+}
+
+.price-boost-hold,
+.price-boost-fit {
+  color: var(--system-green);
+  font-weight: 600;
+}
+
+.price-boost-miss {
+  color: var(--system-orange);
+  font-weight: 600;
 }
 
 .price-control-cards {
@@ -2194,5 +2469,9 @@ select {
     font-size: 12px;
     line-height: 1.2;
     white-space: nowrap;
+  }
+
+  .price-control-cards .price-boost {
+    margin-top: 4px;
   }
 }

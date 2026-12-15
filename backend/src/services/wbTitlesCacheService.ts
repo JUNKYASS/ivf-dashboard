@@ -369,6 +369,31 @@ function addCardsToCache(cache: WbTitlesCacheFile, cards: WbCard[]): void {
   }
 }
 
+export async function fetchWbVendorCodesOnSale(apiToken: string): Promise<Set<string>> {
+  const vendorCodes = new Set<string>();
+  let pageCursor: { updatedAt: string; nmID: number } | undefined;
+
+  for (let page = 0; page < MAX_PAGES; page += 1) {
+    const data = await fetchCardsPage(apiToken, pageCursor);
+    const cards = data.cards ?? [];
+    if (cards.length === 0) break;
+
+    for (const card of cards) {
+      const vendorCode = card.vendorCode?.trim();
+      if (vendorCode) vendorCodes.add(vendorCode);
+    }
+
+    if (cards.length < PAGE_SIZE) break;
+
+    const nextCursor = getNextPageCursor(data, cards);
+    if (!nextCursor) break;
+
+    pageCursor = nextCursor;
+  }
+
+  return vendorCodes;
+}
+
 export async function syncWbTitlesCache(
   apiToken: string,
   storeId: StoreId = 'ivf',
