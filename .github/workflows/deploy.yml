@@ -46,15 +46,54 @@ jobs:
     steps:
       - name: Deploy to VPS via SSH
         uses: appleboy/ssh-action@v1.0.3
+        env:
+          GHCR_PAT: ${{ secrets.GHCR_PAT }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_ACTOR: ${{ github.actor }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           port: ${{ secrets.DEPLOY_PORT }}
+          envs: GHCR_PAT,GITHUB_REPOSITORY,GITHUB_ACTOR
+          script_stop: true
           script: |
-            cd /opt/ivf-dashboard  # Укажите путь к приложению на сервере
-            git pull --ff-only origin main
-            docker login ghcr.io -u ${{ github.actor }} -p ${{ secrets.GHCR_PAT }}
+            set -euo pipefail
+            APP_DIR=/opt/ivf-dashboard
+            mkdir -p "$APP_DIR"
+            cd "$APP_DIR"
+
+            REPO_URL="https://x-access-token:${GHCR_PAT}@github.com/${GITHUB_REPOSITORY}.git"
+
+            if [ ! -d .git ]; then
+              echo "Git не инициализирован — подтягиваем compose/nginx из main, .env сохраняем"
+              ENV_BACKUP=""
+              if [ -f .env ]; then
+                ENV_BACKUP="$(mktemp)"
+                cp .env "$ENV_BACKUP"
+              fi
+              git init
+              git remote add origin "$REPO_URL"
+              git fetch --depth 1 origin main
+              git checkout -f FETCH_HEAD
+              git branch -M main 2>/dev/null || true
+              if [ -n "$ENV_BACKUP" ] && [ -f "$ENV_BACKUP" ]; then
+                cp "$ENV_BACKUP" .env
+                rm -f "$ENV_BACKUP"
+              fi
+            else
+              git remote set-url origin "$REPO_URL" 2>/dev/null || git remote add origin "$REPO_URL"
+              git fetch origin main
+              git checkout -f main
+              git reset --hard origin/main
+            fi
+
+            if ! grep -q '^  postgres:' docker-compose.yml; then
+              echo "В docker-compose.yml нет сервиса postgres после sync"
+              exit 1
+            fi
+
+            echo "$GHCR_PAT" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
             docker compose pull
             docker compose up -d --force-recreate
             docker image prune -f
