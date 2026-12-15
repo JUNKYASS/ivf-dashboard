@@ -42,9 +42,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     needs: build-and-push
-    permissions:
-      contents: read
-      packages: read
 
     steps:
       - name: Deploy to VPS via SSH
@@ -54,44 +51,10 @@ jobs:
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           port: ${{ secrets.DEPLOY_PORT }}
-          script_stop: true
           script: |
-            set -euo pipefail
-            APP_DIR=/opt/ivf-dashboard
-            mkdir -p "$APP_DIR"
-            cd "$APP_DIR"
-
-            REPO_URL="https://x-access-token:${{ secrets.GHCR_PAT != '' && secrets.GHCR_PAT || secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
-
-            if [ ! -d .git ]; then
-              echo "Git не инициализирован — подтягиваем compose/nginx из main, .env сохраняем"
-              ENV_BACKUP=""
-              if [ -f .env ]; then
-                ENV_BACKUP="$(mktemp)"
-                cp .env "$ENV_BACKUP"
-              fi
-              git init
-              git remote add origin "$REPO_URL"
-              git fetch --depth 1 origin main
-              git checkout -f FETCH_HEAD
-              git branch -M main 2>/dev/null || true
-              if [ -n "$ENV_BACKUP" ] && [ -f "$ENV_BACKUP" ]; then
-                cp "$ENV_BACKUP" .env
-                rm -f "$ENV_BACKUP"
-              fi
-            else
-              git remote set-url origin "$REPO_URL" 2>/dev/null || git remote add origin "$REPO_URL"
-              git fetch origin main
-              git checkout -f main
-              git reset --hard origin/main
-            fi
-
-            if ! grep -q '^  postgres:' docker-compose.yml; then
-              echo "В docker-compose.yml нет сервиса postgres после sync"
-              exit 1
-            fi
-
-            echo "${{ secrets.GHCR_PAT != '' && secrets.GHCR_PAT || secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+            cd /opt/ivf-dashboard
+            git pull --ff-only origin main
+            echo "${{ secrets.GHCR_PAT }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
             docker compose pull
             docker compose up -d --force-recreate
             docker image prune -f
