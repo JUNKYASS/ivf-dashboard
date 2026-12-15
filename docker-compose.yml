@@ -22,9 +22,9 @@ services:
       - .env
     environment:
       NODE_ENV: production
-      # Хост postgres — имя сервиса в compose-сети (не localhost).
-      # Не используем ${DATABASE_URL}: пустая строка в .env ломала дефолт.
-      DATABASE_URL: postgres://${POSTGRES_USER:-ivf}:${POSTGRES_PASSWORD:-ivf}@postgres:5432/${POSTGRES_DB:-ivf_dashboard}
+      # Единый источник — корневой .env (и bind-mount в /app/.env). Дефолт, если ключа нет.
+      # Prod: postgres://ivf:ivf@postgres:5432/ivf_dashboard (хост postgres, не localhost).
+      DATABASE_URL: ${DATABASE_URL:-postgres://ivf:ivf@postgres:5432/ivf_dashboard}
     volumes:
       - app-storage:/app/backend/storage
       - app-config:/app/backend/config

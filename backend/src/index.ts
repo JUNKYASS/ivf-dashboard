@@ -1,9 +1,8 @@
-import dotenv from 'dotenv';
 import { createApp } from './app';
 import { ensureSchema } from './db/pool';
-import { resolveEnvFilePath } from './envFilePath';
+import { loadEnvFile } from './loadEnv';
 
-dotenv.config({ path: resolveEnvFilePath() });
+loadEnvFile();
 
 const PORT = Number(process.env.PORT) || 3000;
 
