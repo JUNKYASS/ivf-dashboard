@@ -5,8 +5,8 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-ivf}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ivf}
       POSTGRES_DB: ${POSTGRES_DB:-ivf_dashboard}
-    ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+    # На хост не публикуем: на VPS 127.0.0.1:5432 уже занят системным postgres.
+    # App ходит в сервис postgres по сети compose.
     volumes:
       - postgres-data:/var/lib/postgresql/data
     restart: unless-stopped
