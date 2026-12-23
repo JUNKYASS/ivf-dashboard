@@ -309,3 +309,96 @@ export type PriceControlBoostResponse = {
   boostError: string | null;
   boostFetchedAt: string | null;
 };
+
+export type StockChannelId = `${StoreId}:ozon` | `${StoreId}:wb` | `${StoreId}:ym`;
+
+export type StockSyncChannelMeta = {
+  id: StockChannelId;
+  label: string;
+  storeId: StoreId;
+  marketplace: 'ozon' | 'wb' | 'ym';
+  configured: boolean;
+  warehouseId: string | null;
+  warehouseName: string | null;
+  stale: boolean;
+};
+
+export type StockSyncItemChannel = {
+  channelId: StockChannelId;
+  enabled: boolean;
+  cardStatus: 'ok' | 'missing';
+  lastPushedQty: number | null;
+  lastPushedAt: string | null;
+  lastError: string | null;
+};
+
+export type StockSyncItem = {
+  article: string;
+  title: string | null;
+  unit: string;
+  onHand: number;
+  buffer: number | null;
+  effectiveBuffer: number;
+  reserved: number;
+  published: number | null;
+  countedAt: string | null;
+  oversell: boolean;
+  channels: StockSyncItemChannel[];
+};
+
+export type StockSyncOverview = {
+  settings: {
+    autoEnabled: boolean;
+    intervalMin: number;
+    defaultBuffer: number;
+    publishEnabled: boolean;
+  };
+  runtime: { running: boolean; lastStart: number; pending: boolean; scheduledInMs: number };
+  channels: StockSyncChannelMeta[];
+  lastRun: StockSyncRun | null;
+  items: StockSyncItem[];
+};
+
+export type StockSyncRun = {
+  id: number;
+  trigger: string;
+  startedAt: string;
+  finishedAt: string | null;
+  status: string;
+  summary: unknown;
+};
+
+export type StockSyncMovement = {
+  id: number;
+  article: string;
+  delta: number;
+  onHandAfter: number;
+  reason: string;
+  ref: string | null;
+  createdAt: string;
+};
+
+export type StockSyncJournal = {
+  runs: StockSyncRun[];
+  movements: StockSyncMovement[];
+};
+
+export type StockSyncSettingsView = {
+  autoEnabled: boolean;
+  intervalMin: number;
+  defaultBuffer: number;
+  publishEnabled: boolean;
+  webhookSecret: string;
+  webhookUrls: { ozon: string; ym: string };
+  channels: Array<{
+    id: StockChannelId;
+    label: string;
+    storeId: StoreId;
+    marketplace: 'ozon' | 'wb' | 'ym';
+    configured: boolean;
+    warehouseId: string | null;
+    warehouseName: string | null;
+    warehouses: Array<{ id: string; name: string }>;
+    error: string | null;
+  }>;
+};

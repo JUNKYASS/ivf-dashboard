@@ -1,6 +1,7 @@
 import { createApp } from './app';
 import { ensureSchema } from './db/pool';
 import { loadEnvFile } from './loadEnv';
+import { startStockScheduler } from './services/stockSync/stockScheduler';
 
 loadEnvFile();
 
@@ -12,6 +13,7 @@ async function main() {
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
   });
+  void startStockScheduler();
 }
 
 main().catch((error) => {

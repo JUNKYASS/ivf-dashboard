@@ -2,6 +2,7 @@ node_modules/
 dist/
 .env
 .env.example
+docker-compose.override.yml
 md spec 1.md
 md spec 2.md
 backend/storage/output/*

@@ -1,5 +1,15 @@
 # Active Context
 
-**Фокус:** `price-control-median-watch` — метки в PostgreSQL, toggle в колонке «Медиана Ozon».
+**Фокус:** список каталога на `/stock-sync` подписан и отсортирован. Дальше `/reflect`.
 
-**Запуск БД:** `docker compose up -d postgres`, в `.env` — `DATABASE_URL=postgres://ivf:ivf@localhost:5432/ivf_dashboard`.
+Сделано: компактные тоглы, иконка обновления карточек, удаление с confirm, аккордеон добавления. Подпись пересчёта вторичным цветом, блок «Добавить артикул» выделен фоном и отступом снизу. Проект: http://localhost:5173 и http://localhost:3000.
+
+Публикация и авто пока выключены.
+
+**Проверено:** `DC-145210-byaz-koketkakrasniy`, физ 33, резерв 5, published 28. После пуша: WB 28, ЯМ 28, Ozon FBS `present=31`, `reserved=3`. Ozon в `stock` принимает количество без резерва.
+
+**Дальше:** можно включать «Публиковать на маркетплейсы» и авто, когда пользователь решит. ТК WB/ЯМ без ключей.
+
+**Локальная БД:** `docker compose up -d postgres`, `DATABASE_URL=postgres://ivf:ivf@localhost:5433/ivf_dashboard`.
+
+**Отложено:** `price-control-median-watch` — ручная проверка toggle в UI.

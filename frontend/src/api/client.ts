@@ -16,6 +16,10 @@ import type {
   WarehouseStockStatus,
   WarehouseStockUploadResponse,
   WbTitlesCacheStatus,
+  StockSyncJournal,
+  StockSyncOverview,
+  StockSyncSettingsView,
+  StockChannelId,
 } from '../types';
 
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
@@ -196,6 +200,70 @@ export const api = {
       window.clearTimeout(timer);
     }
   },
+};
+
+export const stockSyncApi = {
+  overview: () => request<StockSyncOverview>('/api/stock-sync'),
+  journal: () => request<StockSyncJournal>('/api/stock-sync/journal'),
+  addItem: (article: string, onHand?: number) =>
+    request<{ article: string; scheduledInMs?: number }>('/api/stock-sync/items', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(onHand === undefined ? { article } : { article, onHand }),
+    }),
+  patchItem: (article: string, patch: { onHand?: number; buffer?: number | null }) =>
+    request<{ article: string; scheduledInMs?: number }>(`/api/stock-sync/items/${encodeURIComponent(article)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    }),
+  deleteItem: (article: string) =>
+    request<{ ok: true }>(`/api/stock-sync/items/${encodeURIComponent(article)}`, { method: 'DELETE' }),
+  setChannel: (article: string, channelId: StockChannelId, enabled: boolean) =>
+    request<{ ok: true }>(
+      `/api/stock-sync/items/${encodeURIComponent(article)}/channels/${encodeURIComponent(channelId)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ enabled }),
+      },
+    ),
+  uploadExcel: (file: File) => {
+    const form = new FormData();
+    form.append('file', file);
+    return request<{ updated: number; created: number; articles: string[]; scheduledInMs: number }>(
+      '/api/stock-sync/excel',
+      { method: 'POST', body: form },
+    );
+  },
+  catalog: () => request<{ articles: string[] }>('/api/stock-sync/catalog'),
+  addCatalog: (articles: string[]) =>
+    request<{ added: string[] }>('/api/stock-sync/catalog', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ articles }),
+    }),
+  refreshRefs: () => request<StockSyncOverview>('/api/stock-sync/refs', { method: 'POST' }),
+  run: () => request<{ scheduledInMs: number }>('/api/stock-sync/run', { method: 'POST' }),
+  settings: () => request<StockSyncSettingsView>('/api/stock-sync/settings'),
+  saveSettings: (patch: {
+    autoEnabled?: boolean;
+    intervalMin?: number;
+    defaultBuffer?: number;
+    publishEnabled?: boolean;
+    rotateSecret?: boolean;
+  }) =>
+    request<StockSyncSettingsView>('/api/stock-sync/settings', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    }),
+  saveWarehouse: (channelId: StockChannelId, warehouseId: string) =>
+    request<StockSyncSettingsView>(`/api/stock-sync/warehouses/${encodeURIComponent(channelId)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ warehouseId }),
+    }),
 };
 
 export function fetchOzonPriceBoost(storeId: StoreId, rows: PriceControlBoostRequestRow[]) {

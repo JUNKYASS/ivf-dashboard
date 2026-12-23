@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { to: '/stickers', label: 'Генерация стикеров' },
   { to: '/reviews', label: 'Отзывы' },
   { to: '/price-control', label: 'Контроль цен' },
+  { to: '/stock-sync', label: 'Остатки' },
   { to: '/settings', label: 'Настройки' },
 ] as const;
 

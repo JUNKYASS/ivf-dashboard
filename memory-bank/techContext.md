@@ -51,6 +51,15 @@ ivf-dashboard/
 - `POST /api/marketplace/stickers/ozon` — PDF этикеток FBS awaiting_deliver
 - `POST /api/marketplace/stickers/wb` — PDF стикеров WB на сборке (`confirm` + `waiting` + `supplyId`)
 
+### Stock sync
+- `GET /api/stock-sync` — пул, резерв, published, состояние 6 витрин, `runtime.running` и `runtime.scheduledInMs`
+- `POST /api/stock-sync/run` — nudge цикла (debounce 35 с)
+- `GET/PATCH /api/stock-sync/settings` — авто, интервал, запас, `publish_enabled`, вебхуки
+- `POST /api/webhooks/ozon/:secret`, `POST /api/webhooks/ym/:secret/notification` — вне basic auth
+- Подробности: `docs/features/stock-sync.md`
+- Ozon write требует роль с `/v2/products/stocks`. Read-only ключ читает остатки и не пишет. Проверка: `POST /v1/roles`.
+- Ключи из `.env` процесс читает при старте. Ручная правка файла без рестарта backend не подхватывается.
+
 ## Хранилище (runtime)
 - `backend/storage/mapping.xlsx` — загруженный mapping
 - `backend/storage/output/` — сгенерированные файлы остатков
@@ -65,6 +74,7 @@ ivf-dashboard/
 | `AUTH_DISABLED=1` | Выключить basic auth даже в production |
 | `PORT` | Порт backend (3000) |
 | `NODE_ENV` | `production` — отдача статики фронта |
+| `DATABASE_URL` | Prod в compose: хост `postgres`. Локально с хоста: `localhost:5433` через `docker-compose.override.yml` (файл не в git). |
 
 ## Dev-запуск
 ```bash

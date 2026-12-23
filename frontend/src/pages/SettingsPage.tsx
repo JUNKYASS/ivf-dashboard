@@ -6,6 +6,7 @@ import { OrdersSettingsBlock } from '../components/OrdersSettingsBlock';
 import { StoreOrderCachesBlock } from '../components/StoreOrderCachesBlock';
 import { ThresholdsBlock } from '../components/ThresholdsBlock';
 import { CollapsibleSection } from '../components/CollapsibleSection';
+import { StockSyncSettingsBlock } from '../components/StockSyncSettingsBlock';
 import { STORES } from '../stores/registry';
 import type {
   AppConfig,
@@ -131,6 +132,8 @@ export function SettingsPage() {
   return (
     <div>
       <h1 className="page-title">Настройки</h1>
+
+      <StockSyncSettingsBlock />
 
       <OrdersSettingsBlock
         warehouseStockEnabled={warehouseStockEnabled}
