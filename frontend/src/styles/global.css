@@ -2489,7 +2489,8 @@ select {
   position: relative;
 }
 
-.stock-sync-anchor {
+.stock-sync-anchor,
+.stock-catalog-anchor {
   display: inline-flex;
 }
 
@@ -2686,7 +2687,8 @@ select {
 .stock-tip:hover .stock-tip-popup,
 .stock-tip:focus-visible .stock-tip-popup,
 .stock-sync-anchor .stock-tip-popup,
-.stock-refs-anchor .stock-tip-popup {
+.stock-refs-anchor .stock-tip-popup,
+.stock-catalog-anchor .stock-tip-popup {
   display: block;
 }
 
@@ -2834,6 +2836,13 @@ select {
   gap: 6px;
   break-inside: avoid;
   margin: 0 0 6px;
+}
+
+.stock-catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .stock-settings {

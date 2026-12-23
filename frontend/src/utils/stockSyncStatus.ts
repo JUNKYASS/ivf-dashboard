@@ -48,6 +48,11 @@ export function syncTipVisible(opts: { hovered: boolean; hiddenByClick: boolean 
   return opts.hovered && !opts.hiddenByClick;
 }
 
+export const CATALOG_BUTTON_TIP = {
+  title: 'Подтянуть из каталогов',
+  body: 'Сканирует Ozon, WB и ЯМ и показывает артикулы белья SHF, DC и PC, которых ещё нет в таблице. В таблицу ничего не кладёт, пока не нажмёте «Добавить выбранные». Остаток нужно вписать отдельно. Скан кабинетов занимает около полминуты.',
+};
+
 export function cycleStillOpen(opts: {
   watchAfterId: number;
   lastRun: StockSyncRunView | null;

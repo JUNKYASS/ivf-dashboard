@@ -8,6 +8,7 @@ import type { StockChannelId, StockSyncItem, StockSyncJournal as Journal, StockS
 import { sortCatalogArticles } from '../utils/stockCatalogSort';
 import { groupStockChannelsByStore, marketplaceShortLabel } from '../utils/stockChannelGroups';
 import {
+  CATALOG_BUTTON_TIP,
   NOTICE_TTL_MS,
   cycleStillOpen,
   noticePopupVisible,
@@ -39,6 +40,8 @@ export function StockSyncPage() {
   const [syncTipHidden, setSyncTipHidden] = useState(false);
   const [refsHover, setRefsHover] = useState(false);
   const [refsTipHidden, setRefsTipHidden] = useState(false);
+  const [catalogHover, setCatalogHover] = useState(false);
+  const [catalogTipHidden, setCatalogTipHidden] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [newArticle, setNewArticle] = useState('');
   const [newQty, setNewQty] = useState('');
@@ -189,6 +192,10 @@ export function StockSyncPage() {
     hovered: refsHover,
     hiddenByClick: refsTipHidden,
   });
+  const catalogTipOpen = syncTipVisible({
+    hovered: catalogHover,
+    hiddenByClick: catalogTipHidden,
+  });
 
   const counts = {
     all: overview?.items.length ?? 0,
@@ -332,21 +339,37 @@ export function StockSyncPage() {
                   Загрузить Excel
                 </button>
                 <span className="stock-or">или</span>
-                <button
-                  type="button"
-                  className="clay-btn clay-btn-secondary"
-                  disabled={busy}
-                  onClick={() =>
-                    void run(async () => {
-                      const data = await stockSyncApi.catalog();
-                      const articles = sortCatalogArticles(data.articles);
-                      setCatalog(articles);
-                      setPicked(new Set(articles));
-                    })
-                  }
+                <span
+                  className="stock-tip stock-catalog-anchor"
+                  onMouseEnter={() => setCatalogHover(true)}
+                  onMouseLeave={() => {
+                    setCatalogHover(false);
+                    setCatalogTipHidden(false);
+                  }}
                 >
-                  Подтянуть из каталогов
-                </button>
+                  <button
+                    type="button"
+                    className="clay-btn clay-btn-secondary"
+                    disabled={busy}
+                    onClick={() => {
+                      setCatalogTipHidden(true);
+                      void run(async () => {
+                        const data = await stockSyncApi.catalog();
+                        const articles = sortCatalogArticles(data.articles);
+                        setCatalog(articles);
+                        setPicked(new Set(articles));
+                      });
+                    }}
+                  >
+                    Подтянуть из каталогов
+                  </button>
+                  {catalogTipOpen && (
+                    <span className="stock-tip-popup" role="tooltip">
+                      <strong>{CATALOG_BUTTON_TIP.title}</strong>
+                      {CATALOG_BUTTON_TIP.body}
+                    </span>
+                  )}
+                </span>
               </div>
             </>
           )}
@@ -405,19 +428,37 @@ export function StockSyncPage() {
               </label>
             ))}
           </div>
-          <button
-            type="button"
-            className="clay-btn"
-            disabled={busy || picked.size === 0}
-            onClick={() =>
-              void run(async () => {
-                await stockSyncApi.addCatalog([...picked]);
-                setCatalog(null);
-              })
-            }
-          >
-            Добавить выбранные
-          </button>
+          <div className="stock-catalog-actions">
+            <button
+              type="button"
+              className="clay-btn clay-btn-secondary"
+              disabled={busy || picked.size === catalog.length}
+              onClick={() => setPicked(new Set(catalog))}
+            >
+              Выделить все
+            </button>
+            <button
+              type="button"
+              className="clay-btn clay-btn-secondary"
+              disabled={busy || picked.size === 0}
+              onClick={() => setPicked(new Set())}
+            >
+              Снять выделение
+            </button>
+            <button
+              type="button"
+              className="clay-btn"
+              disabled={busy || picked.size === 0}
+              onClick={() =>
+                void run(async () => {
+                  await stockSyncApi.addCatalog([...picked]);
+                  setCatalog(null);
+                })
+              }
+            >
+              Добавить выбранные
+            </button>
+          </div>
         </section>
       )}
 

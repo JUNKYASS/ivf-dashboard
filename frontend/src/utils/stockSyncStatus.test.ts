@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  CATALOG_BUTTON_TIP,
   cycleStillOpen,
   noticePopupVisible,
   syncFinishNotice,
@@ -41,6 +42,14 @@ test('подсказка кнопки пропадает после нажати
   assert.equal(syncTipVisible({ hovered: true, hiddenByClick: false }), true);
   assert.equal(syncTipVisible({ hovered: true, hiddenByClick: true }), false);
   assert.equal(syncTipVisible({ hovered: false, hiddenByClick: false }), false);
+});
+
+test('подсказка каталога объясняет список и что в таблицу само не кладёт', () => {
+  assert.equal(CATALOG_BUTTON_TIP.title, 'Подтянуть из каталогов');
+  assert.match(CATALOG_BUTTON_TIP.body, /SHF, DC и PC/);
+  assert.match(CATALOG_BUTTON_TIP.body, /ещё нет в таблице/);
+  assert.match(CATALOG_BUTTON_TIP.body, /Добавить выбранные/);
+  assert.match(CATALOG_BUTTON_TIP.body, /Остаток нужно вписать отдельно/);
 });
 
 test('цикл открыт, пока нет нового завершённого прогона', () => {
