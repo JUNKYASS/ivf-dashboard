@@ -240,13 +240,20 @@ select {
 
 .app-header-inner {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
   max-width: 1080px;
   margin: 0 auto;
   padding: 12px 32px;
   width: 100%;
+}
+
+.app-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .app-title {
@@ -297,7 +304,8 @@ select {
 }
 
 .segmented-nav {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   padding: 2px;
   border-radius: var(--radius-md);
   background: var(--bg-fill);
@@ -306,6 +314,7 @@ select {
 
 .segmented-link {
   display: inline-flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
   min-height: 32px;
@@ -1649,8 +1658,6 @@ select {
 
 @media (max-width: 900px) {
   .app-header-inner {
-    flex-wrap: wrap;
-    align-items: center;
     padding: 12px 16px;
   }
 
@@ -3224,7 +3231,7 @@ select {
   top: calc(100% + 4px);
   z-index: 6;
   width: max-content;
-  max-width: 220px;
+  max-width: 240px;
   padding: 8px 10px;
   border-radius: var(--radius-md);
   background: var(--bg-elevated);
@@ -3264,7 +3271,7 @@ select {
 }
 
 .prices-dialog-fees {
-  padding-bottom: 76px;
+  padding-bottom: 120px;
 }
 
 .prices-calc .prices-calc-net {

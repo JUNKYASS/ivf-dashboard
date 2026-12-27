@@ -48,6 +48,12 @@ test('нет себестоимости — чистая null', () => {
   assert.equal(result.regime, 'нет себестоимости');
 });
 
+test('пустая обработка считается как 10 ₽', () => {
+  const withNull = calculateUnitEconomics({ ...ETALON, dropoff: null }, TK_TAX);
+  const withTen = calculateUnitEconomics({ ...ETALON, dropoff: 10 }, TK_TAX);
+  assert.equal(withNull.net, withTen.net);
+});
+
 test('стоимость работы вычитается после налогов и не меняет УСН', () => {
   const base = calculateUnitEconomics(ETALON, TK_TAX);
   const withLabor = calculateUnitEconomics({ ...ETALON, laborCost: 200 }, TK_TAX);

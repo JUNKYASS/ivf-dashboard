@@ -41,13 +41,14 @@ export type UnitEconomicsResult = {
 };
 
 export const DEFAULT_COMMISSION_RATE = 0.5;
+export const DEFAULT_DROPOFF = 10;
 
 export const EMPTY_FAMILY_INPUTS: FamilyInputs = {
   price: null,
   cost: null,
   commissionRate: DEFAULT_COMMISSION_RATE,
   acquiringRate: null,
-  dropoff: null,
+  dropoff: DEFAULT_DROPOFF,
   logistics: null,
   lastMile: null,
   reverse: null,
@@ -130,7 +131,7 @@ export function calculateUnitEconomics(inputs: FamilyInputs, tax: TaxProfile): U
   const cost = inputs.cost;
   const commissionRate = num(inputs.commissionRate, DEFAULT_COMMISSION_RATE);
   const acquiringRate = num(inputs.acquiringRate);
-  const dropoff = num(inputs.dropoff);
+  const dropoff = num(inputs.dropoff, DEFAULT_DROPOFF);
   const logistics = num(inputs.logistics);
   const lastMile = num(inputs.lastMile);
   const reverse = num(inputs.reverse);

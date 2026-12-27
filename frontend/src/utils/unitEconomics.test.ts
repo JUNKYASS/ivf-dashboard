@@ -33,6 +33,12 @@ test('клиентский калькулятор совпадает с Excel 94
   assert.equal(result.regime, 'УСН 15%');
 });
 
+test('пустая обработка считается как 10 ₽', () => {
+  const withNull = calculateUnitEconomics({ ...ETALON, dropoff: null }, TK_TAX);
+  const withTen = calculateUnitEconomics({ ...ETALON, dropoff: 10 }, TK_TAX);
+  assert.equal(withNull.net, withTen.net);
+});
+
 test('стоимость работы уменьшает чистую и не трогает УСН', () => {
   const base = calculateUnitEconomics(ETALON, TK_TAX);
   const withLabor = calculateUnitEconomics({ ...ETALON, laborCost: 200 }, TK_TAX);

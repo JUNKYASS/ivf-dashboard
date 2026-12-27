@@ -53,7 +53,13 @@ test('фикстура 15.12: средние на продажу, комисси
   assert.ok((next.commissionRate ?? 1) < 0.6);
   assert.equal(round2((next.commissionRate ?? 0) * 100), round2((gt.commission / gt.seller) * 100));
   assert.equal(next.cost, 4000);
-  assert.equal(round2(next.dropoff ?? NaN), 10);
+  assert.equal(next.dropoff, 10);
+  const customDropoff = applyFamilyAverages(
+    { ...EMPTY_FAMILY_INPUTS, cost: 4000, dropoff: 12 },
+    { ...gt, dropoff: -21, sales: 3 },
+    [12200, 12200, 12400],
+  );
+  assert.equal(customDropoff.dropoff, 12);
   assert.ok((next.acquiringRate ?? 0) > 0);
   assert.ok((next.acquiringRate ?? 1) < 0.05);
 
@@ -62,7 +68,17 @@ test('фикстура 15.12: средние на продажу, комисси
   assert.ok((spreads?.logistics?.min ?? 0) <= (spreads?.logistics?.max ?? 0));
   assert.equal(round2(spreads?.dropoff?.avg ?? NaN), 10);
   assert.equal(spreads?.commissionRate?.avg, gt.commission / gt.seller);
+  assertSpreadInside(spreads);
 });
+
+function assertSpreadInside(spreads: ReturnType<typeof feeSpreadsOf>): void {
+  if (!spreads) return;
+  for (const spread of Object.values(spreads)) {
+    if (!spread) continue;
+    assert.ok(spread.min <= spread.avg && spread.avg <= spread.max);
+    assert.ok(spread.min <= spread.median && spread.median <= spread.max);
+  }
+}
 
 test('декабрьская комиссия = скидка Ozon + residual', () => {
   assert.equal(
@@ -146,4 +162,85 @@ test('возврат и reverse не увеличивают продажи, sale
   assert.equal(kept.price, 11111);
   assert.equal(kept.logistics, 400);
   assert.equal(kept.laborCost, null);
+
+  const spreads = feeSpreadsOf(gt);
+  assert.equal(spreads?.reverse?.min, 50);
+  assert.equal(spreads?.reverse?.max, 50);
+  assert.equal(spreads?.reverse?.avg, 50);
+  assertSpreadInside(spreads);
+});
+
+test('разброс reverse/penalty/эквайринга не смешивает события со средней на продажу', () => {
+  const skuToOffer = new Map<number, string>([[6134014040, '2LT-220105-MCFS-8']]);
+  const sale = (unit: string, seller: string): OzonAccrual => ({
+    unit_number: unit,
+    accrued_category: 'POSTING',
+    posting: {
+      products: [{
+        sku: 6134014040,
+        quantity: 1,
+        commission: {
+          seller_price: { amount: seller },
+          sale_commission: { amount: '-1000' },
+          commission: { amount: '-1000' },
+          sale_amount: { amount: seller },
+        },
+        delivery: {
+          total_accrued: { amount: '-180' },
+          services: [{ type_id: 32, accrued: { amount: '-180' } }],
+        },
+      }],
+    },
+  });
+  const returnRow = (typeId: number, amount: string): OzonAccrual => ({
+    unit_number: 'return-1',
+    accrued_category: 'POSTING',
+    posting: {
+      products: [{
+        sku: 6134014040,
+        quantity: 1,
+        commission: { seller_price: { amount: '0' } },
+        delivery: {
+          total_accrued: { amount },
+          services: [{ type_id: typeId, accrued: { amount } }],
+        },
+      }],
+    },
+  });
+  const acquiring = (unit: string, amount: string): OzonAccrual => ({
+    unit_number: unit,
+    accrued_category: 'ITEM',
+    item_fees: { fees: [{ sku: 6134014040, fees: [{ type_id: 1, accrued: { amount } }] }] },
+  });
+  const fine: OzonAccrual = {
+    unit_number: 'sale-1',
+    accrued_category: 'NON_ITEM',
+    non_item_fee: { type_id: 139, accrued: { amount: '-27.5' } },
+  };
+
+  const { families } = aggregateOzonAccruals([
+    sale('sale-1', '2750'),
+    sale('sale-2', '2750'),
+    returnRow(32, '-105'),
+    returnRow(59, '-105'),
+    returnRow(16, '-10'),
+    returnRow(29, '-10.25'),
+    returnRow(45, '-15'),
+    acquiring('sale-1', '-29.68'),
+    acquiring('sale-2', '-36.18'),
+    acquiring('refund-1', '-54.19'),
+    acquiring('refund-1', '54.19'),
+    fine,
+  ], skuToOffer);
+
+  const lt = families.get('LT-220105-MCFS-8');
+  assert.ok(lt);
+  assert.equal(lt.sales, 2);
+  assert.equal(round2(Math.abs(lt.reverse) / lt.sales), 122.63);
+  const spreads = feeSpreadsOf(lt);
+  assert.equal(round2(spreads?.reverse?.max ?? NaN), 245.25);
+  assert.equal(round2(spreads?.reverse?.avg ?? NaN), 245.25);
+  assert.equal(spreads?.penalty?.avg, 27.5);
+  assert.equal(lt.samples.acquiring.length, 2);
+  assertSpreadInside(spreads);
 });

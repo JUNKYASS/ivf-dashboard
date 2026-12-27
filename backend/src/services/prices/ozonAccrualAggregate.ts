@@ -1,6 +1,7 @@
 import { parseFamilyKey } from './pricesFamily';
 import {
   DEFAULT_COMMISSION_RATE,
+  DEFAULT_DROPOFF,
   type FamilyInputs,
 } from './unitEconomics';
 
@@ -151,17 +152,15 @@ function pushSaleSamples(
 export function spreadOf(values: number[], avgOverride?: number | null): ValueSpread | null {
   const clean = values.filter((value) => Number.isFinite(value));
   if (clean.length === 0) return null;
-  const avg = avgOverride != null && Number.isFinite(avgOverride)
+  const sampleAvg = clean.reduce((sum, value) => sum + value, 0) / clean.length;
+  const min = Math.min(...clean);
+  const max = Math.max(...clean);
+  const avg = avgOverride != null && Number.isFinite(avgOverride) && avgOverride >= min && avgOverride <= max
     ? avgOverride
-    : clean.reduce((sum, value) => sum + value, 0) / clean.length;
+    : sampleAvg;
   const mid = median(clean);
   if (mid == null) return null;
-  return {
-    min: Math.min(...clean),
-    max: Math.max(...clean),
-    avg,
-    median: mid,
-  };
+  return { min, max, avg, median: mid };
 }
 
 export function feeSpreadsOf(stats: FamilyAccrualStats): FeeSpreads | null {
@@ -182,8 +181,8 @@ export function feeSpreadsOf(stats: FamilyAccrualStats): FeeSpreads | null {
     dropoff: spreadOf(stats.samples.dropoff, Math.abs(stats.dropoff) / stats.sales),
     logistics: spreadOf(stats.samples.logistics, Math.abs(stats.logistics) / stats.sales),
     lastMile: spreadOf(stats.samples.lastMile, Math.abs(stats.lastMile) / stats.sales),
-    reverse: spreadOf(stats.samples.reverse, Math.abs(stats.reverse) / stats.sales),
-    penalty: spreadOf(stats.samples.penalty, Math.abs(stats.penalty) / stats.sales),
+    reverse: spreadOf(stats.samples.reverse),
+    penalty: spreadOf(stats.samples.penalty),
   };
 }
 
@@ -215,6 +214,21 @@ function addService(stats: FamilyAccrualStats, typeId: number | undefined, amoun
   else if (typeId != null && REVERSE_TYPES.has(typeId)) stats.reverse += amount;
 }
 
+function addUnitAmount(
+  units: Map<string, number>,
+  unitNumber: string | null | undefined,
+  amount: number,
+  fallbackKey: string,
+): void {
+  const key = unitNumber && unitNumber.trim() ? unitNumber : fallbackKey;
+  units.set(key, (units.get(key) ?? 0) + amount);
+}
+
+function unitSamples(units: Map<string, number> | undefined): number[] {
+  if (!units) return [];
+  return [...units.values()].map((amount) => Math.abs(amount)).filter((amount) => amount > 0);
+}
+
 export function median(values: number[]): number | null {
   const sorted = values.filter((value) => Number.isFinite(value)).sort((a, b) => a - b);
   if (sorted.length === 0) return null;
@@ -229,7 +243,20 @@ export function aggregateOzonAccruals(
 ): { families: Map<string, FamilyAccrualStats>; cabinetPenalty: number } {
   const families = new Map<string, FamilyAccrualStats>();
   const unitToFamily = new Map<string, string>();
+  const reverseUnits = new Map<string, Map<string, number>>();
+  const acquiringUnits = new Map<string, Map<string, number>>();
+  let reverseFallback = 0;
+  let acquiringFallback = 0;
   let cabinetPenalty = 0;
+
+  const familyUnits = (
+    store: Map<string, Map<string, number>>,
+    familyKey: string,
+  ): Map<string, number> => {
+    const current = store.get(familyKey) ?? new Map<string, number>();
+    store.set(familyKey, current);
+    return current;
+  };
 
   const bucket = (familyKey: string): FamilyAccrualStats => {
     const current = families.get(familyKey) ?? emptyStats();
@@ -258,20 +285,42 @@ export function aggregateOzonAccruals(
         }
         pushSaleSamples(stats, qty, sellerPrice, commission, services);
         if (accrual.unit_number) unitToFamily.set(accrual.unit_number, familyKey);
+        for (const service of services) {
+          if (service.type_id != null && REVERSE_TYPES.has(service.type_id)) {
+            reverseFallback += 1;
+            addUnitAmount(
+              familyUnits(reverseUnits, familyKey),
+              accrual.unit_number,
+              moneyAmount(service.accrued),
+              `sale-reverse-${reverseFallback}`,
+            );
+          }
+        }
       } else {
         stats.returns += qty;
         const deliveryTotal = moneyAmount(product.delivery?.total_accrued);
+        reverseFallback += 1;
         if (services.length === 0) {
           stats.reverse += deliveryTotal;
-          stats.samples.reverse.push(Math.abs(deliveryTotal));
+          addUnitAmount(
+            familyUnits(reverseUnits, familyKey),
+            accrual.unit_number,
+            deliveryTotal,
+            `return-${reverseFallback}`,
+          );
         } else {
           let reverseAmount = 0;
           for (const service of services) {
             const amount = moneyAmount(service.accrued);
             stats.reverse += amount;
-            reverseAmount += Math.abs(amount);
+            reverseAmount += amount;
           }
-          stats.samples.reverse.push(reverseAmount);
+          addUnitAmount(
+            familyUnits(reverseUnits, familyKey),
+            accrual.unit_number,
+            reverseAmount,
+            `return-${reverseFallback}`,
+          );
         }
       }
     }
@@ -287,10 +336,22 @@ export function aggregateOzonAccruals(
           const amount = moneyAmount(fee.accrued);
           if (fee.type_id === 1) {
             stats.acquiring += amount;
-            stats.samples.acquiring.push(Math.abs(amount));
+            acquiringFallback += 1;
+            addUnitAmount(
+              familyUnits(acquiringUnits, familyKey),
+              accrual.unit_number,
+              amount,
+              `acquiring-${acquiringFallback}`,
+            );
           } else if (fee.type_id != null && REVERSE_TYPES.has(fee.type_id)) {
             stats.reverse += amount;
-            stats.samples.reverse.push(Math.abs(amount));
+            reverseFallback += 1;
+            addUnitAmount(
+              familyUnits(reverseUnits, familyKey),
+              accrual.unit_number,
+              amount,
+              `item-reverse-${reverseFallback}`,
+            );
           }
         }
       }
@@ -309,6 +370,11 @@ export function aggregateOzonAccruals(
     } else cabinetPenalty += amount;
   }
 
+  for (const [familyKey, stats] of families) {
+    stats.samples.reverse = unitSamples(reverseUnits.get(familyKey));
+    stats.samples.acquiring = unitSamples(acquiringUnits.get(familyKey));
+  }
+
   return { families, cabinetPenalty };
 }
 
@@ -317,7 +383,9 @@ export function applyFamilyAverages(
   stats: FamilyAccrualStats,
   cardPrices: number[],
 ): FamilyInputs {
-  if (stats.sales <= 0) return current;
+  if (stats.sales <= 0) {
+    return { ...current, dropoff: current.dropoff ?? DEFAULT_DROPOFF };
+  }
 
   const cardMedian = median(cardPrices.filter((price) => price > 0));
   const periodAvg = stats.seller / stats.sales;
@@ -328,7 +396,7 @@ export function applyFamilyAverages(
       ? stats.commission / stats.seller
       : (current.commissionRate ?? DEFAULT_COMMISSION_RATE),
     acquiringRate: stats.seller > 0 ? Math.abs(stats.acquiring) / stats.seller : current.acquiringRate,
-    dropoff: Math.abs(stats.dropoff) / stats.sales,
+    dropoff: current.dropoff ?? DEFAULT_DROPOFF,
     logistics: Math.abs(stats.logistics) / stats.sales,
     lastMile: Math.abs(stats.lastMile) / stats.sales,
     reverse: Math.abs(stats.reverse) / stats.sales,

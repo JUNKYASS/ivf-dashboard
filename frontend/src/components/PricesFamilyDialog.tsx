@@ -68,6 +68,10 @@ function formatSpreadValue(value: number, percent?: boolean): string {
   return percent ? `${text}%` : text;
 }
 
+function formatSaleAverage(value: number): string {
+  return (Math.round(value * 100) / 100).toFixed(2);
+}
+
 function NumberField({
   label,
   unit,
@@ -76,6 +80,7 @@ function NumberField({
   disabled,
   locked,
   spread,
+  spreadScope,
   onChange,
   onBlur,
 }: {
@@ -86,6 +91,7 @@ function NumberField({
   disabled?: boolean;
   locked?: boolean;
   spread?: PricesValueSpread | null;
+  spreadScope?: 'sale' | 'return' | 'penalty';
   onChange?: (raw: string) => void;
   onBlur?: () => void;
 }) {
@@ -114,11 +120,29 @@ function NumberField({
       />
       {spread && (
         <span className="prices-spread-tip">
+          {spreadScope === 'return' && (
+            <>
+              на возврат
+              <br />
+            </>
+          )}
+          {spreadScope === 'penalty' && (
+            <>
+              на штраф
+              <br />
+            </>
+          )}
           мин {formatSpreadValue(spread.min, percent)} – макс {formatSpreadValue(spread.max, percent)}
           <br />
           средняя {formatSpreadValue(spread.avg, percent)}
           <br />
           медиана {formatSpreadValue(spread.median, percent)}
+          {(spreadScope === 'return' || spreadScope === 'penalty') && value != null && (
+            <>
+              <br />
+              средняя на продажу {formatSaleAverage(value)}
+            </>
+          )}
         </span>
       )}
     </label>
@@ -321,6 +345,7 @@ export function PricesFamilyDialog({
                   percent={field.percent}
                   disabled={busy || analyzing}
                   spread={family.analysis?.spreads?.[field.key as keyof NonNullable<typeof family.analysis.spreads>] ?? null}
+                  spreadScope={field.key === 'reverse' ? 'return' : field.key === 'penalty' ? 'penalty' : 'sale'}
                   onChange={(raw) => changeFamily(field.key, raw, field.percent)}
                   onBlur={flushFamily}
                 />

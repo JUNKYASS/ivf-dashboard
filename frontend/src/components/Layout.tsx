@@ -24,19 +24,21 @@ export function Layout() {
     <div className="layout">
       <header className="app-header">
         <div className="app-header-inner">
-          <span className="app-title">Панель управления / IVANOVOFABRIC</span>
-          <button
-            type="button"
-            className={`app-nav-toggle${navOpen ? ' is-open' : ''}`}
-            aria-expanded={navOpen}
-            aria-controls="app-nav"
-            aria-label={navOpen ? 'Закрыть меню' : 'Открыть меню'}
-            onClick={() => setNavOpen((open) => !open)}
-          >
-            <span className="app-nav-toggle-bar" />
-            <span className="app-nav-toggle-bar" />
-            <span className="app-nav-toggle-bar" />
-          </button>
+          <div className="app-header-top">
+            <span className="app-title">Панель управления / IVF & TK</span>
+            <button
+              type="button"
+              className={`app-nav-toggle${navOpen ? ' is-open' : ''}`}
+              aria-expanded={navOpen}
+              aria-controls="app-nav"
+              aria-label={navOpen ? 'Закрыть меню' : 'Открыть меню'}
+              onClick={() => setNavOpen((open) => !open)}
+            >
+              <span className="app-nav-toggle-bar" />
+              <span className="app-nav-toggle-bar" />
+              <span className="app-nav-toggle-bar" />
+            </button>
+          </div>
           <nav
             id="app-nav"
             className={`segmented-nav${navOpen ? ' is-open' : ''}`}
