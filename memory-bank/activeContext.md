@@ -1,9 +1,7 @@
 # Active Context
 
-**Фокус:** REFLECT `prices-unit-economics` закрыт. Скоуп TK Ozon.
+**Фокус:** нет активной задачи.
 
-Страница `/prices`: таблица + модалка, синхронный analyze, калькулятор Excel. Ноябрь 2026: 169 продаж.
+`prices-unit-economics` закрыт и лежит в `memory-bank/archive/archive-prices-unit-economics.md`.
 
-Рефлексия: `memory-bank/reflection/reflection-prices-unit-economics.md`. Дальше `/archive`.
-
-Локальный проект остановлен: `npm run dev` и Postgres `ivf-dashboard-postgres-1`.
+Страница `/prices` считает TK Ozon. IVF / WB / ЯМ — следующие итерации, отдельным `/van`.

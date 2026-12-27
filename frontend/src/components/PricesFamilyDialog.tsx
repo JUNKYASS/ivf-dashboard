@@ -35,6 +35,7 @@ const LOCKED_TAX_FIELDS: Array<{ key: keyof PricesTaxProfile; label: string }> =
   { key: 'minTaxRate', label: 'Мин. налог УСН' },
 ];
 
+const SAVE_DELAY_MS = 1500;
 const money = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -82,6 +83,7 @@ function NumberField({
   spread,
   spreadScope,
   onChange,
+  onFocus,
   onBlur,
 }: {
   label: string;
@@ -91,8 +93,9 @@ function NumberField({
   disabled?: boolean;
   locked?: boolean;
   spread?: PricesValueSpread | null;
-  spreadScope?: 'sale' | 'return' | 'penalty';
+  spreadScope?: 'sale' | 'posting' | 'return' | 'penalty';
   onChange?: (raw: string) => void;
+  onFocus?: () => void;
   onBlur?: () => void;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
@@ -107,7 +110,10 @@ function NumberField({
         disabled={disabled || locked}
         readOnly={locked}
         onFocus={() => {
-          if (!locked) setDraft(formatInputNumber(value, percent));
+          if (!locked) {
+            setDraft(formatInputNumber(value, percent));
+            onFocus?.();
+          }
         }}
         onChange={(event) => {
           setDraft(event.target.value);
@@ -129,6 +135,12 @@ function NumberField({
           {spreadScope === 'penalty' && (
             <>
               на штраф
+              <br />
+            </>
+          )}
+          {spreadScope === 'posting' && (
+            <>
+              на отправление
               <br />
             </>
           )}
@@ -169,12 +181,19 @@ export function PricesFamilyDialog({
   const taxTimer = useRef<number | null>(null);
   const pendingFamily = useRef<Partial<PricesFamilyInputs>>({});
   const pendingTax = useRef<Partial<PricesTaxProfile>>({});
+  const focusedFields = useRef(0);
   const seenAnalysisAt = useRef(family.analysis?.analyzedAt ?? null);
   const [noSalesAfterAnalyze, setNoSalesAfterAnalyze] = useState(false);
 
   useEffect(() => {
+    focusedFields.current = 0;
     setInputs(family.inputs);
-  }, [family.familyKey, family.updatedAt]);
+  }, [family.familyKey]);
+
+  useEffect(() => {
+    if (focusedFields.current > 0 || familyTimer.current != null) return;
+    setInputs(family.inputs);
+  }, [family.updatedAt]);
 
   useEffect(() => {
     const analyzedAt = family.analysis?.analyzedAt ?? null;
@@ -185,6 +204,7 @@ export function PricesFamilyDialog({
   }, [family.analysis]);
 
   useEffect(() => {
+    if (focusedFields.current > 0 || taxTimer.current != null) return;
     setTargetMargin(tax.targetMargin);
   }, [tax.targetMargin]);
 
@@ -194,6 +214,10 @@ export function PricesFamilyDialog({
   );
 
   const flushFamily = () => {
+    if (familyTimer.current != null) {
+      window.clearTimeout(familyTimer.current);
+      familyTimer.current = null;
+    }
     const patch = pendingFamily.current;
     pendingFamily.current = {};
     if (Object.keys(patch).length === 0) return;
@@ -201,10 +225,23 @@ export function PricesFamilyDialog({
   };
 
   const flushTax = () => {
+    if (taxTimer.current != null) {
+      window.clearTimeout(taxTimer.current);
+      taxTimer.current = null;
+    }
     const patch = pendingTax.current;
     pendingTax.current = {};
     if (Object.keys(patch).length === 0) return;
     void onPatchTax(patch);
+  };
+
+  const markFocused = () => {
+    focusedFields.current += 1;
+  };
+
+  const markBlurred = (flush: () => void) => {
+    focusedFields.current = Math.max(0, focusedFields.current - 1);
+    flush();
   };
 
   const close = () => {
@@ -233,7 +270,7 @@ export function PricesFamilyDialog({
     setInputs((current) => ({ ...current, [key]: value }));
     pendingFamily.current = { ...pendingFamily.current, [key]: value };
     if (familyTimer.current != null) window.clearTimeout(familyTimer.current);
-    familyTimer.current = window.setTimeout(flushFamily, 400);
+    familyTimer.current = window.setTimeout(flushFamily, SAVE_DELAY_MS);
   };
 
   const changeTargetMargin = (raw: string) => {
@@ -242,7 +279,7 @@ export function PricesFamilyDialog({
     setTargetMargin(value);
     pendingTax.current = { targetMargin: value };
     if (taxTimer.current != null) window.clearTimeout(taxTimer.current);
-    taxTimer.current = window.setTimeout(flushTax, 400);
+    taxTimer.current = window.setTimeout(flushTax, SAVE_DELAY_MS);
   };
 
   const runAnalyze = async () => {
@@ -301,18 +338,20 @@ export function PricesFamilyDialog({
                   unit={field.unit}
                   value={inputs[field.key]}
                   percent={field.percent}
-                  disabled={busy || analyzing}
+                  disabled={analyzing}
                   onChange={(raw) => changeFamily(field.key, raw, field.percent)}
-                  onBlur={flushFamily}
+                  onFocus={markFocused}
+                  onBlur={() => markBlurred(flushFamily)}
                 />
               ))}
               <NumberField
                 label="Стоимость работы"
                 unit="₽"
                 value={inputs.laborCost}
-                disabled={busy || analyzing}
+                disabled={analyzing}
                 onChange={(raw) => changeFamily('laborCost', raw)}
-                onBlur={flushFamily}
+                onFocus={markFocused}
+                onBlur={() => markBlurred(flushFamily)}
               />
               {LOCKED_TAX_FIELDS.map((field) => (
                 <NumberField
@@ -329,9 +368,10 @@ export function PricesFamilyDialog({
                 unit="%"
                 value={targetMargin}
                 percent
-                disabled={busy || analyzing}
+                disabled={analyzing}
                 onChange={changeTargetMargin}
-                onBlur={flushTax}
+                onFocus={markFocused}
+                onBlur={() => markBlurred(flushTax)}
               />
             </section>
             <section className="prices-dialog-fees">
@@ -343,11 +383,20 @@ export function PricesFamilyDialog({
                   unit={field.unit}
                   value={inputs[field.key]}
                   percent={field.percent}
-                  disabled={busy || analyzing}
+                  disabled={analyzing}
                   spread={family.analysis?.spreads?.[field.key as keyof NonNullable<typeof family.analysis.spreads>] ?? null}
-                  spreadScope={field.key === 'reverse' ? 'return' : field.key === 'penalty' ? 'penalty' : 'sale'}
+                  spreadScope={
+                    field.key === 'reverse'
+                      ? 'return'
+                      : field.key === 'penalty'
+                        ? 'penalty'
+                        : field.key === 'logistics' || field.key === 'lastMile'
+                          ? 'posting'
+                          : 'sale'
+                  }
                   onChange={(raw) => changeFamily(field.key, raw, field.percent)}
-                  onBlur={flushFamily}
+                  onFocus={markFocused}
+                  onBlur={() => markBlurred(flushFamily)}
                 />
               ))}
             </section>

@@ -236,11 +236,149 @@ test('разброс reverse/penalty/эквайринга не смешивае�
   const lt = families.get('LT-220105-MCFS-8');
   assert.ok(lt);
   assert.equal(lt.sales, 2);
-  assert.equal(round2(Math.abs(lt.reverse) / lt.sales), 122.63);
+  assert.equal(round2(Math.abs(lt.logistics)), 465);
+  assert.equal(round2(Math.abs(lt.lastMile)), 10.25);
+  assert.equal(round2(Math.abs(lt.reverse)), 120);
+  assert.equal(round2(Math.abs(lt.reverse) / lt.sales), 60);
   const spreads = feeSpreadsOf(lt);
-  assert.equal(round2(spreads?.reverse?.max ?? NaN), 245.25);
-  assert.equal(round2(spreads?.reverse?.avg ?? NaN), 245.25);
+  assert.equal(round2(spreads?.reverse?.max ?? NaN), 120);
+  assert.equal(round2(spreads?.reverse?.avg ?? NaN), 120);
   assert.equal(spreads?.penalty?.avg, 27.5);
   assert.equal(lt.samples.acquiring.length, 2);
+  assert.equal(lt.samples.logistics.length, 3);
+  assertSpreadInside(spreads);
+});
+
+test('невыкуп кладёт логистику и милю в свои поля, reverse складывает три возвратные услуги', () => {
+  const skuToOffer = new Map<number, string>([[6134014040, '2GT-220120-BZ-33']]);
+  const sale: OzonAccrual = {
+    unit_number: 'sale-1',
+    accrued_category: 'POSTING',
+    posting: {
+      products: [{
+        sku: 6134014040,
+        quantity: 1,
+        commission: {
+          seller_price: { amount: '10000' },
+          sale_commission: { amount: '-4800' },
+          commission: { amount: '-4800' },
+          sale_amount: { amount: '10000' },
+        },
+        delivery: {
+          total_accrued: { amount: '-404' },
+          services: [
+            { type_id: 32, accrued: { amount: '-384' } },
+            { type_id: 16, accrued: { amount: '-10' } },
+            { type_id: 29, accrued: { amount: '-10' } },
+          ],
+        },
+      }],
+    },
+  };
+  const unredeemed: OzonAccrual[] = [
+    {
+      unit_number: 'refuse-1',
+      accrued_category: 'POSTING',
+      posting: {
+        products: [{
+          sku: 6134014040,
+          quantity: 1,
+          delivery: {
+            total_accrued: { amount: '-183' },
+            services: [{ type_id: 32, accrued: { amount: '-183' } }],
+          },
+        }],
+      },
+    },
+    {
+      unit_number: 'refuse-1',
+      accrued_category: 'POSTING',
+      posting: {
+        products: [{
+          sku: 6134014040,
+          quantity: 1,
+          delivery: {
+            total_accrued: { amount: '-8' },
+            services: [{ type_id: 29, accrued: { amount: '-8' } }],
+          },
+        }],
+      },
+    },
+    {
+      unit_number: 'refuse-1',
+      accrued_category: 'POSTING',
+      posting: {
+        products: [{
+          sku: 6134014040,
+          quantity: 1,
+          delivery: {
+            total_accrued: { amount: '-10' },
+            services: [{ type_id: 16, accrued: { amount: '-10' } }],
+          },
+        }],
+      },
+    },
+    {
+      unit_number: 'refuse-1',
+      accrued_category: 'POSTING',
+      posting: {
+        products: [{
+          sku: 6134014040,
+          quantity: 1,
+          delivery: {
+            total_accrued: { amount: '-339' },
+            services: [{ type_id: 59, accrued: { amount: '-339' } }],
+          },
+        }],
+      },
+    },
+    {
+      unit_number: 'refuse-1',
+      accrued_category: 'POSTING',
+      posting: {
+        products: [{
+          sku: 6134014040,
+          quantity: 1,
+          delivery: {
+            total_accrued: { amount: '-15' },
+            services: [{ type_id: 45, accrued: { amount: '-15' } }],
+          },
+        }],
+      },
+    },
+    {
+      unit_number: 'refuse-1',
+      accrued_category: 'POSTING',
+      posting: {
+        products: [{
+          sku: 6134014040,
+          quantity: 1,
+          delivery: {
+            total_accrued: { amount: '-9.04' },
+            services: [{ type_id: 143, accrued: { amount: '-9.04' } }],
+          },
+        }],
+      },
+    },
+  ];
+
+  const { families } = aggregateOzonAccruals([sale, ...unredeemed], skuToOffer);
+  const gt = families.get('GT-220120-BZ-33');
+  assert.ok(gt);
+  assert.equal(gt.sales, 1);
+  assert.equal(round2(Math.abs(gt.logistics)), 567);
+  assert.equal(round2(Math.abs(gt.lastMile)), 18);
+  assert.equal(round2(Math.abs(gt.dropoff)), 20);
+  assert.equal(round2(Math.abs(gt.reverse)), 363.04);
+  const averaged = applyFamilyAverages({ ...EMPTY_FAMILY_INPUTS, cost: 4257 }, gt, [13190]);
+  assert.equal(averaged.dropoff, 10);
+  assert.equal(round2(averaged.logistics ?? NaN), 283.5);
+  assert.equal(round2(averaged.lastMile ?? NaN), 9);
+  assert.equal(round2(averaged.reverse ?? NaN), 363.04);
+  assert.equal(gt.samples.logistics.length, 2);
+  assert.equal(gt.samples.lastMile.length, 2);
+  const spreads = feeSpreadsOf(gt);
+  assert.equal(round2(spreads?.reverse?.avg ?? NaN), 363.04);
+  assert.equal(gt.samples.reverse.length, 1);
   assertSpreadInside(spreads);
 });
