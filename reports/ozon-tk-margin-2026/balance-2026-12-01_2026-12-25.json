@@ -1,0 +1,190 @@
+{
+  "status": 200,
+  "json": {
+    "total": {
+      "opening_balance": {
+        "value": 821180.84,
+        "currency_code": "RUB"
+      },
+      "closing_balance": {
+        "value": 1600385.25,
+        "currency_code": "RUB"
+      },
+      "accrued": {
+        "value": 1541395.6,
+        "currency_code": "RUB"
+      },
+      "payments": [
+        {
+          "value": -762191.19,
+          "currency_code": "RUB"
+        }
+      ]
+    },
+    "cashflows": {
+      "sales": {
+        "amount": {
+          "value": 2062510.54,
+          "currency_code": "RUB"
+        },
+        "fee": {
+          "value": -204475.48,
+          "currency_code": "RUB"
+        },
+        "amount_details": {
+          "revenue": {
+            "value": 2042646.41,
+            "currency_code": "RUB"
+          },
+          "points_for_discounts": "",
+          "partner_programs": {
+            "value": 19864.13,
+            "currency_code": "RUB"
+          }
+        }
+      },
+      "returns": {
+        "amount": {
+          "value": -19421.25,
+          "currency_code": "RUB"
+        },
+        "fee": {
+          "value": 6650.81,
+          "currency_code": "RUB"
+        },
+        "amount_details": {
+          "revenue": {
+            "value": -19228.96,
+            "currency_code": "RUB"
+          },
+          "points_for_discounts": "",
+          "partner_programs": {
+            "value": -192.29,
+            "currency_code": "RUB"
+          }
+        }
+      },
+      "services": [
+        {
+          "name": "service_discount",
+          "amount": {
+            "value": 3602.18,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "courier_client_reinvoice",
+          "amount": {
+            "value": -3588.61,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "temporary_placement_agent",
+          "amount": {
+            "value": -1386,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "packing_by_agents",
+          "amount": {
+            "value": -40,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "delivery_to_handover_place_by_ozon",
+          "amount": {
+            "value": -525,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "drop_off_processing_by_partners",
+          "amount": {
+            "value": -10,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "partner_returns_cancellations_processing",
+          "amount": {
+            "value": -225,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "courier_delivery_reinvoice_return",
+          "amount": {
+            "value": -267.22,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "acquiring",
+          "amount": {
+            "value": -37846.58,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "reverse_logistics",
+          "amount": {
+            "value": -8141,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "drop_off_processing",
+          "amount": {
+            "value": -3700,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "packing_package",
+          "amount": {
+            "value": -20,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "logistics",
+          "amount": {
+            "value": -212014,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "defect_fine_errors",
+          "amount": {
+            "value": -8077.1,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "penalty_fee_shipment_time_exceeded",
+          "amount": {
+            "value": -30299.4,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "defect_fine_shipment_delay_rated",
+          "amount": {
+            "value": -1322,
+            "currency_code": "RUB"
+          }
+        },
+        {
+          "name": "courier_delivery_reinvoice",
+          "amount": {
+            "value": -9.29,
+            "currency_code": "RUB"
+          }
+        }
+      ]
+    }
+  }
+}

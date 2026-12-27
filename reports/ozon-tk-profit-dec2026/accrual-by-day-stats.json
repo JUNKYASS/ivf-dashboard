@@ -1,0 +1,127 @@
+[
+    {
+        "date":  "2026-12-01",
+        "accruals":  32,
+        "matched":  1
+    },
+    {
+        "date":  "2026-12-02",
+        "accruals":  25,
+        "matched":  2
+    },
+    {
+        "date":  "2026-12-03",
+        "accruals":  49,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-04",
+        "accruals":  42,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-05",
+        "accruals":  57,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-06",
+        "accruals":  58,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-07",
+        "accruals":  41,
+        "matched":  2
+    },
+    {
+        "date":  "2026-12-08",
+        "accruals":  57,
+        "matched":  1
+    },
+    {
+        "date":  "2026-12-09",
+        "accruals":  34,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-10",
+        "accruals":  45,
+        "matched":  2
+    },
+    {
+        "date":  "2026-12-11",
+        "accruals":  59,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-12",
+        "accruals":  55,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-13",
+        "accruals":  59,
+        "matched":  3
+    },
+    {
+        "date":  "2026-12-14",
+        "accruals":  47,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-15",
+        "accruals":  30,
+        "matched":  2
+    },
+    {
+        "date":  "2026-12-16",
+        "accruals":  32,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-17",
+        "accruals":  76,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-18",
+        "accruals":  35,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-19",
+        "accruals":  58,
+        "matched":  3
+    },
+    {
+        "date":  "2026-12-20",
+        "accruals":  65,
+        "matched":  3
+    },
+    {
+        "date":  "2026-12-21",
+        "accruals":  93,
+        "matched":  15
+    },
+    {
+        "date":  "2026-12-22",
+        "accruals":  66,
+        "matched":  3
+    },
+    {
+        "date":  "2026-12-23",
+        "accruals":  49,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-24",
+        "accruals":  42,
+        "matched":  0
+    },
+    {
+        "date":  "2026-12-25",
+        "accruals":  35,
+        "matched":  0
+    }
+]

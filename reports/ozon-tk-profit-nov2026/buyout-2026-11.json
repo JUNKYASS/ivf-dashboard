@@ -1,0 +1,28 @@
+{
+    "products":  [
+                     {
+                         "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                         "offer_id":  "2GT-220120-BZ-33-SozvezdieBlack",
+                         "sku":  6102055790,
+                         "posting_number":  "0152243724-0097-1",
+                         "seller_price_per_instance":  11500,
+                         "deduction_by_category_percent":  53,
+                         "buyout_price":  5405,
+                         "vat_percent":  0,
+                         "quantity":  1,
+                         "amount":  5405
+                     },
+                     {
+                         "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                         "offer_id":  "2GT-220120-BZ-33-ConfettiBrown",
+                         "sku":  6102065466,
+                         "posting_number":  "0152243724-0098-1",
+                         "seller_price_per_instance":  11500,
+                         "deduction_by_category_percent":  53,
+                         "buyout_price":  5405,
+                         "vat_percent":  0,
+                         "quantity":  1,
+                         "amount":  5405
+                     }
+                 ]
+}

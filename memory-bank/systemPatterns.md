@@ -35,6 +35,7 @@
 
 ### Дублирование утилит frontend/backend
 `fabricMaterial.ts` существует в обоих пакетах — общая логика определения материала ткани.
+Калькулятор юнит-экономики дублируется в `backend/src/services/prices/unitEconomics.ts` и `frontend/src/utils/unitEconomics.ts`. Эталон Excel: 13000 / 480 → 946.44.
 
 ### Обработка ошибок API
 Middleware `errorHandler` в backend; frontend показывает статусы через `StatusBadge`.
@@ -44,7 +45,7 @@ Middleware `errorHandler` в backend; frontend показывает статус
 - TypeScript strict mode
 - Именование файлов: camelCase для сервисов, PascalCase для React-компонентов
 - API-пути: `/api/...`
-- Роуты фронта: `/parser`, `/orders`, `/stickers`
+- Роуты фронта: `/parser`, `/orders`, `/stickers`, `/prices`
 
 ## Известные отклонения от ТЗ
 - Auth middleware закомментирован в `app.ts` (dev-удобство)

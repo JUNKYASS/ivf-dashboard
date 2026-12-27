@@ -13,7 +13,8 @@ docs/
 │   ├── parser.md       # (TODO)
 │   ├── orders.md       # (TODO)
 │   ├── stickers.md     # Генерация этикеток 58×40
-│   └── stock-sync.md   # Централизованные остатки FBS
+│   ├── stock-sync.md   # Централизованные остатки FBS
+│   └── prices.md       # Юнит-экономика групп артикулов, сначала TK Ozon
 ├── decisions/          # ADR — архитектурные решения
 └── specs/              # Архив исходных ТЗ
     ├── parser-spec-v1.md

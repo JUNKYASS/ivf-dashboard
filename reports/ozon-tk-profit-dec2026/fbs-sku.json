@@ -1,0 +1,2307 @@
+[
+    {
+        "posting_number":  "72299335-0007-3",
+        "order_id":  41462854935,
+        "order_number":  "72299335-0007",
+        "pickup_code_verified_at":  null,
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-02T11:49:09Z",
+        "shipment_date":  "2026-12-03T11:49:00Z",
+        "shipment_date_without_delay":  "2026-12-03T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "5977",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon Ð Ð°ÑÑÑÐ¾ÑÐºÐ°",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2026-12-10T13:00:00Z",
+                               "delivery_date_end":  "2026-12-10T14:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  11500,
+                                                    "total_discount_value":  12000,
+                                                    "total_discount_percent":  51.06,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "5977",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "ÐÑÐ°ÑÐ½Ð¾ÑÑÑÐº"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  "2026-12-03T15:57:41Z",
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "",
+        "available_actions":  [
+
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50344791621",
+        "tariffication_fact":  {
+                                   "min_comission":  {
+                                                         "amount":  "115",
+                                                         "currency":  "RUB"
+                                                     },
+                                   "tariff_rate":  0.01,
+                                   "tariff_type":  "commission",
+                                   "defect_types":  [
+
+                                                    ]
+                               },
+        "tariffication_tariffs":  null,
+        "is_preorder":  false
+    },
+    {
+        "posting_number":  "45420533-0703-2",
+        "order_id":  39808474085,
+        "order_number":  "45420533-0703",
+        "pickup_code_verified_at":  null,
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-02T13:55:32Z",
+        "shipment_date":  "2026-12-03T13:56:00Z",
+        "shipment_date_without_delay":  "2026-12-03T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "6567",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2026-12-07T17:00:00Z",
+                               "delivery_date_end":  "2026-12-07T18:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  11500,
+                                                    "total_discount_value":  12000,
+                                                    "total_discount_percent":  51.06,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "6567",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð¡Ð°Ð½ÐºÑ-ÐÐµÑÐµÑÐ±ÑÑÐ³ Ð¸ Ð¡ÐÐ"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  "2026-12-03T15:57:51Z",
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "",
+        "available_actions":  [
+
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50344797191",
+        "tariffication_fact":  {
+                                   "min_comission":  {
+                                                         "amount":  "115",
+                                                         "currency":  "RUB"
+                                                     },
+                                   "tariff_rate":  0.01,
+                                   "tariff_type":  "commission",
+                                   "defect_types":  [
+
+                                                    ]
+                               },
+        "tariffication_tariffs":  null,
+        "is_preorder":  false
+    },
+    {
+        "posting_number":  "0199005325-0064-1",
+        "order_id":  41518865261,
+        "order_number":  "0199005325-0064",
+        "pickup_code_verified_at":  null,
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-03T08:33:34Z",
+        "shipment_date":  "2026-12-04T08:34:00Z",
+        "shipment_date_without_delay":  "2026-12-03T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "6401",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2026-12-10T13:00:00Z",
+                               "delivery_date_end":  "2026-12-10T14:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  11500,
+                                                    "total_discount_value":  12000,
+                                                    "total_discount_percent":  51.06,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "6401",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð Ð¾ÑÑÐ¾Ð²"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  "2026-12-03T15:57:36Z",
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "",
+        "available_actions":  [
+
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50344829429",
+        "tariffication_fact":  {
+                                   "min_comission":  {
+                                                         "amount":  "115",
+                                                         "currency":  "RUB"
+                                                     },
+                                   "tariff_rate":  0.01,
+                                   "tariff_type":  "commission",
+                                   "extra_discount_rate":  0,
+                                   "defect_types":  [
+
+                                                    ]
+                               },
+        "tariffication_tariffs":  null,
+        "is_preorder":  false
+    },
+    {
+        "posting_number":  "0207317695-0233-1",
+        "order_id":  41228342751,
+        "order_number":  "0207317695-0233",
+        "pickup_code_verified_at":  null,
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-08T05:53:37Z",
+        "shipment_date":  "2026-12-09T05:54:00Z",
+        "shipment_date_without_delay":  "2026-12-08T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "6504",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2026-12-15T15:00:00Z",
+                               "delivery_date_end":  "2026-12-15T16:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  11500,
+                                                    "total_discount_value":  12000,
+                                                    "total_discount_percent":  51.06,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "6504",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð¢ÑÐ¼ÐµÐ½Ñ"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  "2026-12-08T16:15:33Z",
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "",
+        "available_actions":  [
+
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50472052792",
+        "tariffication_fact":  {
+                                   "min_comission":  {
+                                                         "amount":  "115",
+                                                         "currency":  "RUB"
+                                                     },
+                                   "tariff_rate":  0.01,
+                                   "tariff_type":  "commission",
+                                   "extra_discount_rate":  0,
+                                   "defect_types":  [
+
+                                                    ]
+                               },
+        "tariffication_tariffs":  null,
+        "is_preorder":  false
+    },
+    {
+        "posting_number":  "56726649-0079-1",
+        "order_id":  42174295241,
+        "order_number":  "56726649-0079",
+        "pickup_code_verified_at":  null,
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-08T16:47:16Z",
+        "shipment_date":  "2026-12-09T16:47:00Z",
+        "shipment_date_without_delay":  "2026-12-09T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "6506",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  true,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2026-12-14T15:00:00Z",
+                               "delivery_date_end":  "2026-12-14T16:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  11500,
+                                                    "total_discount_value":  12000,
+                                                    "total_discount_percent":  51.06,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "6506",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð¢ÑÐ¼ÐµÐ½Ñ"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  "2026-12-09T16:32:32Z",
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "",
+        "available_actions":  [
+
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50472086520",
+        "tariffication_fact":  {
+                                   "min_comission":  {
+                                                         "amount":  "115",
+                                                         "currency":  "RUB"
+                                                     },
+                                   "tariff_rate":  0.01,
+                                   "tariff_type":  "commission",
+                                   "extra_discount_rate":  0,
+                                   "defect_types":  [
+
+                                                    ]
+                               },
+        "tariffication_tariffs":  null,
+        "is_preorder":  false
+    },
+    {
+        "posting_number":  "0221478220-0006-1",
+        "order_id":  41325937500,
+        "order_number":  "0221478220-0006",
+        "pickup_code_verified_at":  null,
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-12T06:30:04Z",
+        "shipment_date":  "2026-12-13T06:30:00Z",
+        "shipment_date_without_delay":  "2026-12-14T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "7302.5",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "ÐÐ°Ð½ÐºÐ¾Ð²ÑÐºÐ°Ñ ÐºÐ°ÑÑÐ°",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2026-12-20T15:00:00Z",
+                               "delivery_date_end":  "2026-12-20T16:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  11500,
+                                                    "total_discount_value":  12000,
+                                                    "total_discount_percent":  51.06,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "7302.5",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð¢ÑÐ¼ÐµÐ½Ñ"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  "2026-12-14T17:36:22Z",
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "",
+        "available_actions":  [
+
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50472392650",
+        "tariffication_fact":  {
+                                   "min_comission":  {
+                                                         "amount":  "115",
+                                                         "currency":  "RUB"
+                                                     },
+                                   "tariff_rate":  0.01,
+                                   "tariff_type":  "commission",
+                                   "defect_types":  [
+
+                                                    ]
+                               },
+        "tariffication_tariffs":  null,
+        "is_preorder":  false
+    },
+    {
+        "posting_number":  "0221478220-0006-3",
+        "order_id":  41325937500,
+        "order_number":  "0221478220-0006",
+        "pickup_code_verified_at":  null,
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-12T06:30:04Z",
+        "shipment_date":  "2026-12-13T06:30:00Z",
+        "shipment_date_without_delay":  "2026-12-14T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "7302.5",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "ÐÐ°Ð½ÐºÐ¾Ð²ÑÐºÐ°Ñ ÐºÐ°ÑÑÐ°",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2026-12-20T15:00:00Z",
+                               "delivery_date_end":  "2026-12-20T16:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  11500,
+                                                    "total_discount_value":  12000,
+                                                    "total_discount_percent":  51.06,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "7302.5",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð¢ÑÐ¼ÐµÐ½Ñ"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  "2026-12-14T17:35:50Z",
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "0221478220-0006-1",
+        "available_actions":  [
+
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50472392651",
+        "tariffication_fact":  {
+                                   "min_comission":  {
+                                                         "amount":  "115",
+                                                         "currency":  "RUB"
+                                                     },
+                                   "tariff_rate":  0.01,
+                                   "tariff_type":  "commission",
+                                   "defect_types":  [
+
+                                                    ]
+                               },
+        "tariffication_tariffs":  null,
+        "is_preorder":  false
+    },
+    {
+        "posting_number":  "0221478220-0006-5",
+        "order_id":  41325937500,
+        "order_number":  "0221478220-0006",
+        "pickup_code_verified_at":  null,
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-12T06:30:04Z",
+        "shipment_date":  "2026-12-13T06:30:00Z",
+        "shipment_date_without_delay":  "2026-12-14T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "7302.5",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "ÐÐ°Ð½ÐºÐ¾Ð²ÑÐºÐ°Ñ ÐºÐ°ÑÑÐ°",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2026-12-20T15:00:00Z",
+                               "delivery_date_end":  "2026-12-20T16:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  11500,
+                                                    "total_discount_value":  12000,
+                                                    "total_discount_percent":  51.06,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "7302.5",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð¢ÑÐ¼ÐµÐ½Ñ"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  "2026-12-14T17:36:14Z",
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "0221478220-0006-1",
+        "available_actions":  [
+
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50472392652",
+        "tariffication_fact":  {
+                                   "min_comission":  {
+                                                         "amount":  "115",
+                                                         "currency":  "RUB"
+                                                     },
+                                   "tariff_rate":  0.01,
+                                   "tariff_type":  "commission",
+                                   "defect_types":  [
+
+                                                    ]
+                               },
+        "tariffication_tariffs":  null,
+        "is_preorder":  false
+    },
+    {
+        "posting_number":  "0221478220-0006-7",
+        "order_id":  41325937500,
+        "order_number":  "0221478220-0006",
+        "pickup_code_verified_at":  null,
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-12T06:30:04Z",
+        "shipment_date":  "2026-12-13T06:30:00Z",
+        "shipment_date_without_delay":  "2026-12-14T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "7302.5",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "ÐÐ°Ð½ÐºÐ¾Ð²ÑÐºÐ°Ñ ÐºÐ°ÑÑÐ°",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2026-12-20T15:00:00Z",
+                               "delivery_date_end":  "2026-12-20T16:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  11500,
+                                                    "total_discount_value":  12000,
+                                                    "total_discount_percent":  51.06,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "7302.5",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð¢ÑÐ¼ÐµÐ½Ñ"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  "2026-12-14T17:35:45Z",
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "0221478220-0006-1",
+        "available_actions":  [
+
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50472392653",
+        "tariffication_fact":  {
+                                   "min_comission":  {
+                                                         "amount":  "115",
+                                                         "currency":  "RUB"
+                                                     },
+                                   "tariff_rate":  0.01,
+                                   "tariff_type":  "commission",
+                                   "defect_types":  [
+
+                                                    ]
+                               },
+        "tariffication_tariffs":  null,
+        "is_preorder":  false
+    },
+    {
+        "posting_number":  "0221478220-0006-9",
+        "order_id":  41325937500,
+        "order_number":  "0221478220-0006",
+        "pickup_code_verified_at":  null,
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-12T06:30:04Z",
+        "shipment_date":  "2026-12-13T06:30:00Z",
+        "shipment_date_without_delay":  "2026-12-14T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "7302.5",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "ÐÐ°Ð½ÐºÐ¾Ð²ÑÐºÐ°Ñ ÐºÐ°ÑÑÐ°",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2026-12-20T15:00:00Z",
+                               "delivery_date_end":  "2026-12-20T16:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  11500,
+                                                    "total_discount_value":  12000,
+                                                    "total_discount_percent":  51.06,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "7302.5",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð¢ÑÐ¼ÐµÐ½Ñ"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  "2026-12-14T17:35:31Z",
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "0221478220-0006-1",
+        "available_actions":  [
+
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50472392654",
+        "tariffication_fact":  {
+                                   "min_comission":  {
+                                                         "amount":  "115",
+                                                         "currency":  "RUB"
+                                                     },
+                                   "tariff_rate":  0.01,
+                                   "tariff_type":  "commission",
+                                   "defect_types":  [
+
+                                                    ]
+                               },
+        "tariffication_tariffs":  null,
+        "is_preorder":  false
+    },
+    {
+        "posting_number":  "43356711-1312-1",
+        "order_id":  42673294647,
+        "order_number":  "43356711-1312",
+        "pickup_code_verified_at":  null,
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-16T08:27:59Z",
+        "shipment_date":  "2026-12-16T18:59:00Z",
+        "shipment_date_without_delay":  "2026-12-16T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "6541",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2026-12-22T15:00:00Z",
+                               "delivery_date_end":  "2026-12-22T16:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  11500,
+                                                    "total_discount_value":  12000,
+                                                    "total_discount_percent":  51.06,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "6541",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð¢ÑÐ¼ÐµÐ½Ñ"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  "2026-12-16T16:01:27Z",
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "",
+        "available_actions":  [
+
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50472482191",
+        "tariffication_fact":  {
+                                   "min_comission":  {
+                                                         "amount":  "115",
+                                                         "currency":  "RUB"
+                                                     },
+                                   "tariff_rate":  0.01,
+                                   "tariff_type":  "commission",
+                                   "extra_discount_rate":  0,
+                                   "defect_types":  [
+
+                                                    ]
+                               },
+        "tariffication_tariffs":  null,
+        "is_preorder":  false
+    },
+    {
+        "posting_number":  "0101528464-0181-1",
+        "order_id":  41170915008,
+        "order_number":  "0101528464-0181",
+        "pickup_code_verified_at":  null,
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-16T19:54:17Z",
+        "shipment_date":  "2026-12-17T18:59:00Z",
+        "shipment_date_without_delay":  "2026-12-17T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "6562",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2026-12-20T17:00:00Z",
+                               "delivery_date_end":  "2026-12-20T18:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  11500,
+                                                    "total_discount_value":  12000,
+                                                    "total_discount_percent":  51.06,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "6562",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "ÐÐ¾ÑÐºÐ²Ð°, ÐÐ Ð¸ ÐÐ°Ð»ÑÐ½Ð¸Ðµ ÑÐµÐ³Ð¸Ð¾Ð½Ñ"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  "2026-12-17T16:22:37Z",
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "",
+        "available_actions":  [
+
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50472517469",
+        "tariffication_fact":  {
+                                   "min_comission":  {
+                                                         "amount":  "115",
+                                                         "currency":  "RUB"
+                                                     },
+                                   "tariff_rate":  0.01,
+                                   "tariff_type":  "commission",
+                                   "extra_discount_rate":  0,
+                                   "defect_types":  [
+
+                                                    ]
+                               },
+        "tariffication_tariffs":  null,
+        "is_preorder":  false
+    },
+    {
+        "posting_number":  "47308590-0108-1",
+        "order_id":  42097777982,
+        "order_number":  "47308590-0108",
+        "pickup_code_verified_at":  null,
+        "status":  "awaiting_deliver",
+        "substatus":  "posting_transferring_to_delivery",
+        "delivery_method":  {
+                                "id":  1020005036317290,
+                                "name":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon ÑÐ°Ð¼Ð¾ÑÑÐ¾ÑÑÐµÐ»ÑÐ½Ð¾, ÐÐ²Ð°Ð½Ð¾Ð²Ð¾",
+                                "warehouse_id":  1020005036317290,
+                                "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                                "tpl_provider_id":  24,
+                                "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon"
+                            },
+        "delivery_schema":  "fbs",
+        "tracking_number":  "",
+        "tpl_integration_type":  "ozon",
+        "in_process_at":  "2026-12-20T18:05:41Z",
+        "shipment_date":  "2026-12-21T18:59:00Z",
+        "shipment_date_without_delay":  "2026-12-21T18:59:00Z",
+        "optional":  {
+                         "products_with_possible_mandatory_mark":  [
+
+                                                                   ]
+                     },
+        "cancellation":  {
+                             "cancel_reason_id":  0,
+                             "cancel_reason":  "",
+                             "cancellation_type":  "",
+                             "cancelled_after_ship":  false,
+                             "affect_cancellation_rating":  false,
+                             "cancellation_initiator":  ""
+                         },
+        "customer":  null,
+        "products":  [
+                         {
+                             "is_blr_traceable":  false,
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065840,
+                             "quantity":  1,
+                             "imei":  [
+
+                                      ],
+                             "weight":  9,
+                             "product_color":  "ÑÐµÑÑÐ¹",
+                             "price":  {
+                                           "amount":  "12200",
+                                           "currency":  "RUB"
+                                       },
+                             "sealing_allowed":  false,
+                             "selling_price":  {
+                                                   "amount":  "6944",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "addressee":  null,
+        "barcodes":  null,
+        "analytics_data":  {
+                               "region":  "",
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020005036317290,
+                               "warehouse":  "Ð¡ÑÐ°Ð½ÐºÐ¾ÑÑÑÐ¾Ð¸ÑÐµÐ»ÐµÐ¹ 1",
+                               "tpl_provider_id":  24,
+                               "tpl_provider":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ozon",
+                               "delivery_date_begin":  "2027-01-03T15:00:00Z",
+                               "delivery_date_end":  "2027-01-03T16:00:00Z",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  0,
+                                                    "product_id":  6102065840,
+                                                    "old_price":  23500,
+                                                    "price":  12200,
+                                                    "total_discount_value":  11300,
+                                                    "total_discount_percent":  48.09,
+                                                    "quantity":  1,
+                                                    "customer_price":  {
+                                                                           "amount":  "6944",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  0,
+                                                                       "percent":  0,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð¢ÑÐ¼ÐµÐ½Ñ"
+                           },
+        "is_express":  false,
+        "legal_info":  null,
+        "quantum_id":  0,
+        "require_blr_traceable_attrs":  false,
+        "requirements":  {
+                             "products_requiring_gtd":  [
+
+                                                        ],
+                             "products_requiring_country":  [
+
+                                                            ],
+                             "products_requiring_mandatory_mark":  [
+
+                                                                   ],
+                             "products_requiring_rnpt":  [
+
+                                                         ],
+                             "products_requiring_jw_uin":  [
+
+                                                           ],
+                             "products_requiring_change_country":  [
+
+                                                                   ],
+                             "products_requiring_imei":  [
+
+                                                         ],
+                             "products_requiring_weight":  [
+
+                                                           ]
+                         },
+        "tariffication":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "volume_weight":  0,
+        "is_click_and_collect":  false,
+        "delivering_date":  null,
+        "is_multibox":  false,
+        "multi_box_qty":  1,
+        "is_presortable":  false,
+        "prr_option":  "",
+        "parent_posting_number":  "",
+        "available_actions":  [
+                                  "can_add_to_cargo",
+                                  "cancel",
+                                  "has_barcode_for_printing",
+                                  "label_download",
+                                  "label_download_small"
+                              ],
+        "tariffication_steps":  [
+
+                                ],
+        "container_sort_type":  "non-sort",
+        "container":  null,
+        "integration_type_flow":  "ozon",
+        "sorting_center":  null,
+        "received_at_sorting_center":  "1970-01-01T00:00:00Z",
+        "scanit":  "ii50472778427",
+        "tariffication_fact":  null,
+        "tariffication_tariffs":  {
+                                      "base_tariff":  {
+                                                          "tariff_rate":  1,
+                                                          "tariff_type":  "sla_commission",
+                                                          "amount":  {
+                                                                         "amount":  "122",
+                                                                         "currency":  "RUB"
+                                                                     }
+                                                      },
+                                      "extra_discount":  null
+                                  },
+        "is_preorder":  false
+    }
+]

@@ -1,15 +1,9 @@
 # Active Context
 
-**Фокус:** у «Подтянуть из каталогов» есть подсказка при наведении. Дальше `/reflect`.
+**Фокус:** REFLECT `prices-unit-economics` закрыт. Скоуп TK Ozon.
 
-Сделано: компактные тоглы, иконка обновления карточек, удаление с confirm, аккордеон добавления. Подпись пересчёта вторичным цветом, блок «Добавить артикул» выделен фоном и отступом снизу. Проект: http://localhost:5173 и http://localhost:3000.
+Страница `/prices`: таблица + модалка, синхронный analyze, калькулятор Excel. Ноябрь 2026: 169 продаж.
 
-Публикация и авто пока выключены.
+Рефлексия: `memory-bank/reflection/reflection-prices-unit-economics.md`. Дальше `/archive`.
 
-**Проверено:** `DC-145210-byaz-koketkakrasniy`, физ 33, резерв 5, published 28. После пуша: WB 28, ЯМ 28, Ozon FBS `present=31`, `reserved=3`. Ozon в `stock` принимает количество без резерва.
-
-**Дальше:** можно включать «Публиковать на маркетплейсы» и авто, когда пользователь решит. ТК WB/ЯМ без ключей.
-
-**Локальная БД:** `docker compose up -d postgres`, `DATABASE_URL=postgres://ivf:ivf@localhost:5433/ivf_dashboard`.
-
-**Отложено:** `price-control-median-watch` — ручная проверка toggle в UI.
+Локальный проект остановлен: `npm run dev` и Postgres `ivf-dashboard-postgres-1`.

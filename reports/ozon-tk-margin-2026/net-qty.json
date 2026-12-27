@@ -1,0 +1,203 @@
+{
+  "vatSet": [
+    "0.00"
+  ],
+  "months": {
+    "2026-11": {
+      "salesQty": 169,
+      "returnQty": 1,
+      "netQty": 168,
+      "netSeller": 1882412,
+      "families": [
+        {
+          "fam": "GT-220120-BZ-33",
+          "meters": 33,
+          "netQty": 87,
+          "salesQty": 88,
+          "returnQty": 1,
+          "netSeller": 963900,
+          "avg": 11079.31
+        },
+        {
+          "fam": "GT-220110-PP-33",
+          "meters": 33,
+          "netQty": 40,
+          "salesQty": 40,
+          "returnQty": 0,
+          "netSeller": 448235,
+          "avg": 11205.88
+        },
+        {
+          "fam": "GT-150120-BZ-50",
+          "meters": 50,
+          "netQty": 33,
+          "salesQty": 33,
+          "returnQty": 0,
+          "netSeller": 368901,
+          "avg": 11178.82
+        },
+        {
+          "fam": "GT-220140-BZ-33",
+          "meters": 33,
+          "netQty": 8,
+          "salesQty": 8,
+          "returnQty": 0,
+          "netSeller": 101376,
+          "avg": 12672
+        }
+      ]
+    },
+    "2026-12": {
+      "salesQty": 369,
+      "returnQty": 4,
+      "netQty": 365,
+      "netSeller": 3686508,
+      "families": [
+        {
+          "fam": "GT-220120-BZ-33",
+          "meters": 33,
+          "netQty": 144,
+          "salesQty": 146,
+          "returnQty": 2,
+          "netSeller": 1656300,
+          "avg": 11502.08
+        },
+        {
+          "fam": "GT-220110-PP-33",
+          "meters": 33,
+          "netQty": 97,
+          "salesQty": 98,
+          "returnQty": 1,
+          "netSeller": 1040983,
+          "avg": 10731.78
+        },
+        {
+          "fam": "GT-150120-BZ-50",
+          "meters": 50,
+          "netQty": 79,
+          "salesQty": 79,
+          "returnQty": 0,
+          "netSeller": 826865,
+          "avg": 10466.65
+        },
+        {
+          "fam": "GT-220140-BZ-33",
+          "meters": 33,
+          "netQty": 3,
+          "salesQty": 3,
+          "returnQty": 0,
+          "netSeller": 39600,
+          "avg": 13200
+        },
+        {
+          "fam": "TT-220120-M-BZ-6",
+          "meters": 6,
+          "netQty": 9,
+          "salesQty": 9,
+          "returnQty": 0,
+          "netSeller": 28800,
+          "avg": 3200
+        },
+        {
+          "fam": "TT-220120-M-BZ-33",
+          "meters": 33,
+          "netQty": 1,
+          "salesQty": 1,
+          "returnQty": 0,
+          "netSeller": 20000,
+          "avg": 20000
+        },
+        {
+          "fam": "LT-240105-MCFS-12",
+          "meters": 12,
+          "netQty": 5,
+          "salesQty": 5,
+          "returnQty": 0,
+          "netSeller": 16750,
+          "avg": 3350
+        },
+        {
+          "fam": "TT-220120-M-BZ-8",
+          "meters": 8,
+          "netQty": 4,
+          "salesQty": 4,
+          "returnQty": 0,
+          "netSeller": 15800,
+          "avg": 3950
+        },
+        {
+          "fam": "LT-240105-MCFS-8",
+          "meters": 8,
+          "netQty": 3,
+          "salesQty": 3,
+          "returnQty": 0,
+          "netSeller": 8250,
+          "avg": 2750
+        },
+        {
+          "fam": "TT-220120-M-BZ-4",
+          "meters": 4,
+          "netQty": 3,
+          "salesQty": 3,
+          "returnQty": 0,
+          "netSeller": 7350,
+          "avg": 2450
+        },
+        {
+          "fam": "LT-240105-MCFS-10",
+          "meters": 10,
+          "netQty": 2,
+          "salesQty": 3,
+          "returnQty": 1,
+          "netSeller": 6110,
+          "avg": 3055
+        },
+        {
+          "fam": "LT-240105-MCFS-4",
+          "meters": 4,
+          "netQty": 3,
+          "salesQty": 3,
+          "returnQty": 0,
+          "netSeller": 6000,
+          "avg": 2000
+        },
+        {
+          "fam": "LT-220105-MCFS-8",
+          "meters": 8,
+          "netQty": 2,
+          "salesQty": 2,
+          "returnQty": 0,
+          "netSeller": 5500,
+          "avg": 2750
+        },
+        {
+          "fam": "za-bal",
+          "meters": null,
+          "netQty": 1,
+          "salesQty": 1,
+          "returnQty": 0,
+          "netSeller": 5500,
+          "avg": 5500
+        },
+        {
+          "fam": "LT-240105-MCFS-1",
+          "meters": 1,
+          "netQty": 8,
+          "salesQty": 8,
+          "returnQty": 0,
+          "netSeller": 2400,
+          "avg": 300
+        },
+        {
+          "fam": "LT-220105-MCFS-1",
+          "meters": 1,
+          "netQty": 1,
+          "salesQty": 1,
+          "returnQty": 0,
+          "netSeller": 300,
+          "avg": 300
+        }
+      ]
+    }
+  }
+}

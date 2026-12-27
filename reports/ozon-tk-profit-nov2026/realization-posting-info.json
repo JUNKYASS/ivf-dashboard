@@ -1,0 +1,76 @@
+{
+    "result":  {
+                   "code":  "REPORT_finance_realization_posting_6040408_1798207127_01a2ad7f-41ad-7e8c-b642-e79f5d5dd4e0",
+                   "status":  "success",
+                   "error":  "",
+                   "file":  "https://ir.ozone.ru/s3/seller-report-service-files/finance_realization_posting/REPORT_finance_realization_posting_6040408_1798207127_01a2ad7f-41ad-7e8c-b642-e79f5d5dd4e0.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261225%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261225T135913Z\u0026X-Amz-Expires=259200\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=717859952e7412fe704c02b3b9ac2bba48ee14f0a1b71f0640ac6b8f5585eb16",
+                   "report_type":  "finance_realization_posting",
+                   "params":  {
+
+                              },
+                   "created_at":  "2026-12-25T13:58:47.983925Z",
+                   "expires_at":  "2026-12-28T13:58:47.983925Z",
+                   "additional_data":  [
+                                           {
+                                               "key":  "Number",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "DocDate",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "StartDate",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "StopDate",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "ContractDate",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "ContractNumber",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "PayerName",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "PayerInn",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "PayerKpp",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "ReceiverName",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "ReceiverInn",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "ReceiverKpp",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "DocAmount",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "VatAmount",
+                                               "value":  ""
+                                           },
+                                           {
+                                               "key":  "CurrencySysName",
+                                               "value":  ""
+                                           }
+                                       ]
+               }
+}

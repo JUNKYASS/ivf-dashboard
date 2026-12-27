@@ -1,0 +1,92 @@
+{
+    "items":  [
+                  {
+                      "acquiring":  122,
+                      "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                      "product_id":  6672249957,
+                      "volume_weight":  9,
+                      "commissions":  {
+                                          "fbo_deliv_to_customer_amount":  25,
+                                          "fbo_direct_flow_trans_max_amount":  1086,
+                                          "fbo_direct_flow_trans_min_amount":  85,
+                                          "fbo_return_flow_amount":  198,
+                                          "fbs_deliv_to_customer_amount":  25,
+                                          "fbs_direct_flow_trans_min_amount":  85,
+                                          "fbs_direct_flow_trans_max_amount":  1086,
+                                          "fbs_first_mile_max_amount":  10,
+                                          "fbs_first_mile_min_amount":  0,
+                                          "fbs_return_flow_amount":  1086,
+                                          "sales_percent_fbo":  50,
+                                          "sales_percent_fbs":  50,
+                                          "sales_percent_rfbs":  50,
+                                          "sales_percent_fbp":  50
+                                      },
+                      "marketing_actions":  {
+                                                "current_period_from":  "2026-12-19T21:00:00Z",
+                                                "current_period_to":  "2027-01-11T20:59:59Z",
+                                                "actions":  [
+                                                                {
+                                                                    "title":  "Ð­Ð»Ð°ÑÑÐ¸ÑÐ½ÑÐ¹ Ð±ÑÑÑÐ¸Ð½Ð³. ÐÐµÐ· Ð¾Ð³ÑÐ°Ð½Ð¸ÑÐµÐ½Ð¸Ñ ÑÑÐ¾ÐºÐ° Ð´ÐµÐ¹ÑÑÐ²Ð¸Ñ",
+                                                                    "value":  12200,
+                                                                    "date_from":  "2025-03-19T21:00:44Z",
+                                                                    "date_to":  "2027-12-31T20:59:59Z"
+                                                                },
+                                                                {
+                                                                    "title":  "ÐÑÐ¾Ð¼Ð¾ÐºÐ¾Ð´ 5% Ð´Ð»Ñ Ð²ÑÐµÑ\u0085 (Ð½Ð¾Ð²Ð¾Ð³Ð¾Ð´Ð½Ð¸Ð¹ Ð¿ÑÐ¾Ð¼Ð¾ Ð´Ð¾ ÐºÐ¾Ð½ÑÐ° Ð²ÑÑ\u0085Ð¾Ð´Ð½ÑÑ\u0085)",
+                                                                    "value":  5,
+                                                                    "date_from":  "2026-12-19T21:00:00Z",
+                                                                    "date_to":  "2027-01-11T20:59:59Z"
+                                                                }
+                                                            ],
+                                                "ozon_actions_exist":  false
+                                            },
+                      "price":  {
+                                    "auto_action_enabled":  false,
+                                    "currency_code":  "RUB",
+                                    "marketing_seller_price":  12200,
+                                    "min_price":  12200,
+                                    "old_price":  23500,
+                                    "price":  12200,
+                                    "retail_price":  0,
+                                    "vat":  0,
+                                    "auto_add_to_ozon_actions_list_enabled":  true,
+                                    "net_price":  3600,
+                                    "declared_price":  {
+                                                           "amount":  "0",
+                                                           "currency":  "RUB"
+                                                       }
+                                },
+                      "price_indexes":  {
+                                            "external_index_data":  {
+                                                                        "min_price":  0,
+                                                                        "min_price_currency":  "",
+                                                                        "price_index_value":  0,
+                                                                        "price_index_color":  "WITHOUT_INDEX",
+                                                                        "min_price_in_seller":  0,
+                                                                        "min_price_in_seller_currency":  ""
+                                                                    },
+                                            "ozon_index_data":  {
+                                                                    "min_price":  0,
+                                                                    "min_price_currency":  "",
+                                                                    "price_index_value":  0,
+                                                                    "price_index_color":  "WITHOUT_INDEX",
+                                                                    "min_price_in_seller":  0,
+                                                                    "min_price_in_seller_currency":  ""
+                                                                },
+                                            "color_index":  "WITHOUT_INDEX",
+                                            "self_marketplaces_index_data":  {
+                                                                                 "min_price":  0,
+                                                                                 "min_price_currency":  "",
+                                                                                 "price_index_value":  0,
+                                                                                 "price_index_color":  "WITHOUT_INDEX",
+                                                                                 "min_price_in_seller":  0,
+                                                                                 "min_price_in_seller_currency":  ""
+                                                                             },
+                                            "competitor_index_data":  null
+                                        }
+                  }
+              ],
+    "cursor":  "WzY2NzIyNDk5NTcsNjY3MjI0OTk1N10=",
+    "total":  1,
+    "total_items":  1
+}

@@ -1,0 +1,70 @@
+{
+  "status": 200,
+  "json": {
+    "total": {
+      "opening_balance": {
+        "value": 0,
+        "currency_code": "RUB"
+      },
+      "closing_balance": {
+        "value": 0,
+        "currency_code": "RUB"
+      },
+      "accrued": {
+        "value": 0,
+        "currency_code": "RUB"
+      },
+      "payments": [
+        {
+          "value": 0,
+          "currency_code": "RUB"
+        }
+      ]
+    },
+    "cashflows": {
+      "sales": {
+        "amount": {
+          "value": 0,
+          "currency_code": "RUB"
+        },
+        "fee": {
+          "value": 0,
+          "currency_code": "RUB"
+        },
+        "amount_details": {
+          "revenue": {
+            "value": 0,
+            "currency_code": "RUB"
+          },
+          "points_for_discounts": "0",
+          "partner_programs": {
+            "value": 0,
+            "currency_code": "RUB"
+          }
+        }
+      },
+      "returns": {
+        "amount": {
+          "value": 0,
+          "currency_code": "RUB"
+        },
+        "fee": {
+          "value": 0,
+          "currency_code": "RUB"
+        },
+        "amount_details": {
+          "revenue": {
+            "value": 0,
+            "currency_code": "RUB"
+          },
+          "points_for_discounts": "0",
+          "partner_programs": {
+            "value": 0,
+            "currency_code": "RUB"
+          }
+        }
+      },
+      "services": []
+    }
+  }
+}

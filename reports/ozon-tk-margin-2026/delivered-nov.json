@@ -1,0 +1,2892 @@
+[
+  {
+    "posting": "0118611618-0148-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ContourDarkGrey",
+    "qty": 1,
+    "seller": 11000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5720
+  },
+  {
+    "posting": "0125416035-0261-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LadushkiOlivkovii",
+    "qty": 1,
+    "seller": 10700,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5350
+  },
+  {
+    "posting": "29667566-0127-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-UrbanDarkGrey",
+    "qty": 1,
+    "seller": 11000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5720
+  },
+  {
+    "posting": "0155197263-0588-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FleurTurquoise",
+    "qty": 1,
+    "seller": 10700,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5564
+  },
+  {
+    "posting": "72588204-0207-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-BogemaGray",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "77409677-0095-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Lyric",
+    "qty": 1,
+    "seller": 10700,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5564
+  },
+  {
+    "posting": "77409677-0096-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-SymphonyPowder",
+    "qty": 1,
+    "seller": 11000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5720
+  },
+  {
+    "posting": "60594634-0967-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LazurBZLightBlue",
+    "qty": 1,
+    "seller": 10700,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5564
+  },
+  {
+    "posting": "71496910-0670-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-CvetenieDarkBej",
+    "qty": 1,
+    "seller": 10700,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5564
+  },
+  {
+    "posting": "50845823-0895-1",
+    "status": "delivered",
+    "offer": "2GT-220140-BZ-33-TheoremaBej",
+    "qty": 1,
+    "seller": 13200,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6864
+  },
+  {
+    "posting": "84319230-0960-1",
+    "status": "delivered",
+    "offer": "2GT-220140-BZ-33-ContourLightGrey",
+    "qty": 1,
+    "seller": 13200,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6864
+  },
+  {
+    "posting": "27110866-0407-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-StrekoziGreyBeige",
+    "qty": 1,
+    "seller": 11000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5830
+  },
+  {
+    "posting": "27110866-0407-3",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-GraciaGray",
+    "qty": 1,
+    "seller": 11000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5830
+  },
+  {
+    "posting": "27110866-0407-5",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-GraciaBZgrey",
+    "qty": 1,
+    "seller": 11000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5830
+  },
+  {
+    "posting": "27110866-0407-7",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TartanBZgrey",
+    "qty": 1,
+    "seller": 11000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5830
+  },
+  {
+    "posting": "64500719-0018-2",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TropicTurquoise",
+    "qty": 1,
+    "seller": 11000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5500
+  },
+  {
+    "posting": "64500719-0018-3",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-SmilesGrey",
+    "qty": 1,
+    "seller": 11000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5500
+  },
+  {
+    "posting": "0116393808-0223-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TropicTurquoise",
+    "qty": 1,
+    "seller": 10700,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5564
+  },
+  {
+    "posting": "76826703-0604-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ListopadBZgrey",
+    "qty": 1,
+    "seller": 10700,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5564
+  },
+  {
+    "posting": "0174048493-0172-2",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-StarNightBlack",
+    "qty": 1,
+    "seller": 11000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5830
+  },
+  {
+    "posting": "0118611618-0149-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TartanBZgrey",
+    "qty": 1,
+    "seller": 11000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5830
+  },
+  {
+    "posting": "95934424-0129-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ListopadBZgrey",
+    "qty": 1,
+    "seller": 10700,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5671
+  },
+  {
+    "posting": "0150906212-0055-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ValenciaBlueLiliac",
+    "qty": 1,
+    "seller": 11000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5500
+  },
+  {
+    "posting": "40392777-0048-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LabirintBrown",
+    "qty": 1,
+    "seller": 10700,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5671
+  },
+  {
+    "posting": "0133559669-0130-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-VivienBZ",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "70690461-1524-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-MilflerBZlightBlue",
+    "qty": 1,
+    "seller": 10700,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5350
+  },
+  {
+    "posting": "25012323-2630-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Florans",
+    "qty": 1,
+    "seller": 10700,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5350
+  },
+  {
+    "posting": "25012323-2630-3",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LazurBZLightBlue",
+    "qty": 1,
+    "seller": 10700,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5350
+  },
+  {
+    "posting": "97785193-0326-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-SozvezdieBlack",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5777
+  },
+  {
+    "posting": "18125249-0965-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Florans",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5777
+  },
+  {
+    "posting": "83568245-0091-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TropicTurquoise",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5777
+  },
+  {
+    "posting": "0120711703-0359-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-BeskonechnostBZ",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5989
+  },
+  {
+    "posting": "90462279-0138-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Lyric",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5777
+  },
+  {
+    "posting": "0160732208-0597-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleTurqGreen",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5777
+  },
+  {
+    "posting": "0119839388-0257-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleTurqGreen",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0128623527-0396-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-BogemaGray",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5607.4
+  },
+  {
+    "posting": "83568245-0092-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LabirintBrown",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5777
+  },
+  {
+    "posting": "0154022690-0666-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ListopadBZgrey",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5777
+  },
+  {
+    "posting": "0154022690-0666-3",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TropicanaBeige",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5777
+  },
+  {
+    "posting": "50761205-1142-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-MramorGrey",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0142843386-0028-2",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-BogemaGray",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0144140339-0468-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-SymphGreyBej",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "0118100541-0668-2",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TeoremaGrey",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "82693286-0156-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LondonTurquoise",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "88058081-0358-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ZavitokLightBlue",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "14345400-0109-1",
+    "status": "delivered",
+    "offer": "2GT-220140-BZ-33-ContourLightGrey",
+    "qty": 1,
+    "seller": 13200,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6600
+  },
+  {
+    "posting": "0180398882-0687-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FleurTurquoise",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0180398882-0688-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-DialoguePink",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0154229511-0166-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleTurqGreen",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0180398882-0689-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TropicanaBeige",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0154229511-0167-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-KavalkadaBZGray",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0120973691-0073-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FlowersSakuraLavanda",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "95934424-0132-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-BogemaGray",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0177755576-0012-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-SymphonyPowder",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "66974464-0248-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-AmourBZ",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "66974464-0248-3",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Lyric",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0100645331-0069-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-EskizGray",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "91586074-0145-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-SymphonyGreyBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "45639319-0858-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-SmilesGrey",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "73955352-0220-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-BogemaGray",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0115420150-0056-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ContourBejeviy",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0101667624-0318-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-BogemaGray",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0180398882-0696-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-EskizGray",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0132789932-0750-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-AmourBZ",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "49770682-0104-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-BogemaGray",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0173668176-0245-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-SymphonyLightBlue",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "94953307-0277-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-gta",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "0208574355-0178-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-BogemaGray",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "68906661-0089-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleGreyBej",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "48952003-0671-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FlowersSakuraLavanda",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "80815720-1000-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TropicanaBeige",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "60658183-0352-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TeoremaGrey",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "72438900-0245-2",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Lyric",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "46356759-0198-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FlowersSakurPowder",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "0151766550-0096-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-SymphonyGreyBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "0151766550-0097-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TattersolGreyBej",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "0129320575-0242-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-StarNightBlack",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5876
+  },
+  {
+    "posting": "0156132325-0072-2",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Lyric",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "0140226130-0195-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TropicanaBeige",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "90462279-0143-2",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Lyric",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "0140445824-0241-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-BogemaGray",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5501.6
+  },
+  {
+    "posting": "94419834-0323-5",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ConfettiViolet",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "99050565-0478-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TeoremaGrey",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "36321446-0513-2",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-SozvezdieBlack",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "21470439-0128-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-DinoBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "73880051-0310-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-BogemaGray",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5501.6
+  },
+  {
+    "posting": "03679958-0883-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-TattersolLightBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "03679958-0883-3",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-AmazonkaDarkBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "03679958-0883-5",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "03679958-0883-7",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-VivienBZ",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "63982687-0150-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FlowersSakurPowder",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "0133559669-0136-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-PositiveDeepGrey",
+    "qty": 1,
+    "seller": 12000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6240
+  },
+  {
+    "posting": "95076007-0369-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleTurqGreen",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "95076007-0375-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-MramorGrey",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "06799092-0009-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Florans",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "69597569-0931-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Florans",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0148560051-0069-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ContourBejeviy",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5777
+  },
+  {
+    "posting": "61938472-0266-2",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-EucaliptBlue",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5989
+  },
+  {
+    "posting": "0246370141-1884-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-GraciaGreen",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0164479301-0064-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ContourDarkGrey",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5989
+  },
+  {
+    "posting": "0287748846-0093-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleTurqGreen",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "45420533-0695-2",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-GraciaGreen",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0174720194-0053-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LondonTurquoise",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0173869529-0338-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LazurBZLightBlue",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0173869529-0339-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FlowersSakurPowder",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450
+  },
+  {
+    "posting": "0214245993-0063-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleTurqGreen",
+    "qty": 1,
+    "seller": 10900,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5668
+  },
+  {
+    "posting": "79384510-0182-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LondonTurquoise",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "63404117-0098-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleTurqGreen",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "0287748846-0094-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-EskizGray",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "72280618-0222-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "76872734-0493-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Florans",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "0173869529-0340-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-kotbaton",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5989
+  },
+  {
+    "posting": "0173869529-0341-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-LabuBej",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "0110106427-0055-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-FloransBZsiren",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "39002673-0641-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleGreyBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0150906212-0058-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ValenciaBlueLiliac",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "0118263509-0419-2",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-CatHomeDeepGrey",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "50715244-0335-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ValenciaTurquoiseGreen",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "65572428-0158-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-AmourBZ",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5876
+  },
+  {
+    "posting": "51534315-0304-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ConfettiViolet",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "59267433-0138-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-RomanticLightBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "0165713415-0625-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-FloransBZsiren",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "0139180818-0163-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-TattersolLightBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "83047343-0106-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-SozvezdieBlack",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "97504826-0099-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-RomanticBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0151798977-0159-2",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-CatHomeDeepGrey",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "18171825-0362-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TotemYellow",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "67509211-1473-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LegendBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "0153983252-0268-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleTurqGreen",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0190191236-0099-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LazurBZLightBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0154265536-0195-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ValenciaBlueLiliac",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "0159198300-0005-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ConfettiBrown",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "72942509-0412-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-MarrakeshBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "85208225-0133-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FlowersSakurPowder",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "92530499-0375-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-MagicBordo",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "0173668176-0253-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-CubicBordo",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0173668176-0253-3",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-SymphonyGreyBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "73926764-0338-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-MarrakeshBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "76072406-0270-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FlowersSakuraLavanda",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0148391353-0232-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleTurqGreen",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0148391353-0232-5",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FlowersSakuraLavanda",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "34127672-0575-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-UrbanBZGray",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "0114765197-1252-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-SymphGreyBej",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "97504826-0100-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-RomanticBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0152243724-0097-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-SozvezdieBlack",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 0
+  },
+  {
+    "posting": "0152243724-0098-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ConfettiBrown",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 0
+  },
+  {
+    "posting": "56504263-0188-2",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleGreyBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0130025154-0057-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-PositiveLightGrey",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "0203527240-0014-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-SozvezdieBlack",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5876
+  },
+  {
+    "posting": "0203527240-0015-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ValenciaBlueLiliac",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5876
+  },
+  {
+    "posting": "73786832-0522-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-RomanticLightBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "0113526241-0310-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ValenciaTurquoiseGreen",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "76826703-0617-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ContourLightGrey",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "0171448596-0239-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-CubicBordo",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "0119389087-0028-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LabirintBrown",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "0122622830-0194-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LabirintVasilek",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "0142295303-0049-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-SymphonyGreyBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "48566575-0262-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LazurBZLightBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "99156988-0102-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TishinaDarkGreen",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "0130925256-0268-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-SozvezdieBlack",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5876
+  },
+  {
+    "posting": "0151798977-0161-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-MarrakeshBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "0151798977-0161-3",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-MarrakeshBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "38772791-0091-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-MramorGrey",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "36368024-0857-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-TattersolLightBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6095
+  },
+  {
+    "posting": "45077022-0420-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-SymphGreyBej",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "45077022-0420-3",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-GalaxyBlue",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "45077022-0420-5",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-SymphonyLightBlue",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "45077022-0420-7",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ZavitokChoco",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "45077022-0420-9",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TartanBZgrey",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "45077022-0421-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-RadugaBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "45077022-0421-3",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-CvetenieGrayBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "45077022-0421-5",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleTurqGreen",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "45077022-0421-7",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleGreyBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "45077022-0421-9",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-DialoguePink",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0135700840-0068-2",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ModulBrown",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "0124865072-0160-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-SymphGreyBej",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5876
+  },
+  {
+    "posting": "0207305782-0086-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-CvetenieDarkBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "0207305782-0086-9",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LabirintBrown",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "0189673036-0058-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-LabirintVasilek",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "52923795-0297-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ValenciaBlueLiliac",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5876
+  },
+  {
+    "posting": "0202852332-0050-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TropicanaBlack",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5980
+  },
+  {
+    "posting": "0129850038-0144-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TartanBZgrey",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5421.9
+  },
+  {
+    "posting": "39877187-0416-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-BeskonechnostBZ",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5421.9
+  },
+  {
+    "posting": "0100583932-0077-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TartanBZgrey",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 0
+  },
+  {
+    "posting": "0100583932-0077-3",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TartanBZgrey",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 0
+  },
+  {
+    "posting": "0100583932-0077-5",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TartanBZgrey",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 0
+  },
+  {
+    "posting": "0100583932-0077-7",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TartanBZgrey",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 0
+  },
+  {
+    "posting": "0138059300-0177-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-BeskonechnostBZ",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5115
+  },
+  {
+    "posting": "0120568683-0235-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ContourBejeviy",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0149584502-0279-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleGreyBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0150760295-0204-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-GTAColor",
+    "qty": 1,
+    "seller": 11300,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5650
+  },
+  {
+    "posting": "0150760295-0205-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-PositiveDeepGrey",
+    "qty": 1,
+    "seller": 12000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6360
+  },
+  {
+    "posting": "46112541-0158-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-FloransBZsiren",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0173869529-0342-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ValenciaBlueLiliac",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5115
+  },
+  {
+    "posting": "0173869529-0343-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-SmilesGrey",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5115
+  },
+  {
+    "posting": "52923795-0298-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TropicTurquoise",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5115
+  },
+  {
+    "posting": "41934593-0201-1",
+    "status": "delivered",
+    "offer": "2TT-220120-M-BZ-8-abrikos",
+    "qty": 1,
+    "seller": 3950,
+    "customer": 0,
+    "commission": 0,
+    "payout": 1975
+  },
+  {
+    "posting": "0110106427-0057-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-DialoguePink",
+    "qty": 1,
+    "seller": 10695,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5561.4
+  },
+  {
+    "posting": "0120973691-0078-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-VesnushkiWhiteGreen",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0121373879-0167-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TattersolGreyBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0210183124-0331-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TartanBZgrey",
+    "qty": 1,
+    "seller": 10120,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5060
+  },
+  {
+    "posting": "0175678119-0017-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ValenciaBlueLiliac",
+    "qty": 1,
+    "seller": 10120,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5060
+  },
+  {
+    "posting": "0143083904-0901-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0120753680-0489-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-KletochkaBej",
+    "qty": 1,
+    "seller": 10396,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5198
+  },
+  {
+    "posting": "0245768567-0097-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TartanBZgrey",
+    "qty": 1,
+    "seller": 10120,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5060
+  },
+  {
+    "posting": "64101517-0225-2",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-CvetenieGrayBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0132827835-0162-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-PositiveDeepGrey",
+    "qty": 1,
+    "seller": 12000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6000
+  },
+  {
+    "posting": "0128899535-0408-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FlowersSakuraLavanda",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "60909025-0770-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleGreyBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0129359926-0165-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleTurqGreen",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0201912073-0359-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FlowersSakuraLavanda",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0110106427-0059-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "38906341-0928-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-MishkiTeddiBrown",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5115
+  },
+  {
+    "posting": "69597569-0956-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-PositiveDeepGrey",
+    "qty": 1,
+    "seller": 10524,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5262
+  },
+  {
+    "posting": "41418927-0053-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-WesternOrange",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0210091316-0137-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TropicTurquoise",
+    "qty": 1,
+    "seller": 10120,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5060
+  },
+  {
+    "posting": "0118611618-0151-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TartanBZgrey",
+    "qty": 1,
+    "seller": 10120,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5060
+  },
+  {
+    "posting": "0214245993-0065-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleTurqGreen",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "70497063-0113-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0139389166-0119-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "71574063-0201-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-PositiveDeepGrey",
+    "qty": 1,
+    "seller": 10524,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5262
+  },
+  {
+    "posting": "88219147-0305-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-VernisageLightBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "52923795-0300-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ValenciaBlueLiliac",
+    "qty": 1,
+    "seller": 10120,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5060
+  },
+  {
+    "posting": "0115107637-0180-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleGreyBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0115107637-0180-3",
+    "status": "delivered",
+    "offer": "2TT-220120-M-BZ-33-persik",
+    "qty": 1,
+    "seller": 20000,
+    "customer": 0,
+    "commission": 0,
+    "payout": 10000
+  },
+  {
+    "posting": "90110952-0655-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-KletochkaBej",
+    "qty": 1,
+    "seller": 10396,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5198
+  },
+  {
+    "posting": "33927549-0034-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-PositiveDeepGrey",
+    "qty": 1,
+    "seller": 10524,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5262
+  },
+  {
+    "posting": "0163421450-0241-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-KletochkaBej",
+    "qty": 1,
+    "seller": 10396,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5198
+  },
+  {
+    "posting": "63377252-0664-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-PositiveDeepGrey",
+    "qty": 1,
+    "seller": 10524,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5262
+  },
+  {
+    "posting": "0129850038-0153-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-BeskonechnostBZ",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5115
+  },
+  {
+    "posting": "0147543436-0432-1",
+    "status": "delivered",
+    "offer": "2TT-220120-M-BZ-6-goluboy",
+    "qty": 1,
+    "seller": 3200,
+    "customer": 0,
+    "commission": 0,
+    "payout": 1600
+  },
+  {
+    "posting": "91187668-0078-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-VivienBZ",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "91187668-0079-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-PositiveDeepGrey",
+    "qty": 1,
+    "seller": 10524,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5262
+  },
+  {
+    "posting": "91187668-0080-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-RomanticBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0165139681-0307-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-PositiveDeepGrey",
+    "qty": 1,
+    "seller": 10524,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5262
+  },
+  {
+    "posting": "0203127380-0351-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-SozvezdieBlack",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "45077022-0429-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TropicTurquoise",
+    "qty": 1,
+    "seller": 10120,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5060
+  },
+  {
+    "posting": "45077022-0429-3",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ValenciaBlueLiliac",
+    "qty": 1,
+    "seller": 10120,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5060
+  },
+  {
+    "posting": "29667566-0141-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TartanBZgrey",
+    "qty": 1,
+    "seller": 10120,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5060
+  },
+  {
+    "posting": "72747150-0285-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "72220038-0153-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-ValenciaBlueLiliac",
+    "qty": 1,
+    "seller": 10120,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5060
+  },
+  {
+    "posting": "0112307675-0335-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-EucaliptBlue",
+    "qty": 1,
+    "seller": 10961,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5480.5
+  },
+  {
+    "posting": "0105752231-0690-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "68354885-0450-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-BeskonechnostBZ",
+    "qty": 1,
+    "seller": 10230,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5115
+  },
+  {
+    "posting": "0245677587-0211-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-VivienBZ",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "34200514-0262-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-DialoguePink",
+    "qty": 1,
+    "seller": 10695,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5347.5
+  },
+  {
+    "posting": "0118201454-0315-4",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ContourDarkGrey",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0118201454-0315-39",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ContourDarkGrey",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0118201454-0315-41",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ContourDarkGrey",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0118201454-0315-43",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ContourDarkGrey",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0199077678-0066-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-TheoremaBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0152094523-0023-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "31189885-0062-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0125512381-0125-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-PositiveDeepGrey",
+    "qty": 1,
+    "seller": 10524,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5262
+  },
+  {
+    "posting": "58400219-0183-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-TattersolLightBlue",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0124757909-0350-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0105872625-0130-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-DialoguePink",
+    "qty": 1,
+    "seller": 10695,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5347.5
+  },
+  {
+    "posting": "73786832-0525-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-DialoguePink",
+    "qty": 1,
+    "seller": 10695,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5347.5
+  },
+  {
+    "posting": "0180398882-0698-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-VesnushkiWhiteGreen",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0180398882-0699-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-AmourBZ",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0108609708-0262-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-MilflerBZpink",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "10028741-1439-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-AmazonkaBZ",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "75528397-0610-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-TropicTurquoise",
+    "qty": 1,
+    "seller": 10120,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5060
+  },
+  {
+    "posting": "80276786-0402-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-TattersolLightBlue",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "77418661-0509-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-VivienBZ",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "50715244-0336-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-VivienBZ",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0170809731-0156-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-LugBZgreen",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0244662734-0048-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-JungleGreyBej",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "10298119-0192-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0259194616-0074-1",
+    "status": "delivered",
+    "offer": "2GT-220140-BZ-33-TheoremaBej",
+    "qty": 1,
+    "seller": 13200,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6600
+  },
+  {
+    "posting": "59924883-0517-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-VivienBZ",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "59204267-0896-1",
+    "status": "delivered",
+    "offer": "2GT-220140-BZ-33-ContourLightGrey",
+    "qty": 1,
+    "seller": 13200,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6600
+  },
+  {
+    "posting": "62458977-0209-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-FlowersSakuraLavanda",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "63853649-0835-1",
+    "status": "delivered",
+    "offer": "2GT-220140-BZ-33-ContourLightGrey",
+    "qty": 1,
+    "seller": 12144,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6072
+  },
+  {
+    "posting": "31095312-0214-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-SymphonyLightBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "22612397-1437-1",
+    "status": "delivered",
+    "offer": "2GT-150120-BZ-50-CapyBej",
+    "qty": 1,
+    "seller": 10901,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5450.5
+  },
+  {
+    "posting": "14317240-0234-1",
+    "status": "delivered",
+    "offer": "2GT-220140-BZ-33-ContourLightGrey",
+    "qty": 1,
+    "seller": 12144,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6072
+  },
+  {
+    "posting": "0272993759-0029-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-BogemaGray",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0144404924-0055-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Florans",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0124865072-0160-2",
+    "status": "delivered",
+    "offer": "2GT-220140-BZ-33-ContourLightGrey",
+    "qty": 1,
+    "seller": 12144,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6072
+  },
+  {
+    "posting": "60476912-1747-1",
+    "status": "delivered",
+    "offer": "2GT-220140-BZ-33-ContourLightGrey",
+    "qty": 1,
+    "seller": 12144,
+    "customer": 0,
+    "commission": 0,
+    "payout": 6072
+  },
+  {
+    "posting": "0102564414-0068-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Florans",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0110106427-0058-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-BogemaGray",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "0163407079-0184-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-ValenciaBej",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "24243956-0357-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ContourBejeviy",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0102973052-0201-1",
+    "status": "delivered",
+    "offer": "2GT-220110-PP-33-AmazonkaBZ",
+    "qty": 1,
+    "seller": 10580,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5290
+  },
+  {
+    "posting": "79223549-0621-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-Florans",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "0147543436-0431-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-SymphonyLightBlue",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  },
+  {
+    "posting": "47354719-0588-1",
+    "status": "delivered",
+    "offer": "2GT-220120-BZ-33-ModulBrown",
+    "qty": 1,
+    "seller": 11500,
+    "customer": 0,
+    "commission": 0,
+    "payout": 5750
+  }
+]

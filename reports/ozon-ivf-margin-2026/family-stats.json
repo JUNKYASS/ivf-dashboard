@@ -1,0 +1,60 @@
+{
+  "sales": 402,
+  "nov": 299,
+  "dec": 103,
+  "sellerPrices": {
+    "12420": 357,
+    "12455": 1,
+    "12473": 13,
+    "12500": 1,
+    "12513": 1,
+    "12519": 1,
+    "12523": 2,
+    "12529": 5,
+    "12582": 2,
+    "12599": 7,
+    "12650": 5,
+    "12656": 4,
+    "13220": 1,
+    "13254": 1,
+    "14000": 1
+  },
+  "meanSeller": 12441.47,
+  "meanCommissionRate": 37.878,
+  "novCommissionRate": 49.0334,
+  "decCommissionRate": 5.494800000000001,
+  "logisticMean": 481.96,
+  "dropMean": 8.77,
+  "mileMean": 9.77,
+  "type98Mean": 1.55,
+  "acquiringMean": 124.6,
+  "acquiringCount": 415,
+  "reverseRows": 399,
+  "reverseTotal": -68234.8,
+  "reversePerSale": 169.74,
+  "penalty139Count": 609,
+  "penalty139Sum": -74879.97,
+  "penalty139PerSale": 186.27,
+  "pick": {
+    "date": "2026-12-25",
+    "unit": "33088648-0343-1",
+    "sku": 1698045514,
+    "offer": "GT-220120-BZ-33-TropicanaBlack",
+    "seller": 12420,
+    "sale_price": 6939,
+    "commission": -798.39,
+    "bonus": 0,
+    "total": 5881.98,
+    "services": {
+      "16": -10,
+      "29": -6.02,
+      "32": -312
+    }
+  },
+  "pickAcq": {
+    "date": "2026-12-25",
+    "unit": "33088648-0343-1",
+    "sku": 1698045514,
+    "amount": -158.9
+  }
+}

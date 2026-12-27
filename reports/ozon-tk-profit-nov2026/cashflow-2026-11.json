@@ -1,0 +1,656 @@
+{
+    "result":  {
+                   "cash_flows":  [
+                                      {
+                                          "period":  {
+                                                         "id":  0,
+                                                         "begin":  "2026-11-30T00:00:00Z",
+                                                         "end":  "2026-11-30T00:00:00Z"
+                                                     },
+                                          "orders_amount":  135655,
+                                          "returns_amount":  0,
+                                          "commission_amount":  -66693.6,
+                                          "services_amount":  726872.78,
+                                          "item_delivery_and_return_amount":  -5802.94,
+                                          "currency_code":  "RUB"
+                                      },
+                                      {
+                                          "period":  {
+                                                         "id":  0,
+                                                         "begin":  "2026-11-23T00:00:00Z",
+                                                         "end":  "2026-11-29T00:00:00Z"
+                                                     },
+                                          "orders_amount":  937153,
+                                          "returns_amount":  0,
+                                          "commission_amount":  -460481.3,
+                                          "services_amount":  -560430.42,
+                                          "item_delivery_and_return_amount":  -56633.2,
+                                          "currency_code":  "RUB"
+                                      },
+                                      {
+                                          "period":  {
+                                                         "id":  0,
+                                                         "begin":  "2026-11-16T00:00:00Z",
+                                                         "end":  "2026-11-22T00:00:00Z"
+                                                     },
+                                          "orders_amount":  655404,
+                                          "returns_amount":  -10900,
+                                          "commission_amount":  -314234.6,
+                                          "services_amount":  -408587.54,
+                                          "item_delivery_and_return_amount":  -38484.84,
+                                          "currency_code":  "RUB"
+                                      },
+                                      {
+                                          "period":  {
+                                                         "id":  0,
+                                                         "begin":  "2026-11-09T00:00:00Z",
+                                                         "end":  "2026-11-15T00:00:00Z"
+                                                     },
+                                          "orders_amount":  165100,
+                                          "returns_amount":  0,
+                                          "commission_amount":  -79126,
+                                          "services_amount":  -118515.22,
+                                          "item_delivery_and_return_amount":  -8335.77,
+                                          "currency_code":  "RUB"
+                                      },
+                                      {
+                                          "period":  {
+                                                         "id":  0,
+                                                         "begin":  "2026-11-02T00:00:00Z",
+                                                         "end":  "2026-11-08T00:00:00Z"
+                                                     },
+                                          "orders_amount":  0,
+                                          "returns_amount":  0,
+                                          "commission_amount":  0,
+                                          "services_amount":  0,
+                                          "item_delivery_and_return_amount":  0,
+                                          "currency_code":  "RUB"
+                                      },
+                                      {
+                                          "period":  {
+                                                         "id":  0,
+                                                         "begin":  "2026-11-01T00:00:00Z",
+                                                         "end":  "2026-11-01T00:00:00Z"
+                                                     },
+                                          "orders_amount":  0,
+                                          "returns_amount":  0,
+                                          "commission_amount":  0,
+                                          "services_amount":  0,
+                                          "item_delivery_and_return_amount":  0,
+                                          "currency_code":  "RUB"
+                                      }
+                                  ],
+                   "page_count":  1,
+                   "details":  [
+                                   {
+                                       "period":  {
+                                                      "id":  0,
+                                                      "begin":  "2026-11-30T00:00:00Z",
+                                                      "end":  "2026-11-30T00:00:00Z"
+                                                  },
+                                       "begin_balance_amount":  762191.19,
+                                       "payments":  [
+                                                        {
+                                                            "payment":  0,
+                                                            "currency_code":  "RUB"
+                                                        }
+                                                    ],
+                                       "delivery":  {
+                                                        "total":  64183.46,
+                                                        "amount":  68961.4,
+                                                        "delivery_services":  {
+                                                                                  "total":  -4777.94,
+                                                                                  "items":  [
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemRedistributionLastMileCourier",
+                                                                                                    "price":  -130.94
+                                                                                                },
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemDirectFlowLogisticSum",
+                                                                                                    "price":  -4507
+                                                                                                },
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemDropoff",
+                                                                                                    "price":  -140
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                    },
+                                       "return":  {
+                                                      "total":  -1025,
+                                                      "amount":  0,
+                                                      "return_services":  {
+                                                                              "total":  -1025,
+                                                                              "items":  [
+                                                                                            {
+                                                                                                "name":  "MarketplaceServiceItemRedistributionReturnsPVZ",
+                                                                                                "price":  -15
+                                                                                            },
+                                                                                            {
+                                                                                                "name":  "MarketplaceServiceItemReturnFlowLogistic",
+                                                                                                "price":  -1010
+                                                                                            }
+                                                                                        ]
+                                                                          }
+                                                  },
+                                       "loan":  0,
+                                       "invoice_transfer":  406525.62,
+                                       "rfbs":  {
+                                                    "total":  0,
+                                                    "transfer_delivery":  0,
+                                                    "transfer_delivery_return":  0,
+                                                    "compensation_delivery_return":  0,
+                                                    "partial_compensation":  0,
+                                                    "partial_compensation_return":  0
+                                                },
+                                       "services":  {
+                                                        "total":  801309.83,
+                                                        "items":  [
+                                                                      {
+                                                                          "name":  "FinesErrorIndexExceeded",
+                                                                          "price":  -1709
+                                                                      },
+                                                                      {
+                                                                          "name":  "MarketplacePenaltyFeeShipmentTimeExceeded",
+                                                                          "price":  -340.8
+                                                                      },
+                                                                      {
+                                                                          "name":  "MarketplaceServiseItemAgencyFeeForSale",
+                                                                          "price":  748088.7
+                                                                      },
+                                                                      {
+                                                                          "name":  "FinesShipmentNonRecommendedSlot",
+                                                                          "price":  -341
+                                                                      },
+                                                                      {
+                                                                          "name":  "MarketplaceServiseItemPointsAwarded",
+                                                                          "price":  57389.94
+                                                                      },
+                                                                      {
+                                                                          "name":  "MarketplaceRedistributionOfAcquiringItem",
+                                                                          "price":  -1778.01
+                                                                      }
+                                                                  ]
+                                                    },
+                                       "others":  {
+                                                      "total":  68961.4,
+                                                      "items":  [
+                                                                    {
+                                                                        "name":  "SaleCommissionsDirectFlowSaleIncomeOperation",
+                                                                        "price":  77636
+                                                                    },
+                                                                    {
+                                                                        "name":  "SaleCommissionsDirectFlowBankCoinvestmentDistributedOperation",
+                                                                        "price":  629.06
+                                                                    },
+                                                                    {
+                                                                        "name":  "OperationMarketplaceAgencyFeeForDirectSale",
+                                                                        "price":  -66693.6
+                                                                    },
+                                                                    {
+                                                                        "name":  "OperationMarketplacePointsAwardedDirect",
+                                                                        "price":  57389.94
+                                                                    }
+                                                                ]
+                                                  },
+                                       "end_balance_amount":  821180.84
+                                   },
+                                   {
+                                       "period":  {
+                                                      "id":  0,
+                                                      "begin":  "2026-11-23T00:00:00Z",
+                                                      "end":  "2026-11-29T00:00:00Z"
+                                                  },
+                                       "begin_balance_amount":  355665.57,
+                                       "payments":  [
+                                                        {
+                                                            "payment":  0,
+                                                            "currency_code":  "RUB"
+                                                        }
+                                                    ],
+                                       "delivery":  {
+                                                        "total":  422749.5,
+                                                        "amount":  476671.7,
+                                                        "delivery_services":  {
+                                                                                  "total":  -53922.2,
+                                                                                  "items":  [
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemDeliveryToHandoverPlaceOzon",
+                                                                                                    "price":  -150
+                                                                                                },
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemRedistributionLastMileCourier",
+                                                                                                    "price":  -969.2
+                                                                                                },
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemDirectFlowLogisticSum",
+                                                                                                    "price":  -51963
+                                                                                                },
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemDropoff",
+                                                                                                    "price":  -840
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                    },
+                                       "return":  {
+                                                      "total":  -2861,
+                                                      "amount":  0,
+                                                      "return_services":  {
+                                                                              "total":  -2861,
+                                                                              "items":  [
+                                                                                            {
+                                                                                                "name":  "MarketplaceServiceItemReturnFlowLogistic",
+                                                                                                "price":  -2771
+                                                                                            },
+                                                                                            {
+                                                                                                "name":  "MarketplaceServiceItemRedistributionReturnsPVZ",
+                                                                                                "price":  -90
+                                                                                            }
+                                                                                        ]
+                                                                          }
+                                                  },
+                                       "loan":  0,
+                                       "invoice_transfer":  283300.65,
+                                       "rfbs":  {
+                                                    "total":  0,
+                                                    "transfer_delivery":  0,
+                                                    "transfer_delivery_return":  0,
+                                                    "compensation_delivery_return":  0,
+                                                    "partial_compensation":  0,
+                                                    "partial_compensation_return":  0
+                                                },
+                                       "services":  {
+                                                        "total":  -52963.74,
+                                                        "items":  [
+                                                                      {
+                                                                          "name":  "MarketplaceServiceItemDeliveryToHandoverPlaceOzon",
+                                                                          "price":  -150
+                                                                      },
+                                                                      {
+                                                                          "name":  "MarketplaceServiseItemAgencyFeeForSale",
+                                                                          "price":  -460481.3
+                                                                      },
+                                                                      {
+                                                                          "name":  "FinesShipmentNonRecommendedSlot",
+                                                                          "price":  -2506
+                                                                      },
+                                                                      {
+                                                                          "name":  "MarketplaceServiseItemPointsAwarded",
+                                                                          "price":  419461.44
+                                                                      },
+                                                                      {
+                                                                          "name":  "MarketplaceRedistributionOfAcquiringItem",
+                                                                          "price":  -9287.88
+                                                                      }
+                                                                  ]
+                                                    },
+                                       "others":  {
+                                                      "total":  476671.7,
+                                                      "items":  [
+                                                                    {
+                                                                        "name":  "SaleCommissionsDirectFlowSaleIncomeOperation",
+                                                                        "price":  512388.64
+                                                                    },
+                                                                    {
+                                                                        "name":  "SaleCommissionsDirectFlowBankCoinvestmentDistributedOperation",
+                                                                        "price":  5302.92
+                                                                    },
+                                                                    {
+                                                                        "name":  "OperationMarketplaceAgencyFeeForDirectSale",
+                                                                        "price":  -460481.3
+                                                                    },
+                                                                    {
+                                                                        "name":  "OperationMarketplacePointsAwardedDirect",
+                                                                        "price":  419461.44
+                                                                    }
+                                                                ]
+                                                  },
+                                       "end_balance_amount":  762191.19
+                                   },
+                                   {
+                                       "period":  {
+                                                      "id":  0,
+                                                      "begin":  "2026-11-16T00:00:00Z",
+                                                      "end":  "2026-11-22T00:00:00Z"
+                                                  },
+                                       "begin_balance_amount":  72364.92,
+                                       "payments":  [
+                                                        {
+                                                            "payment":  0,
+                                                            "currency_code":  "RUB"
+                                                        }
+                                                    ],
+                                       "delivery":  {
+                                                        "total":  304294.56,
+                                                        "amount":  336046.4,
+                                                        "delivery_services":  {
+                                                                                  "total":  -31751.84,
+                                                                                  "items":  [
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemRedistributionLastMileCourier",
+                                                                                                    "price":  -664.84
+                                                                                                },
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemDirectFlowLogisticSum",
+                                                                                                    "price":  -30307
+                                                                                                },
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemDropoff",
+                                                                                                    "price":  -780
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                    },
+                                       "return":  {
+                                                      "total":  -12510,
+                                                      "amount":  -5777,
+                                                      "return_services":  {
+                                                                              "total":  -6733,
+                                                                              "items":  [
+                                                                                            {
+                                                                                                "name":  "MarketplaceServiceItemRedistributionReturnsPVZ",
+                                                                                                "price":  -45
+                                                                                            },
+                                                                                            {
+                                                                                                "name":  "MarketplaceServiceItemReturnFlowLogistic",
+                                                                                                "price":  -6688
+                                                                                            }
+                                                                                        ]
+                                                                          }
+                                                  },
+                                       "loan":  0,
+                                       "invoice_transfer":  72364.92,
+                                       "rfbs":  {
+                                                    "total":  0,
+                                                    "transfer_delivery":  0,
+                                                    "transfer_delivery_return":  0,
+                                                    "compensation_delivery_return":  0,
+                                                    "partial_compensation":  0,
+                                                    "partial_compensation_return":  0
+                                                },
+                                       "services":  {
+                                                        "total":  -47642.98,
+                                                        "items":  [
+                                                                      {
+                                                                          "name":  "FinesErrorIndexExceeded",
+                                                                          "price":  -783
+                                                                      },
+                                                                      {
+                                                                          "name":  "MarketplaceServiseItemAgencyFeeForSale",
+                                                                          "price":  -314234.6
+                                                                      },
+                                                                      {
+                                                                          "name":  "FinesShipmentNonRecommendedSlot",
+                                                                          "price":  -1637.4
+                                                                      },
+                                                                      {
+                                                                          "name":  "MarketplaceServiseItemPointsAwarded",
+                                                                          "price":  275075.53
+                                                                      },
+                                                                      {
+                                                                          "name":  "MarketplaceRedistributionOfAcquiringItem",
+                                                                          "price":  -6063.51
+                                                                      }
+                                                                  ]
+                                                    },
+                                       "others":  {
+                                                      "total":  330269.4,
+                                                      "items":  [
+                                                                    {
+                                                                        "name":  "SaleCommissionsReturnFlowSaleIncomeOperation",
+                                                                        "price":  -6469.5
+                                                                    },
+                                                                    {
+                                                                        "name":  "SaleCommissionsDirectFlowSaleIncomeOperation",
+                                                                        "price":  372311.41
+                                                                    },
+                                                                    {
+                                                                        "name":  "SaleCommissionsReturnFlowBankCoinvestmentDistributedOperation",
+                                                                        "price":  -64.7
+                                                                    },
+                                                                    {
+                                                                        "name":  "SaleCommissionsDirectFlowBankCoinvestmentDistributedOperation",
+                                                                        "price":  3651.26
+                                                                    },
+                                                                    {
+                                                                        "name":  "OperationMarketplaceAgencyFeeForDirectSale",
+                                                                        "price":  -319357.6
+                                                                    },
+                                                                    {
+                                                                        "name":  "OperationMarketplaceAgencyFeeForRefund",
+                                                                        "price":  5123
+                                                                    },
+                                                                    {
+                                                                        "name":  "OperationMarketplacePointsAwardedDirect",
+                                                                        "price":  279441.33
+                                                                    },
+                                                                    {
+                                                                        "name":  "OperationMarketplacePointsAwardedRefund",
+                                                                        "price":  -4365.8
+                                                                    }
+                                                                ]
+                                                  },
+                                       "end_balance_amount":  355665.57
+                                   },
+                                   {
+                                       "period":  {
+                                                      "id":  0,
+                                                      "begin":  "2026-11-09T00:00:00Z",
+                                                      "end":  "2026-11-15T00:00:00Z"
+                                                  },
+                                       "begin_balance_amount":  -568.75,
+                                       "payments":  [
+                                                        {
+                                                            "payment":  0,
+                                                            "currency_code":  "RUB"
+                                                        }
+                                                    ],
+                                       "delivery":  {
+                                                        "total":  78303.23,
+                                                        "amount":  85974,
+                                                        "delivery_services":  {
+                                                                                  "total":  -7670.77,
+                                                                                  "items":  [
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemRedistributionLastMileCourier",
+                                                                                                    "price":  -149.77
+                                                                                                },
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemDirectFlowLogisticSum",
+                                                                                                    "price":  -7341
+                                                                                                },
+                                                                                                {
+                                                                                                    "name":  "MarketplaceServiceItemDropoff",
+                                                                                                    "price":  -180
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                    },
+                                       "return":  {
+                                                      "total":  -665,
+                                                      "amount":  0,
+                                                      "return_services":  {
+                                                                              "total":  -665,
+                                                                              "items":  [
+                                                                                            {
+                                                                                                "name":  "MarketplaceServiceItemReturnFlowLogistic",
+                                                                                                "price":  -665
+                                                                                            }
+                                                                                        ]
+                                                                          }
+                                                  },
+                                       "loan":  0,
+                                       "invoice_transfer":  0,
+                                       "rfbs":  {
+                                                    "total":  0,
+                                                    "transfer_delivery":  0,
+                                                    "transfer_delivery_return":  0,
+                                                    "compensation_delivery_return":  0,
+                                                    "partial_compensation":  0,
+                                                    "partial_compensation_return":  0
+                                                },
+                                       "services":  {
+                                                        "total":  -20975.17,
+                                                        "items":  [
+                                                                      {
+                                                                          "name":  "MarketplaceServiseItemAgencyFeeForSale",
+                                                                          "price":  -79126
+                                                                      },
+                                                                      {
+                                                                          "name":  "FinesShipmentNonRecommendedSlot",
+                                                                          "price":  -214
+                                                                      },
+                                                                      {
+                                                                          "name":  "MarketplaceServiseItemPointsAwarded",
+                                                                          "price":  62855.39
+                                                                      },
+                                                                      {
+                                                                          "name":  "MarketplaceRedistributionOfAcquiringItem",
+                                                                          "price":  -4490.56
+                                                                      }
+                                                                  ]
+                                                    },
+                                       "others":  {
+                                                      "total":  85974,
+                                                      "items":  [
+                                                                    {
+                                                                        "name":  "SaleCommissionsDirectFlowSaleIncomeOperation",
+                                                                        "price":  101305.52
+                                                                    },
+                                                                    {
+                                                                        "name":  "SaleCommissionsDirectFlowBankCoinvestmentDistributedOperation",
+                                                                        "price":  939.09
+                                                                    },
+                                                                    {
+                                                                        "name":  "OperationMarketplaceAgencyFeeForDirectSale",
+                                                                        "price":  -79126
+                                                                    },
+                                                                    {
+                                                                        "name":  "OperationMarketplacePointsAwardedDirect",
+                                                                        "price":  62855.39
+                                                                    }
+                                                                ]
+                                                  },
+                                       "end_balance_amount":  72364.92
+                                   },
+                                   {
+                                       "period":  {
+                                                      "id":  0,
+                                                      "begin":  "2026-11-02T00:00:00Z",
+                                                      "end":  "2026-11-08T00:00:00Z"
+                                                  },
+                                       "begin_balance_amount":  0,
+                                       "payments":  [
+                                                        {
+                                                            "payment":  0,
+                                                            "currency_code":  "RUB"
+                                                        }
+                                                    ],
+                                       "delivery":  {
+                                                        "total":  0,
+                                                        "amount":  0,
+                                                        "delivery_services":  {
+                                                                                  "total":  0,
+                                                                                  "items":  [
+
+                                                                                            ]
+                                                                              }
+                                                    },
+                                       "return":  {
+                                                      "total":  0,
+                                                      "amount":  0,
+                                                      "return_services":  {
+                                                                              "total":  0,
+                                                                              "items":  [
+
+                                                                                        ]
+                                                                          }
+                                                  },
+                                       "loan":  0,
+                                       "invoice_transfer":  0,
+                                       "rfbs":  {
+                                                    "total":  0,
+                                                    "transfer_delivery":  0,
+                                                    "transfer_delivery_return":  0,
+                                                    "compensation_delivery_return":  0,
+                                                    "partial_compensation":  0,
+                                                    "partial_compensation_return":  0
+                                                },
+                                       "services":  {
+                                                        "total":  -568.75,
+                                                        "items":  [
+                                                                      {
+                                                                          "name":  "MarketplaceRedistributionOfAcquiringItem",
+                                                                          "price":  -568.75
+                                                                      }
+                                                                  ]
+                                                    },
+                                       "others":  {
+                                                      "total":  0,
+                                                      "items":  [
+
+                                                                ]
+                                                  },
+                                       "end_balance_amount":  -568.75
+                                   },
+                                   {
+                                       "period":  {
+                                                      "id":  0,
+                                                      "begin":  "2026-11-01T00:00:00Z",
+                                                      "end":  "2026-11-01T00:00:00Z"
+                                                  },
+                                       "begin_balance_amount":  0,
+                                       "payments":  [
+                                                        {
+                                                            "payment":  0,
+                                                            "currency_code":  "RUB"
+                                                        }
+                                                    ],
+                                       "delivery":  {
+                                                        "total":  0,
+                                                        "amount":  0,
+                                                        "delivery_services":  {
+                                                                                  "total":  0,
+                                                                                  "items":  [
+
+                                                                                            ]
+                                                                              }
+                                                    },
+                                       "return":  {
+                                                      "total":  0,
+                                                      "amount":  0,
+                                                      "return_services":  {
+                                                                              "total":  0,
+                                                                              "items":  [
+
+                                                                                        ]
+                                                                          }
+                                                  },
+                                       "loan":  0,
+                                       "invoice_transfer":  0,
+                                       "rfbs":  {
+                                                    "total":  0,
+                                                    "transfer_delivery":  0,
+                                                    "transfer_delivery_return":  0,
+                                                    "compensation_delivery_return":  0,
+                                                    "partial_compensation":  0,
+                                                    "partial_compensation_return":  0
+                                                },
+                                       "services":  {
+                                                        "total":  0,
+                                                        "items":  [
+
+                                                                  ]
+                                                    },
+                                       "others":  {
+                                                      "total":  0,
+                                                      "items":  [
+
+                                                                ]
+                                                  },
+                                       "end_balance_amount":  0
+                                   }
+                               ]
+               }
+}

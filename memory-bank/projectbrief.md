@@ -20,6 +20,7 @@
 | `/orders` | Обработка заказов | Реализовано |
 | `/stickers` | Генерация стикеров | Этикетки 58×40 + артикул МП |
 | `/price-control` | Контроль цен | Ozon ALL, WB Excel, Яндекс цены кабинета. Коридор +7%. Архив `archive-price-control-ozon` |
+| `/prices` | Цены / юнит-экономика | REFLECT: TK Ozon, 18 семейств, расчёт как Excel, анализ начислений |
 
 ## Архитектура
 Monorepo (npm workspaces):
@@ -33,4 +34,4 @@ Monorepo (npm workspaces):
 - `docs/specs/orders-spec-v1.md` — бывший `md spec 2.md`
 
 ## Текущий фокус
-Контроль цен Ozon: к коридору добавлен снимок эластичного буста (`price-control-ozon-boost`). На живом IVF чип «Поднять» пустой. ГОСТ в копировании артикула собран, `/reflect` отложен.
+Страница `/prices`: юнит-экономика TK Ozon. REFLECT закрыт, дальше `/archive`.

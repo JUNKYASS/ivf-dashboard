@@ -1,0 +1,2151 @@
+[
+    "FBO page batch=27 total=27 has_next=False",
+    {
+        "posting_number":  "88430882-0933-1",
+        "order_id":  40916746434,
+        "order_number":  "88430882-0933",
+        "status":  "cancelled",
+        "substatus":  "posting_canceled",
+        "cancellation":  {
+                             "cancel_reason":  "ÐÐ¾ÐºÑÐ¿Ð°ÑÐµÐ»Ñ Ð¾ÑÐ¼ÐµÐ½Ð¸Ð» Ð·Ð°ÐºÐ°Ð·: Ð½Ð°ÑÐµÐ» Ð´ÐµÑÐµÐ²Ð»Ðµ",
+                             "cancellation_type":  "Client",
+                             "cancellation_initiator":  "ÐÐ»Ð¸ÐµÐ½Ñ"
+                         },
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-Lyric",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065643,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6010",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "Ð¡Ð¾Ð²ÐµÑÑÐºÐ°Ñ ÐÐ°Ð²Ð°Ð½Ñ",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  23601604393000,
+                               "warehouse_name":  "ÐÐÐÐÐ ÐÐ¡Ð¡ÐÐÐ¡Ð_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  0,
+                                                    "product_id":  6102065643,
+                                                    "old_price":  28990,
+                                                    "price":  11500,
+                                                    "total_discount_value":  17490,
+                                                    "total_discount_percent":  60,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  0,
+                                                                       "percent":  0,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÑÐ°ÑÐ½Ð¾Ð´Ð°Ñ",
+                               "cluster_to":  "ÐÐ°Ð»ÑÐ½Ð¸Ð¹ ÐÐ¾ÑÑÐ¾Ðº"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  506,
+        "created_at":  "2026-12-04T08:22:01.685841Z",
+        "in_process_at":  "2026-12-04T08:22:11.252483Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "10298119-0199-1",
+        "order_id":  41350090775,
+        "order_number":  "10298119-0199",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220110-PP-33-LugBZgreen",
+                             "name":  "ÐÐ¾Ð¿Ð»Ð¸Ð½ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 110 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6133890491,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "10695",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "5872",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  true,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  22296628035000,
+                               "warehouse_name":  "ÐÐ ÐÐ¡ÐÐÐ¯Ð Ð¡Ð_ÐÐ Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5347.5,
+                                                    "product_id":  6133890491,
+                                                    "old_price":  28322.989999999998,
+                                                    "price":  10695,
+                                                    "total_discount_value":  17627.989999999998,
+                                                    "total_discount_percent":  62,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5347.5,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÑÐ°ÑÐ½Ð¾ÑÑÑÐº",
+                               "cluster_to":  "ÐÐ°Ð·Ð°Ð½Ñ"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-09T10:13:02.806486Z",
+        "in_process_at":  "2026-12-09T10:13:13.070128Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "95934424-0149-1",
+        "order_id":  41162356104,
+        "order_number":  "95934424-0149",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-ContourLightGrey",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065449,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6383",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "ÐÐ¾Ð¶Ð³Ð°",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020002006967000,
+                               "warehouse_name":  "Ð¯Ð ÐÐ¡ÐÐÐÐÐ¬_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065449,
+                                                    "old_price":  28617.01,
+                                                    "price":  11500,
+                                                    "total_discount_value":  17117.01,
+                                                    "total_discount_percent":  60,
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð£ÑÐ° Ð¸ ÐÑÐµÐ½Ð±ÑÑÐ³"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-09T13:44:47.454736Z",
+        "in_process_at":  "2026-12-09T13:44:53.969825Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0225600415-0062-1",
+        "order_id":  40708480927,
+        "order_number":  "0225600415-0062",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220110-PP-33-AmazonkaBZ",
+                             "name":  "ÐÐ¾Ð¿Ð»Ð¸Ð½ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 110 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6133890810,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "10474",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "5614.27",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  18044570445000,
+                               "warehouse_name":  "ÐÐÐÐ¢ÐÐ ÐÐÐÐ£Ð Ð_Ð Ð¤Ð¦_ÐÐÐÐ«Ð",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5237,
+                                                    "product_id":  6133890810,
+                                                    "old_price":  28359.739999999998,
+                                                    "price":  10474,
+                                                    "total_discount_value":  17885.739999999998,
+                                                    "total_discount_percent":  63,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5237,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐºÐ°ÑÐµÑÐ¸Ð½Ð±ÑÑÐ³",
+                               "cluster_to":  "ÐÑÐ°ÑÐ½Ð¾ÑÑÑÐº"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-10T13:27:23.882103Z",
+        "in_process_at":  "2026-12-10T13:27:35.385165Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "04115917-0748-2",
+        "order_id":  41661053533,
+        "order_number":  "04115917-0748",
+        "status":  "delivered",
+        "substatus":  "posting_delivered",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-GlorisGrey",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102066049,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6544.23",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "Ð¡Ð¾ÑÐ¸",
+                               "delivery_type":  "Courier",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "ÐÐ·Ð¾Ð½ Ð¡ÑÐµÑ Ð Ð°ÑÑÑÐ¾ÑÐºÐ° ÐÐÐ",
+                               "warehouse_id":  1020001853819000,
+                               "warehouse_name":  "ÐÐÐ ÐÐ¬_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102066049,
+                                                    "old_price":  28455.77,
+                                                    "price":  11500,
+                                                    "total_discount_value":  16955.77,
+                                                    "total_discount_percent":  60,
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "[ÐÐ¿Ð»Ð°ÑÐ° ÐÐ°Ð»Ð»Ð°Ð¼Ð¸] Ð¡ÑÐ°Ð½Ð´Ð°ÑÑÐ½ÑÐµ ÑÑÐ»Ð¾Ð²Ð¸Ñ (Ð´Ð¾ 90%)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐµÑÐ¼Ñ",
+                               "cluster_to":  "ÐÑÐ°ÑÐ½Ð¾Ð´Ð°Ñ"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-11T07:47:47.636726Z",
+        "in_process_at":  "2026-12-11T07:47:57.674482Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0116384608-0182-2",
+        "order_id":  40844260864,
+        "order_number":  "0116384608-0182",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-FleurTurquoise",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102056683,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6362.579999999",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020000890160000,
+                               "warehouse_name":  "Ð¥ÐÐÐÐ ÐÐÐ¡Ð_2_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102056683,
+                                                    "old_price":  28637.429999999997,
+                                                    "price":  11500,
+                                                    "total_discount_value":  17137.429999999997,
+                                                    "total_discount_percent":  60,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐ°Ð»ÑÐ½Ð¸Ð¹ ÐÐ¾ÑÑÐ¾Ðº",
+                               "cluster_to":  "ÐÐºÐ°ÑÐµÑÐ¸Ð½Ð±ÑÑÐ³"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-11T08:33:08.045644Z",
+        "in_process_at":  "2026-12-11T08:49:02.560155Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0116384608-0182-3",
+        "order_id":  40844260864,
+        "order_number":  "0116384608-0182",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220110-PP-33-DialoguePink",
+                             "name":  "ÐÐ¾Ð¿Ð»Ð¸Ð½ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 110 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6133890168,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "10588",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "5802.31",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020002007530000,
+                               "warehouse_name":  "Ð¢Ð®ÐÐÐÐ¬_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5294,
+                                                    "product_id":  6133890168,
+                                                    "old_price":  28285.69,
+                                                    "price":  10588,
+                                                    "total_discount_value":  17697.69,
+                                                    "total_discount_percent":  63,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5294,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¢ÑÐ¼ÐµÐ½Ñ",
+                               "cluster_to":  "ÐÐºÐ°ÑÐµÑÐ¸Ð½Ð±ÑÑÐ³"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-11T08:33:08.045644Z",
+        "in_process_at":  "2026-12-11T08:49:02.560155Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "69426582-0968-1",
+        "order_id":  41378377574,
+        "order_number":  "69426582-0968",
+        "status":  "delivering",
+        "substatus":  "posting_in_pickup_point",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220110-PP-33-SymphonyGreyBej",
+                             "name":  "ÐÐ¾Ð¿Ð»Ð¸Ð½ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 110 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6133891259,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "10580",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "5950",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "Ð¡Ð»Ð°Ð²ÑÐ½ÑÐº-Ð½Ð°-ÐÑÐ±Ð°Ð½Ð¸",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020000890160000,
+                               "warehouse_name":  "Ð¥ÐÐÐÐ ÐÐÐ¡Ð_2_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  0,
+                                                    "product_id":  6133891259,
+                                                    "old_price":  28129.999999999996,
+                                                    "price":  10580,
+                                                    "total_discount_value":  17549.999999999996,
+                                                    "total_discount_percent":  62,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  0,
+                                                                       "percent":  0,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐ°Ð»ÑÐ½Ð¸Ð¹ ÐÐ¾ÑÑÐ¾Ðº",
+                               "cluster_to":  "ÐÑÐ°ÑÐ½Ð¾Ð´Ð°Ñ"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-13T08:55:35.952285Z",
+        "in_process_at":  "2026-12-13T08:55:46.958246Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0124516423-0545-1",
+        "order_id":  41636436215,
+        "order_number":  "0124516423-0545",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-Lyric",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065643,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6462",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "ÐÐ¾Ð³Ð´Ð°Ð½Ð¾Ð²Ð¸Ñ",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  true,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  23599177351000,
+                               "warehouse_name":  "ÐÐÐÐÐÐ_ÐÐÐÐÐÐ ÐÐ_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102065643,
+                                                    "old_price":  28538,
+                                                    "price":  11500,
+                                                    "total_discount_value":  17038,
+                                                    "total_discount_percent":  60,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐ°Ð·Ð°Ð½Ñ",
+                               "cluster_to":  "ÐÐºÐ°ÑÐµÑÐ¸Ð½Ð±ÑÑÐ³"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-14T08:22:10.017527Z",
+        "in_process_at":  "2026-12-14T08:22:19.267432Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "91079330-0050-1",
+        "order_id":  41117920674,
+        "order_number":  "91079330-0050",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220110-PP-33-RomanticBlue",
+                             "name":  "ÐÐ¾Ð¿Ð»Ð¸Ð½ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 110 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6133889970,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "10474",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "5687",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "ÐÐ²Ð´ÐµÐ»Ñ",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020002007530000,
+                               "warehouse_name":  "Ð¢Ð®ÐÐÐÐ¬_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5237,
+                                                    "product_id":  6133889970,
+                                                    "old_price":  28287,
+                                                    "price":  10474,
+                                                    "total_discount_value":  17813,
+                                                    "total_discount_percent":  63,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5237,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¢ÑÐ¼ÐµÐ½Ñ",
+                               "cluster_to":  "ÐÐºÐ°ÑÐµÑÐ¸Ð½Ð±ÑÑÐ³"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-14T11:26:34.120975Z",
+        "in_process_at":  "2026-12-14T11:26:45.554366Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "91079330-0050-3",
+        "order_id":  41117920674,
+        "order_number":  "91079330-0050",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220110-PP-33-StepBZ",
+                             "name":  "ÐÐ¾Ð¿Ð»Ð¸Ð½ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 110 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6133891418,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "10580",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "5810",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "ÐÐ²Ð´ÐµÐ»Ñ",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020002007530000,
+                               "warehouse_name":  "Ð¢Ð®ÐÐÐÐ¬_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5290,
+                                                    "product_id":  6133891418,
+                                                    "old_price":  28269.99,
+                                                    "price":  10580,
+                                                    "total_discount_value":  17689.99,
+                                                    "total_discount_percent":  63,
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5290,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¢ÑÐ¼ÐµÐ½Ñ",
+                               "cluster_to":  "ÐÐºÐ°ÑÐµÑÐ¸Ð½Ð±ÑÑÐ³"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-14T11:26:48.684015Z",
+        "in_process_at":  "2026-12-14T11:26:45.554366Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0142234559-0296-1",
+        "order_id":  41757565055,
+        "order_number":  "0142234559-0296",
+        "status":  "cancelled",
+        "substatus":  "posting_canceled",
+        "cancellation":  {
+                             "cancel_reason":  "ÐÐ¾ÐºÑÐ¿Ð°ÑÐµÐ»Ñ Ð¾ÑÐ¼ÐµÐ½Ð¸Ð» Ð·Ð°ÐºÐ°Ð·: Ð½Ð°ÑÐµÐ» Ð´ÐµÑÐµÐ²Ð»Ðµ",
+                             "cancellation_type":  "Client",
+                             "cancellation_initiator":  "ÐÐ»Ð¸ÐµÐ½Ñ"
+                         },
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-ConfettiBrown",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065466,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6137",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020005006583540,
+                               "warehouse_name":  "ÐÐÐÐÐ¡ÐÐÐÐ Ð¡Ð_3_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  0,
+                                                    "product_id":  6102065466,
+                                                    "old_price":  28863.01,
+                                                    "price":  11500,
+                                                    "total_discount_value":  17363.01,
+                                                    "total_discount_percent":  60,
+                                                    "actions":  [
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  0,
+                                                                       "percent":  0,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐ¾Ð²Ð¾ÑÐ¸Ð±Ð¸ÑÑÐº",
+                               "cluster_to":  "ÐÑÐ°ÑÐ½Ð¾ÑÑÑÐº"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  506,
+        "created_at":  "2026-12-15T12:25:04.258164Z",
+        "in_process_at":  "2026-12-15T12:25:15.680890Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0142234559-0297-1",
+        "order_id":  41757575055,
+        "order_number":  "0142234559-0297",
+        "status":  "cancelled",
+        "substatus":  "posting_canceled",
+        "cancellation":  {
+                             "cancel_reason":  "ÐÐ¾ÐºÑÐ¿Ð°ÑÐµÐ»Ñ Ð¾ÑÐ¼ÐµÐ½Ð¸Ð» Ð·Ð°ÐºÐ°Ð·: Ð½Ð°ÑÐµÐ» Ð´ÐµÑÐµÐ²Ð»Ðµ",
+                             "cancellation_type":  "Client",
+                             "cancellation_initiator":  "ÐÐ»Ð¸ÐµÐ½Ñ"
+                         },
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-ConfettiViolet",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102056179,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6137",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020005006583540,
+                               "warehouse_name":  "ÐÐÐÐÐ¡ÐÐÐÐ Ð¡Ð_3_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  0,
+                                                    "product_id":  6102056179,
+                                                    "old_price":  28863.010000000002,
+                                                    "price":  11500,
+                                                    "total_discount_value":  17363.010000000002,
+                                                    "total_discount_percent":  60,
+                                                    "actions":  [
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  0,
+                                                                       "percent":  0,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐ¾Ð²Ð¾ÑÐ¸Ð±Ð¸ÑÑÐº",
+                               "cluster_to":  "ÐÑÐ°ÑÐ½Ð¾ÑÑÑÐº"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  506,
+        "created_at":  "2026-12-15T12:25:28.789244Z",
+        "in_process_at":  "2026-12-15T12:25:36.792179Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0136062743-0358-1",
+        "order_id":  40982611815,
+        "order_number":  "0136062743-0358",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-LegendBlue",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102055984,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6355",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "ÐÐ¸Ð¶Ð½Ð¸Ð¹ ÐÐ¾Ð²Ð³Ð¾ÑÐ¾Ð´",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  true,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020002007530000,
+                               "warehouse_name":  "Ð¢Ð®ÐÐÐÐ¬_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102055984,
+                                                    "old_price":  28645,
+                                                    "price":  11500,
+                                                    "total_discount_value":  17145,
+                                                    "total_discount_percent":  60,
+                                                    "actions":  [
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¢ÑÐ¼ÐµÐ½Ñ",
+                               "cluster_to":  "ÐÐ°Ð·Ð°Ð½Ñ"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-15T16:27:01.007332Z",
+        "in_process_at":  "2026-12-15T16:27:09.900392Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0189287702-0050-1",
+        "order_id":  42204713350,
+        "order_number":  "0189287702-0050",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220110-PP-33-PositiveLightGrey",
+                             "name":  "ÐÐ¾Ð¿Ð»Ð¸Ð½ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 110 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6133889238,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "10485",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "5364",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "Ð£Ð»Ð°Ð½-Ð£Ð´Ñ",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020001835468000,
+                               "warehouse_name":  "ÐÐÐ¡Ð_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5242.5,
+                                                    "product_id":  6133889238,
+                                                    "old_price":  28621,
+                                                    "price":  10485,
+                                                    "total_discount_value":  18136,
+                                                    "total_discount_percent":  63,
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5242.5,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐ¼ÑÐº",
+                               "cluster_to":  "ÐÑÐ°ÑÐ½Ð¾ÑÑÑÐº"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-17T00:04:08.657478Z",
+        "in_process_at":  "2026-12-17T00:04:15.633177Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "59562897-0599-1",
+        "order_id":  41741597057,
+        "order_number":  "59562897-0599",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-150120-BZ-50-TishinaDarkGreen",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ ÑÐ¸ÑÑÑ 150 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 50 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6134014560,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "10292",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "5102.5",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  true,
+                               "payment_type_group_name":  "ÐÑÐµÐ´Ð¸ÑÐ½Ð°Ñ ÐºÐ°ÑÑÐ°",
+                               "warehouse_id":  23599177351000,
+                               "warehouse_name":  "ÐÐÐÐÐÐ_ÐÐÐÐÐÐ ÐÐ_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5146,
+                                                    "product_id":  6134014560,
+                                                    "old_price":  28389.5,
+                                                    "price":  10292,
+                                                    "total_discount_value":  18097.5,
+                                                    "total_discount_percent":  64,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5146,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐ°Ð·Ð°Ð½Ñ",
+                               "cluster_to":  "ÐÐ¾Ð²Ð¾ÑÐ¸Ð±Ð¸ÑÑÐº"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-17T02:00:40.283163Z",
+        "in_process_at":  "2026-12-17T02:03:18.910825Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "62778197-0196-1",
+        "order_id":  41226952901,
+        "order_number":  "62778197-0196",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-LabirintBrown",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102056079,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "11500",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6455.5",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "Ð¢Ð¾Ð¼ÑÐº",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020001835468000,
+                               "warehouse_name":  "ÐÐÐ¡Ð_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5750,
+                                                    "product_id":  6102056079,
+                                                    "old_price":  28544.5,
+                                                    "price":  11500,
+                                                    "total_discount_value":  17044.5,
+                                                    "total_discount_percent":  60,
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5750,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐ¼ÑÐº",
+                               "cluster_to":  "ÐÐ¾Ð²Ð¾ÑÐ¸Ð±Ð¸ÑÑÐº"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-17T03:04:24.997423Z",
+        "in_process_at":  "2026-12-17T03:04:34.613138Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0224770971-0061-1",
+        "order_id":  42204517067,
+        "order_number":  "0224770971-0061",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-150120-BZ-50-StarNightBlack",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ ÑÐ¸ÑÑÑ 150 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 50 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6134014040,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "10120",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "5144.4",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020002690706000,
+                               "warehouse_name":  "ÐÐ ÐÐ¡ÐÐÐ¯Ð Ð¡Ð_Ð¡Ð¢ÐÐ Ð¦ÐÐÐ_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  5060,
+                                                    "product_id":  6134014040,
+                                                    "old_price":  28175.6,
+                                                    "price":  10120,
+                                                    "total_discount_value":  18055.6,
+                                                    "total_discount_percent":  64,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -5060,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÑÐ°ÑÐ½Ð¾ÑÑÑÐº",
+                               "cluster_to":  "ÐÑÐ°ÑÐ½Ð¾ÑÑÑÐº"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-17T16:11:25.625770Z",
+        "in_process_at":  "2026-12-17T16:11:40.932824Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0162907090-1244-2",
+        "order_id":  41228920978,
+        "order_number":  "0162907090-1244",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-ConfettiBrown",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065466,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "12200",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6762",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "ÐÐ¾Ð²Ð¾ÑÐ¸Ð±Ð¸ÑÑÐº",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  true,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020005006583540,
+                               "warehouse_name":  "ÐÐÐÐÐ¡ÐÐÐÐ Ð¡Ð_3_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  6100,
+                                                    "product_id":  6102065466,
+                                                    "old_price":  28938,
+                                                    "price":  12200,
+                                                    "total_discount_value":  16738,
+                                                    "total_discount_percent":  58,
+                                                    "actions":  [
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -6100,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐ¾Ð²Ð¾ÑÐ¸Ð±Ð¸ÑÑÐº",
+                               "cluster_to":  "ÐÐ¾Ð²Ð¾ÑÐ¸Ð±Ð¸ÑÑÐº"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-18T23:21:08.561240Z",
+        "in_process_at":  "2026-12-18T23:21:17.232413Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0148934718-0638-1",
+        "order_id":  42000454158,
+        "order_number":  "0148934718-0638",
+        "status":  "delivering",
+        "substatus":  "posting_on_way_to_city",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-Lyric",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065643,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "12200",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6613",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020003110535000,
+                               "warehouse_name":  "Ð ÐÐ¡Ð¢ÐÐ_ÐÐ_ÐÐÐÐ£_2_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  0,
+                                                    "product_id":  6102065643,
+                                                    "old_price":  29087,
+                                                    "price":  12200,
+                                                    "total_discount_value":  16887,
+                                                    "total_discount_percent":  58,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "[ÐÐ¿Ð»Ð°ÑÐ° ÐÐ°Ð»Ð»Ð°Ð¼Ð¸] Ð¡ÑÐ°Ð½Ð´Ð°ÑÑÐ½ÑÐµ ÑÑÐ»Ð¾Ð²Ð¸Ñ (Ð´Ð¾ 90%)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  0,
+                                                                       "percent":  0,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð Ð¾ÑÑÐ¾Ð²",
+                               "cluster_to":  "Ð Ð¾ÑÑÐ¾Ð²"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-19T13:51:57.460537Z",
+        "in_process_at":  "2026-12-19T13:52:12.599513Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0148934718-0640-1",
+        "order_id":  42004064158,
+        "order_number":  "0148934718-0640",
+        "status":  "delivering",
+        "substatus":  "posting_on_way_to_city",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-MargaritkaViolet",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102060039,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "12200",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6634",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020000890160000,
+                               "warehouse_name":  "Ð¥ÐÐÐÐ ÐÐÐ¡Ð_2_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  0,
+                                                    "product_id":  6102060039,
+                                                    "old_price":  29066,
+                                                    "price":  12200,
+                                                    "total_discount_value":  16866,
+                                                    "total_discount_percent":  58,
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  0,
+                                                                       "percent":  0,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐ°Ð»ÑÐ½Ð¸Ð¹ ÐÐ¾ÑÑÐ¾Ðº",
+                               "cluster_to":  "Ð Ð¾ÑÑÐ¾Ð²"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-19T16:19:21.574750Z",
+        "in_process_at":  "2026-12-19T16:27:03.620911Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0132701123-0254-2",
+        "order_id":  41032467107,
+        "order_number":  "0132701123-0254",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2LT-220105-MCFS-8-1x1white",
+                             "name":  "Ð¢ÐºÐ°Ð½Ñ ÑÑÑÐ°Ð¹Ð¿-ÑÐ°ÑÐ¸Ð½ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð°Ñ, 105 Ð³Ñ, ÑÐ¸ÑÐ¸Ð½Ð° 240 ÑÐ¼, Ð¾ÑÑÐµÐ· 8 Ð¼, Ð¿Ð¾Ð»Ð¸ÑÐ°ÑÐ¸Ð½, Ð±ÐµÐ»Ð°Ñ",
+                             "sku":  6517734322,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "2750",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "1579.81",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020002006967000,
+                               "warehouse_name":  "Ð¯Ð ÐÐ¡ÐÐÐÐÐ¬_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  1375,
+                                                    "product_id":  6517734322,
+                                                    "old_price":  6570.2,
+                                                    "price":  2750,
+                                                    "total_discount_value":  3820.2,
+                                                    "total_discount_percent":  58,
+                                                    "actions":  [
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -1375,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "ÐÐµÐ²Ð¸Ð½Ð½Ð¾Ð¼ÑÑÑÐº"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-20T12:28:50.467021Z",
+        "in_process_at":  "2026-12-20T12:28:57.666374Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0134734669-0014-3",
+        "order_id":  41355070845,
+        "order_number":  "0134734669-0014",
+        "status":  "delivering",
+        "substatus":  "posting_in_pickup_point",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-ConfettiBrown",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102065466,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "12200",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6693.5",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020002006967000,
+                               "warehouse_name":  "Ð¯Ð ÐÐ¡ÐÐÐÐÐ¬_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  0,
+                                                    "product_id":  6102065466,
+                                                    "old_price":  29006.5,
+                                                    "price":  12200,
+                                                    "total_discount_value":  16806.5,
+                                                    "total_discount_percent":  58,
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  0,
+                                                                       "percent":  0,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¯ÑÐ¾ÑÐ»Ð°Ð²Ð»Ñ",
+                               "cluster_to":  "Ð£ÑÐ° Ð¸ ÐÑÐµÐ½Ð±ÑÑÐ³"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-22T07:08:46.267877Z",
+        "in_process_at":  "2026-12-22T07:08:53.667824Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "60623703-0174-1",
+        "order_id":  40778482903,
+        "order_number":  "60623703-0174",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-150120-BZ-50-SmilesGrey",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ ÑÐ¸ÑÑÑ 150 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 50 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6134013912,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "12500",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6522",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "Ð¡Ð°Ð»ÑÑÐº",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  true,
+                               "payment_type_group_name":  "ÐÐ·Ð¾Ð½ Ð¡ÑÐµÑ Ð Ð°ÑÑÑÐ¾ÑÐºÐ° ÐÐÐ",
+                               "warehouse_id":  1020000310035000,
+                               "warehouse_name":  "ÐÐÐÐÐÐÐ ÐÐ_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  6250,
+                                                    "product_id":  6134013912,
+                                                    "old_price":  29178,
+                                                    "price":  12500,
+                                                    "total_discount_value":  16678,
+                                                    "total_discount_percent":  57,
+                                                    "actions":  [
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -6250,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¡Ð°ÑÐ°ÑÐ¾Ð²",
+                               "cluster_to":  "Ð Ð¾ÑÑÐ¾Ð²"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-22T07:40:33.602532Z",
+        "in_process_at":  "2026-12-22T07:40:42.456884Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "61192599-0729-1",
+        "order_id":  42043236551,
+        "order_number":  "61192599-0729",
+        "status":  "delivered",
+        "substatus":  "posting_received",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-150120-BZ-50-MishkiTeddiBrown",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ ÑÐ¸ÑÑÑ 150 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 50 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6134014095,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "12500",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6675.63",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  true,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020001351243000,
+                               "warehouse_name":  "ÐÐÐÐÐÐÐÐÐ«Ð¡Ð¡Ð_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  6250,
+                                                    "product_id":  6134014095,
+                                                    "old_price":  29024.379999999997,
+                                                    "price":  12500,
+                                                    "total_discount_value":  16524.379999999997,
+                                                    "total_discount_percent":  57,
+                                                    "actions":  [
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)",
+                                                                    "[ÐÐ¿Ð»Ð°ÑÐ° ÐÐ°Ð»Ð»Ð°Ð¼Ð¸] Ð¡ÑÐ°Ð½Ð´Ð°ÑÑÐ½ÑÐµ ÑÑÐ»Ð¾Ð²Ð¸Ñ (Ð´Ð¾ 90%)",
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  -6250,
+                                                                       "percent":  50,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐµÐ²Ð¸Ð½Ð½Ð¾Ð¼ÑÑÑÐº",
+                               "cluster_to":  "ÐÐµÐ²Ð¸Ð½Ð½Ð¾Ð¼ÑÑÑÐº"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-22T09:44:23.494924Z",
+        "in_process_at":  "2026-12-22T09:44:43.181634Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0206141505-0144-1",
+        "order_id":  40401036209,
+        "order_number":  "0206141505-0144",
+        "status":  "delivering",
+        "substatus":  "posting_on_way_to_city",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-150120-BZ-50-KletochkaBej",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ ÑÐ¸ÑÑÑ 150 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 50 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6134014478,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "12500",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6666",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  false,
+                               "payment_type_group_name":  "Ozon ÐÐ°Ð½Ðº",
+                               "warehouse_id":  1020000310035000,
+                               "warehouse_name":  "ÐÐÐÐÐÐÐ ÐÐ_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  0,
+                                                    "product_id":  6134014478,
+                                                    "old_price":  29034,
+                                                    "price":  12500,
+                                                    "total_discount_value":  16534,
+                                                    "total_discount_percent":  57,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  0,
+                                                                       "percent":  0,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "Ð¡Ð°ÑÐ°ÑÐ¾Ð²",
+                               "cluster_to":  "Ð Ð¾ÑÑÐ¾Ð²"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-22T18:53:05.153263Z",
+        "in_process_at":  "2026-12-22T18:53:13.292392Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    },
+    {
+        "posting_number":  "0130770169-0430-1",
+        "order_id":  41396391273,
+        "order_number":  "0130770169-0430",
+        "status":  "awaiting_deliver",
+        "substatus":  "posting_transferring_to_delivery",
+        "cancellation":  null,
+        "products":  [
+                         {
+                             "is_marketplace_buyout":  false,
+                             "offer_id":  "2GT-220120-BZ-33-FlowersSakuraLavanda",
+                             "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                             "sku":  6102057701,
+                             "quantity":  1,
+                             "price":  {
+                                           "amount":  "12200",
+                                           "currency":  "RUB"
+                                       },
+                             "digital_codes":  [
+
+                                               ],
+                             "selling_price":  {
+                                                   "amount":  "6743",
+                                                   "currency":  "RUB"
+                                               }
+                         }
+                     ],
+        "analytics_data":  {
+                               "city":  "",
+                               "delivery_type":  "PVZ",
+                               "is_premium":  true,
+                               "payment_type_group_name":  "ÐÐ·Ð¾Ð½ Ð¡ÑÐµÑ Ð Ð°ÑÑÑÐ¾ÑÐºÐ° ÐÐÐ",
+                               "warehouse_id":  1020001853819000,
+                               "warehouse_name":  "ÐÐÐ ÐÐ¬_Ð Ð¤Ð¦",
+                               "is_legal":  false,
+                               "client_delivery_date_begin":  null,
+                               "client_delivery_date_end":  null
+                           },
+        "financial_data":  {
+                               "products":  [
+                                                {
+                                                    "payout":  0,
+                                                    "product_id":  6102057701,
+                                                    "old_price":  28957,
+                                                    "price":  12200,
+                                                    "total_discount_value":  16757,
+                                                    "total_discount_percent":  58,
+                                                    "actions":  [
+                                                                    "Ð¡Ð¸ÑÑÐµÐ¼Ð½Ð°Ñ Ð²Ð¸ÑÑÑÐ°Ð»ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° ÑÐµÐ»Ð»ÐµÑÐ° Ð Ð¾ÑÑÐ¸Ñ (RUB)",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - DD by AI benefit system",
+                                                                    "Ð¡ÐºÐ¸Ð´ÐºÐ° (Ð·Ð° ÑÑÐµÑ ÐÐ·Ð¾Ð½) - OA by AI benefit system",
+                                                                    "ÐÐºÑÑÐ³Ð»ÐµÐ½Ð¸Ðµ",
+                                                                    "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÑÐºÐ¸Ð´ÐºÐ° Ð½Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ (Ð¡ÐºÐ²Ð¾Ð·Ð½Ð°Ñ ÑÐºÐ¾Ð½Ð¾Ð¼Ð¸ÐºÐ° 5)"
+                                                                ],
+                                                    "commission":  {
+                                                                       "amount":  0,
+                                                                       "percent":  0,
+                                                                       "currency":  "RUB"
+                                                                   }
+                                                }
+                                            ],
+                               "cluster_from":  "ÐÐµÑÐ¼Ñ",
+                               "cluster_to":  "Ð¢ÑÐ¼ÐµÐ½Ñ"
+                           },
+        "legal_info":  null,
+        "external_order":  {
+                               "is_external":  false,
+                               "platform_name":  ""
+                           },
+        "cancel_reason_id":  0,
+        "created_at":  "2026-12-25T06:29:36.539387Z",
+        "in_process_at":  "2026-12-25T06:29:45.073069Z",
+        "additional_data":  [
+
+                            ],
+        "is_extra_packed":  false,
+        "is_sealed":  false,
+        "storage_type":  "warehouse"
+    }
+]

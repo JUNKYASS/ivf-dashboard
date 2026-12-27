@@ -383,6 +383,96 @@ export type StockSyncJournal = {
   movements: StockSyncMovement[];
 };
 
+export type PricesMarketplace = 'ozon' | 'wb' | 'ym';
+
+export type PricesTaxProfile = {
+  usnRate: number;
+  vatRate: number;
+  minTaxRate: number;
+  targetMargin: number;
+};
+
+export type PricesFamilyInputs = {
+  price: number | null;
+  cost: number | null;
+  commissionRate: number | null;
+  acquiringRate: number | null;
+  dropoff: number | null;
+  logistics: number | null;
+  lastMile: number | null;
+  reverse: number | null;
+  penalty: number | null;
+  laborCost: number | null;
+};
+
+export type PricesValueSpread = {
+  min: number;
+  max: number;
+  avg: number;
+  median: number;
+};
+
+export type PricesFeeSpreads = {
+  commissionRate: PricesValueSpread | null;
+  acquiringRate: PricesValueSpread | null;
+  dropoff: PricesValueSpread | null;
+  logistics: PricesValueSpread | null;
+  lastMile: PricesValueSpread | null;
+  reverse: PricesValueSpread | null;
+  penalty: PricesValueSpread | null;
+};
+
+export type PricesFamilyAnalysis = {
+  from: string;
+  to: string;
+  sales: number;
+  returns: number;
+  seller: number;
+  avgSellerPrice: number | null;
+  cardPriceMedian: number | null;
+  spreads: PricesFeeSpreads | null;
+  analyzedAt: string;
+};
+
+export type PricesUnitResult = {
+  commissionRub: number | null;
+  acquiringRub: number | null;
+  ozonTotal: number | null;
+  payout: number | null;
+  vatOut: number | null;
+  vatInCost: number | null;
+  vatInOzon: number | null;
+  vatPayable: number | null;
+  incomeExVat: number | null;
+  profitBeforeUsn: number | null;
+  usnOnProfit: number | null;
+  minTax: number | null;
+  usnPaid: number | null;
+  net: number | null;
+  margin: number | null;
+  deviationFromTarget: number | null;
+  priceForTarget: number | null;
+  baseMargin: number | null;
+  regime: string;
+};
+
+export type PricesFamilyView = {
+  familyKey: string;
+  displayName: string;
+  inputs: PricesFamilyInputs;
+  analysis: PricesFamilyAnalysis | null;
+  updatedAt: string;
+  result: PricesUnitResult;
+};
+
+export type PricesSnapshot = {
+  storeId: StoreId;
+  marketplace: PricesMarketplace;
+  tax: PricesTaxProfile;
+  families: PricesFamilyView[];
+  lastAnalysis: { from: string; to: string; sales: number; analyzedAt: string } | null;
+};
+
 export type StockSyncSettingsView = {
   autoEnabled: boolean;
   intervalMin: number;

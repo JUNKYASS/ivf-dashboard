@@ -114,6 +114,26 @@ CREATE TABLE IF NOT EXISTS stock_push_log (
 CREATE INDEX IF NOT EXISTS stock_orders_article_idx ON stock_orders (article);
 CREATE INDEX IF NOT EXISTS stock_movements_created_idx ON stock_movements (created_at DESC);
 CREATE INDEX IF NOT EXISTS stock_push_log_created_idx ON stock_push_log (created_at DESC);
+
+CREATE TABLE IF NOT EXISTS prices_tax_profile (
+  store_id TEXT NOT NULL,
+  marketplace TEXT NOT NULL,
+  usn_rate NUMERIC NOT NULL,
+  vat_rate NUMERIC NOT NULL,
+  min_tax_rate NUMERIC NOT NULL,
+  target_margin NUMERIC NOT NULL,
+  PRIMARY KEY (store_id, marketplace)
+);
+
+CREATE TABLE IF NOT EXISTS prices_family (
+  store_id TEXT NOT NULL,
+  marketplace TEXT NOT NULL,
+  family_key TEXT NOT NULL,
+  inputs JSONB NOT NULL,
+  analysis JSONB,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (store_id, marketplace, family_key)
+);
 `;
 
 function formatDbBootstrapError(error: unknown): string {
@@ -125,7 +145,7 @@ function formatDbBootstrapError(error: unknown): string {
 export async function ensureSchema(): Promise<void> {
   if (schemaReady) return;
   if (!isDatabaseConfigured()) {
-    console.warn('DATABASE_URL не задан — метки «ждут медиану» и синхронизация остатков недоступны');
+    console.warn('DATABASE_URL не задан — метки «ждут медиану», синхронизация остатков и страница цен недоступны');
     return;
   }
   try {

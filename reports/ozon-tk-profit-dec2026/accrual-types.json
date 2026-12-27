@@ -1,0 +1,774 @@
+{
+    "accrual_types":  [
+                          {
+                              "id":  1,
+                              "name":  "Acquiring",
+                              "description":  "Ð­ÐºÐ²Ð°Ð¹ÑÐ¸Ð½Ð³"
+                          },
+                          {
+                              "id":  2,
+                              "name":  "BackwardShipment",
+                              "description":  "ÐÐ±ÑÐ°ÑÐ½Ð°Ñ Ð¼Ð°Ð³Ð¸ÑÑÑÐ°Ð»Ñ"
+                          },
+                          {
+                              "id":  3,
+                              "name":  "BrandCommission",
+                              "description":  "ÐÑÐ¾Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸Ðµ Ð±ÑÐµÐ½Ð´Ð°"
+                          },
+                          {
+                              "id":  4,
+                              "name":  "BrandPromotion",
+                              "description":  "ÐÐ¾Ð´ÐºÐ»ÑÑÐµÐ½Ð¸Ðµ Ð¿ÑÐ¾Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸Ñ Ð±ÑÐµÐ½Ð´Ð°"
+                          },
+                          {
+                              "id":  5,
+                              "name":  "BrandShelf",
+                              "description":  "ÐÑÐµÐ½Ð´Ð¾Ð²Ð°Ñ Ð¿Ð¾Ð»ÐºÐ°"
+                          },
+                          {
+                              "id":  6,
+                              "name":  "Cancellation",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð¾ÑÐ¼ÐµÐ½ÑÐ½Ð½ÑÑ\u0085 Ð¸ Ð½ÐµÐ²Ð¾ÑÑÑÐµÐ±Ð¾Ð²Ð°Ð½Ð½ÑÑ\u0085 ÑÐ¾Ð²Ð°ÑÐ¾Ð²"
+                          },
+                          {
+                              "id":  7,
+                              "name":  "Charity",
+                              "description":  "ÐÐ»Ð°Ð³Ð¾ÑÐ²Ð¾ÑÐ¸ÑÐµÐ»ÑÐ½Ð¾Ðµ Ð¿Ð¾Ð¶ÐµÑÑÐ²Ð¾Ð²Ð°Ð½Ð¸Ðµ"
+                          },
+                          {
+                              "id":  8,
+                              "name":  "ClaimCommission",
+                              "description":  "ÐÐ°ÑÐ¸ÑÐ»ÐµÐ½Ð¸Ñ Ð¿Ð¾ Ð¿ÑÐµÑÐµÐ½Ð·Ð¸ÑÐ¼"
+                          },
+                          {
+                              "id":  9,
+                              "name":  "ClientReturn",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð²Ð¾Ð·Ð²ÑÐ°ÑÐ¾Ð²"
+                          },
+                          {
+                              "id":  10,
+                              "name":  "Compensation",
+                              "description":  "ÐÐ¾Ð¼Ð¿ÐµÐ½ÑÐ°ÑÐ¸Ñ"
+                          },
+                          {
+                              "id":  11,
+                              "name":  "CorrectionCommission",
+                              "description":  "ÐÐ½Ð²ÐµÐ½ÑÐ°ÑÐ¸Ð·Ð°ÑÐ¸Ñ Ð²Ð·Ð°Ð¸Ð¼Ð¾ÑÐ°ÑÑÐµÑÐ¾Ð²"
+                          },
+                          {
+                              "id":  12,
+                              "name":  "CrossDock",
+                              "description":  "ÐÑÐ¾ÑÑ-Ð´Ð¾ÐºÐ¸Ð½Ð³"
+                          },
+                          {
+                              "id":  13,
+                              "name":  "CrossDockPickUpCourierDelivery",
+                              "description":  "ÐÑÐ³Ð°Ð½Ð¸Ð·Ð°ÑÐ¸Ñ Ð²ÑÐµÐ·Ð´Ð° ÐºÑÑÑÐµÑÐ°"
+                          },
+                          {
+                              "id":  14,
+                              "name":  "DefectRate",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð¾Ð¿ÐµÑÐ°ÑÐ¸Ð¾Ð½Ð½ÑÑ\u0085 Ð¾ÑÐ¸Ð±Ð¾Ðº Ð¿ÑÐ¾Ð´Ð°Ð²ÑÐ°"
+                          },
+                          {
+                              "id":  15,
+                              "name":  "Disposal",
+                              "description":  "Ð£ÑÐ¸Ð»Ð¸Ð·Ð°ÑÐ¸Ñ"
+                          },
+                          {
+                              "id":  16,
+                              "name":  "Drop-Off",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ Drop-off"
+                          },
+                          {
+                              "id":  17,
+                              "name":  "Drop-Off Agent",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ Drop-off Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  18,
+                              "name":  "EarlyPayment",
+                              "description":  "ÐÐ¾ÑÑÐ¾ÑÐ½Ð°Ñ Ð²ÑÐ¿Ð»Ð°ÑÐ°"
+                          },
+                          {
+                              "id":  19,
+                              "name":  "ExternalPromotion",
+                              "description":  "ÐÐ½ÐµÑÐ½ÐµÐµ Ð¿ÑÐ¾Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸Ðµ"
+                          },
+                          {
+                              "id":  20,
+                              "name":  "FlexiblePayments",
+                              "description":  "ÐÐ¸Ð±ÐºÐ¸Ð¹ Ð³ÑÐ°ÑÐ¸Ðº Ð²ÑÐ¿Ð»Ð°Ñ"
+                          },
+                          {
+                              "id":  21,
+                              "name":  "Fulfillment",
+                              "description":  "Ð¡Ð±Ð¾ÑÐºÐ° Ð·Ð°ÐºÐ°Ð·Ð°"
+                          },
+                          {
+                              "id":  22,
+                              "name":  "Installment",
+                              "description":  "Ð Ð°ÑÑÑÐ¾ÑÐºÐ°"
+                          },
+                          {
+                              "id":  23,
+                              "name":  "InternetSiteAdvertising",
+                              "description":  "Ð ÐµÐºÐ»Ð°Ð¼Ð° Ð² ÑÐµÑÐ¸ ÐÐ½ÑÐµÑÐ½ÐµÑ Ð½Ð° Ð¡Ð°Ð¹ÑÐµ"
+                          },
+                          {
+                              "id":  24,
+                              "name":  "ItemCloning",
+                              "description":  "ÐÐµÑÐµÐ½Ð¾Ñ ÐºÐ°ÑÑÐ¾ÑÐµÐº ÑÐ¾Ð²Ð°ÑÐ¾Ð²"
+                          },
+                          {
+                              "id":  25,
+                              "name":  "ItemCompensation",
+                              "description":  "Ð¢Ð¾Ð²Ð°ÑÐ½Ð°Ñ ÐºÐ¾Ð¼Ð¿ÐµÐ½ÑÐ°ÑÐ¸Ñ"
+                          },
+                          {
+                              "id":  26,
+                              "name":  "KazakhstanBuyerInstallment",
+                              "description":  "Ð Ð°ÑÑÑÐ¾ÑÐºÐ° Ð´Ð»Ñ Ð¿Ð¾ÐºÑÐ¿Ð°ÑÐµÐ»ÐµÐ¹ Ð¸Ð· ÐÐ°Ð·Ð°Ñ\u0085ÑÑÐ°Ð½Ð°"
+                          },
+                          {
+                              "id":  27,
+                              "name":  "LabelOriginal",
+                              "description":  "ÐÐµÐ¹Ð´Ð¶ ÐÑÐ¸Ð³Ð¸Ð½Ð°Ð»"
+                          },
+                          {
+                              "id":  28,
+                              "name":  "LastMile",
+                              "description":  "ÐÐ¾ÑÐ»ÐµÐ´Ð½ÑÑ Ð¼Ð¸Ð»Ñ"
+                          },
+                          {
+                              "id":  29,
+                              "name":  "LastMileCourier",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð´Ð¾ Ð¼ÐµÑÑÐ° Ð²ÑÐ´Ð°ÑÐ¸"
+                          },
+                          {
+                              "id":  30,
+                              "name":  "LastMilePickUpPoint",
+                              "description":  "ÐÑÐ´Ð°ÑÐ° ÑÐ¾Ð²Ð°ÑÐ°"
+                          },
+                          {
+                              "id":  31,
+                              "name":  "LeadGeneration",
+                              "description":  "ÐÐ¸Ð´Ð¾Ð³ÐµÐ½ÐµÑÐ°ÑÐ¸Ñ Ð´Ð»Ñ Ð°Ð²ÑÐ¾Ð´Ð¸Ð»ÐµÑÐ¾Ð²"
+                          },
+                          {
+                              "id":  32,
+                              "name":  "Logistic",
+                              "description":  "ÐÐ¾Ð³Ð¸ÑÑÐ¸ÐºÐ°"
+                          },
+                          {
+                              "id":  33,
+                              "name":  "Marketing",
+                              "description":  "Ð ÐµÐºÐ»Ð°Ð¼Ð½ÑÐµ ÑÑÐ»ÑÐ³Ð¸"
+                          },
+                          {
+                              "id":  34,
+                              "name":  "Marking",
+                              "description":  "ÐÐ±ÑÐ·Ð°ÑÐµÐ»ÑÐ½Ð°Ñ Ð¼Ð°ÑÐºÐ¸ÑÐ¾Ð²ÐºÐ° ÑÐ¾Ð²Ð°ÑÐ¾Ð²"
+                          },
+                          {
+                              "id":  35,
+                              "name":  "Moderation",
+                              "description":  "ÐÐ¾Ð´ÐµÑÐ°ÑÐ¸Ñ ÑÐ¾Ð²Ð°ÑÐ¾Ð²"
+                          },
+                          {
+                              "id":  36,
+                              "name":  "OrdersBooking",
+                              "description":  "ÐÑÐ¸Ð²Ð»ÐµÑÐµÐ½Ð¸Ðµ Ð¿ÑÐµÐ´Ð²Ð°ÑÐ¸ÑÐµÐ»ÑÐ½ÑÑ\u0085 Ð·Ð°ÐºÐ°Ð·Ð¾Ð²"
+                          },
+                          {
+                              "id":  37,
+                              "name":  "OzonData",
+                              "description":  "Ozon Data"
+                          },
+                          {
+                              "id":  38,
+                              "name":  "PackageCost",
+                              "description":  "ÐÐ±ÐµÑÐ¿ÐµÑÐµÐ½Ð¸Ðµ Ð¼Ð°ÑÐµÑÐ¸Ð°Ð»Ð°Ð¼Ð¸ Ð´Ð»Ñ ÑÐ¿Ð°ÐºÐ¾Ð²ÐºÐ¸ ÑÐ¾Ð²Ð°ÑÐ°"
+                          },
+                          {
+                              "id":  39,
+                              "name":  "PackingFee",
+                              "description":  "Ð£Ð¿Ð°ÐºÐ¾Ð²ÐºÐ° ÑÐ¾Ð²Ð°ÑÐ° Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  40,
+                              "name":  "PartialReturn",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° ÑÐ°ÑÑÐ¸ÑÐ½Ð¾Ð³Ð¾ Ð½ÐµÐ²ÑÐºÑÐ¿Ð°"
+                          },
+                          {
+                              "id":  41,
+                              "name":  "PayPerClick",
+                              "description":  "ÐÐ¿Ð»Ð°ÑÐ° Ð·Ð° ÐºÐ»Ð¸Ðº"
+                          },
+                          {
+                              "id":  42,
+                              "name":  "Pick-Up",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ Pick-up"
+                          },
+                          {
+                              "id":  43,
+                              "name":  "PickUpCourierArrangement",
+                              "description":  "ÐÑÐ³Ð°Ð½Ð¸Ð·Ð°ÑÐ¸Ñ Ð²ÑÐµÐ·Ð´Ð° ÐºÑÑÑÐµÑÐ°"
+                          },
+                          {
+                              "id":  44,
+                              "name":  "PickUpCourierDelivery",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° ÐºÑÑÑÐµÑÐ¾Ð¼ Pick-up"
+                          },
+                          {
+                              "id":  45,
+                              "name":  "PickUpPointReturnAcceptance",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð²Ð¾Ð·Ð²ÑÐ°ÑÐ¾Ð², Ð¾ÑÐ¼ÐµÐ½ Ð¸ Ð½ÐµÐ²ÑÐºÑÐ¿Ð¾Ð² Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  46,
+                              "name":  "Placements",
+                              "description":  "Ð Ð°Ð·Ð¼ÐµÑÐµÐ½Ð¸Ðµ ÑÐ¾Ð²Ð°ÑÐ¾Ð² Ð½Ð° ÑÐºÐ»Ð°Ð´Ð°Ñ\u0085 Ozon"
+                          },
+                          {
+                              "id":  47,
+                              "name":  "PointsForReviews",
+                              "description":  "ÐÐ°Ð»Ð»Ñ Ð·Ð° Ð¾ÑÐ·ÑÐ²Ñ"
+                          },
+                          {
+                              "id":  48,
+                              "name":  "PremiumCashbackIndividualPoints",
+                              "description":  "ÐÐ¾Ð½ÑÑÑ Ð¿ÑÐ¾Ð´Ð°Ð²ÑÐ°"
+                          },
+                          {
+                              "id":  49,
+                              "name":  "PremiumCashbackPromotion",
+                              "description":  "Ð£ÑÐ»ÑÐ³Ð° Ð¿ÑÐ¾Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸Ñ Premium"
+                          },
+                          {
+                              "id":  50,
+                              "name":  "PremiumMailingCommission",
+                              "description":  "ÐÐ¾Ð½ÑÑÑ Ð¿ÑÐ¾Ð´Ð°Ð²ÑÐ° - ÑÐ°ÑÑÑÐ»ÐºÐ°"
+                          },
+                          {
+                              "id":  51,
+                              "name":  "PremiumMembership",
+                              "description":  "ÐÐ¾Ð´Ð¿Ð¸ÑÐºÐ° Premium Pro (Ð¿ÑÐ¾ÑÐµÐ½Ñ)"
+                          },
+                          {
+                              "id":  52,
+                              "name":  "PremiumSubscription",
+                              "description":  "ÐÐ¾Ð´Ð¿Ð¸ÑÐºÐ° Premium"
+                          },
+                          {
+                              "id":  53,
+                              "name":  "PreparingToReturn",
+                              "description":  "ÐÐ¾Ð´Ð³Ð¾ÑÐ¾Ð²ÐºÐ° ÑÐ¾Ð²Ð°ÑÐ¾Ð² Ðº Ð²Ð¾Ð·Ð²ÑÐ°ÑÑ"
+                          },
+                          {
+                              "id":  54,
+                              "name":  "Promotion",
+                              "description":  "ÐÑÐ¾Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸Ðµ ÑÐ¾Ð²Ð°ÑÐ°"
+                          },
+                          {
+                              "id":  55,
+                              "name":  "PushCampaign",
+                              "description":  "Ð Ð°ÑÑÑÐ»ÐºÐ° Ð¿ÑÑ-ÑÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ð¹"
+                          },
+                          {
+                              "id":  56,
+                              "name":  "QuantProcessingDrop",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð¸ Ð»Ð¾Ð³Ð¸ÑÑÐ¸ÐºÐ° ÐºÐ²Ð°Ð½ÑÐ°"
+                          },
+                          {
+                              "id":  57,
+                              "name":  "RealizationReportCorrection",
+                              "description":  "ÐÐ¾ÑÑÐµÐºÑÐ¸ÑÐ¾Ð²ÐºÐ° ÑÑÐ¾Ð¸Ð¼Ð¾ÑÑÐ¸ ÑÑÐ»ÑÐ³"
+                          },
+                          {
+                              "id":  58,
+                              "name":  "Replenishment",
+                              "description":  "ÐÐµÑÐµÐ¼ÐµÑÐµÐ½Ð¸Ðµ ÑÐ¾Ð²Ð°ÑÐ¾Ð² Ð¼ÐµÐ¶Ð´Ñ ÑÐºÐ»Ð°Ð´Ð°Ð¼Ð¸ Ozon"
+                          },
+                          {
+                              "id":  59,
+                              "name":  "ReturnFlowLogistic",
+                              "description":  "ÐÐ±ÑÐ°ÑÐ½Ð°Ñ Ð»Ð¾Ð³Ð¸ÑÑÐ¸ÐºÐ°"
+                          },
+                          {
+                              "id":  60,
+                              "name":  "ReturnStorageInTheWarehouse",
+                              "description":  "ÐÐ¾Ð»Ð³Ð¾ÑÑÐ¾ÑÐ½Ð¾Ðµ ÑÐ°Ð·Ð¼ÐµÑÐµÐ½Ð¸Ðµ Ð²Ð¾Ð·Ð²ÑÐ°ÑÐ° FBS"
+                          },
+                          {
+                              "id":  61,
+                              "name":  "ReviewsPin",
+                              "description":  "ÐÐ°ÐºÑÐµÐ¿Ð»ÐµÐ½Ð¸Ðµ Ð¾ÑÐ·ÑÐ²Ð°"
+                          },
+                          {
+                              "id":  62,
+                              "name":  "RfbsClientDeliveryCharge",
+                              "description":  "ÐÐµÑÐµÑÐ¸ÑÐ»ÐµÐ½Ð¸Ðµ Ð·Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ Ð¾Ñ Ð¿Ð¾ÐºÑÐ¿Ð°ÑÐµÐ»Ñ"
+                          },
+                          {
+                              "id":  63,
+                              "name":  "RfbsDomesticAgentFee",
+                              "description":  "ÐÐ³ÐµÐ½ÑÑÐºÐ¾Ðµ Ð²Ð¾Ð·Ð½Ð°Ð³ÑÐ°Ð¶Ð´ÐµÐ½Ð¸Ðµ Ozon ÐÐ³ÑÐµÐ³Ð°ÑÐ¾Ñ realFBS"
+                          },
+                          {
+                              "id":  64,
+                              "name":  "RfbsDomesticDelivery",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° ÐÐ°ÑÑÐ½ÑÑÐ¾Ð¼ Ozon"
+                          },
+                          {
+                              "id":  65,
+                              "name":  "RfbsEasyReturn",
+                              "description":  "ÐÑÐ³ÐºÐ¸Ð¹ Ð²Ð¾Ð·Ð²ÑÐ°Ñ"
+                          },
+                          {
+                              "id":  66,
+                              "name":  "RfbsGlobalAgentFee",
+                              "description":  "ÐÐ³ÐµÐ½ÑÑÐºÐ¾Ðµ Ð²Ð¾Ð·Ð½Ð°Ð³ÑÐ°Ð¶Ð´ÐµÐ½Ð¸Ðµ Ozon"
+                          },
+                          {
+                              "id":  67,
+                              "name":  "RfbsGlobalDelivery",
+                              "description":  "Ð£ÑÐ»ÑÐ³Ð¸ Ð¼ÐµÐ¶Ð´ÑÐ½Ð°ÑÐ¾Ð´Ð½Ð¾Ð¹ Ð´Ð¾ÑÑÐ°Ð²ÐºÐ¸"
+                          },
+                          {
+                              "id":  68,
+                              "name":  "RfbsServiceFee",
+                              "description":  "Ð¡ÐµÑÐ²Ð¸ÑÐ½ÑÐ¹ ÑÐ±Ð¾Ñ Ð·Ð° Ð¸Ð½ÑÐµÐ³ÑÐ°ÑÐ¸Ñ Ñ Ð»Ð¾Ð³Ð¸ÑÑÐ¸ÑÐµÑÐºÐ¾Ð¹ Ð¿Ð»Ð°ÑÑÐ¾ÑÐ¼Ð¾Ð¹"
+                          },
+                          {
+                              "id":  69,
+                              "name":  "SaleCommission",
+                              "description":  "ÐÐ¾Ð·Ð½Ð°Ð³ÑÐ°Ð¶Ð´ÐµÐ½Ð¸Ðµ Ð·Ð° Ð¿ÑÐ¾Ð´Ð°Ð¶Ñ"
+                          },
+                          {
+                              "id":  70,
+                              "name":  "SaleReview",
+                              "description":  "ÐÑÐ¸Ð¾Ð±ÑÐµÑÐµÐ½Ð¸Ðµ Ð¾ÑÐ·ÑÐ²Ð¾Ð² Ð½Ð° Ð¿Ð»Ð°ÑÑÐ¾ÑÐ¼Ðµ"
+                          },
+                          {
+                              "id":  71,
+                              "name":  "SellerReturns",
+                              "description":  "ÐÑÐ²Ð¾Ð· ÑÐ¾Ð²Ð°ÑÐ° ÑÐ¾ ÑÐºÐ»Ð°Ð´Ð° ÑÐ¸Ð»Ð°Ð¼Ð¸ Ozon"
+                          },
+                          {
+                              "id":  72,
+                              "name":  "SetOff",
+                              "description":  "ÐÐ·Ð°Ð¸Ð¼Ð¾Ð·Ð°ÑÐµÑ ÑÑÐµÐ±Ð¾Ð²Ð°Ð½Ð¸Ð¹ Ð¼ÐµÐ¶Ð´Ñ ÐÐ¾Ð³Ð¾Ð²Ð¾ÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  73,
+                              "name":  "Shipment",
+                              "description":  "ÐÐ°Ð³Ð¸ÑÑÑÐ°Ð»Ñ"
+                          },
+                          {
+                              "id":  74,
+                              "name":  "StarsMembership",
+                              "description":  "ÐÐ²ÑÐ·Ð´Ð½ÑÐµ ÑÐ¾Ð²Ð°ÑÑ"
+                          },
+                          {
+                              "id":  75,
+                              "name":  "Stencil",
+                              "description":  "Ð¢ÑÐ°ÑÐ°ÑÐµÑÑ"
+                          },
+                          {
+                              "id":  76,
+                              "name":  "StockInsurance",
+                              "description":  "Ð¡ÑÑÐ°Ñ\u0085Ð¾Ð²Ð°Ð½Ð¸Ðµ ÑÐ¾Ð²Ð°ÑÐ° Ð¾Ñ Ð¼Ð°ÑÑÐ¾Ð²ÑÑ\u0085 Ð¿Ð¾Ð²ÑÐµÐ¶Ð´ÐµÐ½Ð¸Ð¹"
+                          },
+                          {
+                              "id":  77,
+                              "name":  "SupplyInbound",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° ÑÐ¾Ð²Ð°ÑÐ°"
+                          },
+                          {
+                              "id":  78,
+                              "name":  "TemporaryPlacement",
+                              "description":  "ÐÑÐ°ÑÐºÐ¾ÑÑÐ¾ÑÐ½Ð¾Ðµ ÑÐ°Ð·Ð¼ÐµÑÐµÐ½Ð¸Ðµ Ð²Ð¾Ð·Ð²ÑÐ°ÑÐ° FBS"
+                          },
+                          {
+                              "id":  79,
+                              "name":  "TemporaryPlacementsAgent",
+                              "description":  "ÐÑÐµÐ¼ÐµÐ½Ð½Ð¾Ðµ ÑÐ°Ð·Ð¼ÐµÑÐµÐ½Ð¸Ðµ ÑÐ¾Ð²Ð°ÑÐ° Ð¿Ð°ÑÑÐ½ÐµÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  80,
+                              "name":  "VideoCover",
+                              "description":  "ÐÐµÐ½ÐµÑÐ°ÑÐ¸Ñ Ð²Ð¸Ð´ÐµÐ¾Ð¾Ð±Ð»Ð¾Ð¶ÐºÐ¸"
+                          },
+                          {
+                              "id":  81,
+                              "name":  "VolumeObligationReward",
+                              "description":  "ÐÐ¾Ð½ÑÑ Ð·Ð° Ð´Ð¾ÑÑÐ¸Ð¶ÐµÐ½Ð¸Ðµ ÑÐµÐ»Ð¸ Ð¿ÑÐ¾Ð´Ð°Ð¶"
+                          },
+                          {
+                              "id":  82,
+                              "name":  "VolumeWeightCharacteristicsProcessing",
+                              "description":  "ÐÐ¾Ð¿Ð¾Ð»Ð½Ð¸ÑÐµÐ»ÑÐ½Ð°Ñ Ð¾Ð±ÑÐ°Ð±Ð¾ÑÐºÐ° ÐÐÐ¥"
+                          },
+                          {
+                              "id":  83,
+                              "name":  "BrandDeposit",
+                              "description":  "ÐÐ±ÐµÑÐ¿ÐµÑÐ¸ÑÐµÐ»ÑÐ½ÑÐµ Ð¿Ð»Ð°ÑÐµÐ¶Ð¸"
+                          },
+                          {
+                              "id":  84,
+                              "name":  "ItemPacking",
+                              "description":  "ÐÐ¾Ð¿Ð¾Ð»Ð½Ð¸ÑÐµÐ»ÑÐ½Ð°Ñ ÑÐ¿Ð°ÐºÐ¾Ð²ÐºÐ° Ð½Ð° ÑÐºÐ»Ð°Ð´Ðµ Ozon"
+                          },
+                          {
+                              "id":  85,
+                              "name":  "ItemSealing",
+                              "description":  "ÐÐ»Ð¾Ð¼Ð±Ð¸ÑÐ¾Ð²Ð°Ð½Ð¸Ðµ ÑÐ¾Ð²Ð°ÑÐ°"
+                          },
+                          {
+                              "id":  86,
+                              "name":  "PackmanCisPacking",
+                              "description":  "ÐÐ¾Ð¿Ð¾Ð»Ð½Ð¸ÑÐµÐ»ÑÐ½Ð°Ñ ÑÐ¿Ð°ÐºÐ¾Ð²ÐºÐ° ÑÐ¾Ð²Ð°ÑÐ° Ð½Ð° ÐÐÐ Ð² Ð¡ÐÐ"
+                          },
+                          {
+                              "id":  87,
+                              "name":  "SocialMediaAdvertising",
+                              "description":  "Ð ÐµÐºÐ»Ð°Ð¼Ð° Ð² ÑÐ¾ÑÐ¸Ð°Ð»ÑÐ½ÑÑ\u0085 ÑÐµÑÑÑ\u0085"
+                          },
+                          {
+                              "id":  88,
+                              "name":  "ClickAndCollect",
+                              "description":  "Ð¡Ð°Ð¼Ð¾Ð²ÑÐ²Ð¾Ð·"
+                          },
+                          {
+                              "id":  89,
+                              "name":  "DefectFineModeration",
+                              "description":  "ÐÐ°Ð¿ÑÐµÑÑÐ½Ð½ÑÐ¹ ÐºÐ¾Ð½ÑÐµÐ½Ñ"
+                          },
+                          {
+                              "id":  90,
+                              "name":  "DefectFineProhibitedGoods",
+                              "description":  "ÐÐ°Ð¿ÑÐµÑÑÐ½Ð½ÑÐ¹ ÑÐ¾Ð²Ð°Ñ"
+                          },
+                          {
+                              "id":  91,
+                              "name":  "DefectFineCounterfeitGoods",
+                              "description":  "Ð¢Ð¾Ð²Ð°Ñ Ñ Ð½Ð°ÑÑÑÐµÐ½Ð¸ÐµÐ¼ Ð¸Ð½ÑÐµÐ»Ð»ÐµÐºÑÑÐ°Ð»ÑÐ½ÑÑ\u0085 Ð¿ÑÐ°Ð²"
+                          },
+                          {
+                              "id":  92,
+                              "name":  "DefectFineComplaint",
+                              "description":  "ÐÐ°Ð»Ð¾Ð±Ñ Ð¿Ð¾ÐºÑÐ¿Ð°ÑÐµÐ»ÐµÐ¹"
+                          },
+                          {
+                              "id":  93,
+                              "name":  "DefectFineErrors",
+                              "description":  "ÐÑÐµÐ²ÑÑÐµÐ½Ð¸Ðµ Ð¸Ð½Ð´ÐµÐºÑÐ° Ð¾ÑÐ¸Ð±Ð¾Ðº"
+                          },
+                          {
+                              "id":  94,
+                              "name":  "DefectFineShipmentDelayRate",
+                              "description":  "ÐÑÐ³ÑÑÐ·ÐºÐ° Ð² Ð½ÐµÑÐµÐºÐ¾Ð¼ÐµÐ½Ð´Ð¾Ð²Ð°Ð½Ð½ÑÐ¹ ÑÐ»Ð¾Ñ"
+                          },
+                          {
+                              "id":  95,
+                              "name":  "CustomerReviews",
+                              "description":  "ÐÐ¾Ð´Ð¿Ð¸ÑÐºÐ° Ð£Ð¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð¾ÑÐ·ÑÐ²Ð°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  96,
+                              "name":  "AcceleratedReviewCollection",
+                              "description":  "Ð£ÑÐºÐ¾ÑÐµÐ½Ð½ÑÐ¹ ÑÐ±Ð¾Ñ Ð¾ÑÐ·ÑÐ²Ð¾Ð²"
+                          },
+                          {
+                              "id":  97,
+                              "name":  "PackageUnitProcessing",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð³ÑÑÐ·Ð¾Ð¼ÐµÑÑÐ°"
+                          },
+                          {
+                              "id":  98,
+                              "name":  "DeliveryToHandoverPlaceByOzon",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð´Ð¾ Ð¼ÐµÑÑÐ° Ð²ÑÐ´Ð°ÑÐ¸ ÑÐ¸Ð»Ð°Ð¼Ð¸ Ozon"
+                          },
+                          {
+                              "id":  99,
+                              "name":  "InternationalLogisticDelta",
+                              "description":  "ÐÐµÐ¶Ð´ÑÐ½Ð°ÑÐ¾Ð´Ð½Ð°Ñ Ð»Ð¾Ð³Ð¸ÑÑÐ¸ÐºÐ°"
+                          },
+                          {
+                              "id":  100,
+                              "name":  "OzonGlobalLogisticsDelivery",
+                              "description":  "Ð¢ÑÐ°Ð½ÑÐ¿Ð¾ÑÑÐ½Ð¾-ÑÐºÑÐ¿ÐµÐ´Ð¸ÑÐ¸Ð¾Ð½Ð½Ð°Ñ ÑÑÐ»ÑÐ³Ð° Ð¿Ð¾ Ð¾ÑÐ³Ð°Ð½Ð¸Ð·Ð°ÑÐ¸Ð¸ Ð¼ÐµÐ¶Ð´ÑÐ½Ð°ÑÐ¾Ð´Ð½Ð¾Ð¹ Ð¿ÐµÑÐµÐ²Ð¾Ð·ÐºÐ¸"
+                          },
+                          {
+                              "id":  101,
+                              "name":  "OversizedExtraHandling",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð½ÐµÑÑÐ°Ð½Ð´Ð°ÑÑÐ½Ð¾Ð³Ð¾ ÑÐ¾Ð²Ð°ÑÐ°"
+                          },
+                          {
+                              "id":  102,
+                              "name":  "B2CTemporaryPlacement",
+                              "description":  "ÐÑÐµÐ¼ÐµÐ½Ð½Ð¾Ðµ ÑÐ°Ð·Ð¼ÐµÑÐµÐ½Ð¸Ðµ Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ Ð² Ð¡Ð¦/ÐÐÐ/Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  103,
+                              "name":  "B2CDisposal",
+                              "description":  "Ð£ÑÐ¸Ð»Ð¸Ð·Ð°ÑÐ¸Ñ Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ"
+                          },
+                          {
+                              "id":  104,
+                              "name":  "B2CInsuranceCompensation",
+                              "description":  "Ð¡ÑÑÐ°Ñ\u0085Ð¾Ð²Ð¾Ðµ Ð²Ð¾Ð·Ð¼ÐµÑÐµÐ½Ð¸Ðµ"
+                          },
+                          {
+                              "id":  105,
+                              "name":  "B2CInsuranceShipping",
+                              "description":  "Ð¡ÑÑÐ°Ñ\u0085Ð¾Ð²Ð°Ð½Ð¸Ðµ Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ"
+                          },
+                          {
+                              "id":  106,
+                              "name":  "B2C Drop-Off",
+                              "description":  "B2C ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ Drop-off"
+                          },
+                          {
+                              "id":  107,
+                              "name":  "B2C Drop-Off Agent",
+                              "description":  "B2C ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ Drop-off Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  108,
+                              "name":  "B2CContainerPacking",
+                              "description":  "ÐÐ±ÐµÑÐ¿ÐµÑÐµÐ½Ð¸Ðµ Ð¼Ð°ÑÐµÑÐ¸Ð°Ð»Ð°Ð¼Ð¸ Ð´Ð»Ñ ÑÐ¿Ð°ÐºÐ¾Ð²ÐºÐ¸ Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ"
+                          },
+                          {
+                              "id":  109,
+                              "name":  "B2CContainerPackage",
+                              "description":  "Ð£Ð¿Ð°ÐºÐ¾Ð²ÐºÐ° Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  110,
+                              "name":  "B2CCourierClientReinvoice",
+                              "description":  "B2C ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð´Ð¾ Ð¼ÐµÑÑÐ° Ð²ÑÐ´Ð°ÑÐ¸ Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  111,
+                              "name":  "B2CDeliveryToHandoverPlaceByOzon",
+                              "description":  "B2C ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð´Ð¾ Ð¼ÐµÑÑÐ° Ð²ÑÐ´Ð°ÑÐ¸ ÑÐ¸Ð»Ð°Ð¼Ð¸ Ozon"
+                          },
+                          {
+                              "id":  112,
+                              "name":  "B2CPickUpPointClientReinvoice",
+                              "description":  "B2C ÐÑÐ´Ð°ÑÐ° ÑÐ¾Ð²Ð°ÑÐ° Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  113,
+                              "name":  "B2CPickUpPointReturnAcceptance",
+                              "description":  "B2C ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð²Ð¾Ð·Ð²ÑÐ°ÑÐ¾Ð², Ð¾ÑÐ¼ÐµÐ½ Ð¸ Ð½ÐµÐ²ÑÐºÑÐ¿Ð¾Ð² Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  114,
+                              "name":  "B2CLogistics",
+                              "description":  "B2C ÐÐ¾Ð³Ð¸ÑÑÐ¸ÐºÐ°"
+                          },
+                          {
+                              "id":  115,
+                              "name":  "B2CBackwardLogistics",
+                              "description":  "B2C ÐÐ±ÑÐ°ÑÐ½Ð°Ñ Ð»Ð¾Ð³Ð¸ÑÑÐ¸ÐºÐ°"
+                          },
+                          {
+                              "id":  116,
+                              "name":  "FirstCustomerReview",
+                              "description":  "Ð¡Ð±Ð¾Ñ Ð¿ÐµÑÐ²ÑÑ\u0085 Ð¾ÑÐ·ÑÐ²Ð¾Ð²"
+                          },
+                          {
+                              "id":  117,
+                              "name":  "IncreaseAssortmentLimit",
+                              "description":  "Ð£Ð²ÐµÐ»Ð¸ÑÐµÐ½Ð¸Ðµ Ð»Ð¸Ð¼Ð¸ÑÐ° Ð½Ð° ÑÐ¾Ð·Ð´Ð°Ð½Ð¸Ðµ ÐºÐ°ÑÑÐ¾ÑÐµÐº ÑÐ¾Ð²Ð°ÑÐ¾Ð²"
+                          },
+                          {
+                              "id":  118,
+                              "name":  "LabelBrandVerified",
+                              "description":  "ÐÐµÐ¹Ð´Ð¶ Â«ÐÑÐµÐ½Ð´ Ð¿ÑÐ¾Ð²ÐµÑÐµÐ½Â»"
+                          },
+                          {
+                              "id":  119,
+                              "name":  "CustomerChatPoints",
+                              "description":  "ÐÐ°Ð»Ð»Ñ Ð² ÑÐ°ÑÐµ Ñ Ð¿Ð¾ÐºÑÐ¿Ð°ÑÐµÐ»ÐµÐ¼"
+                          },
+                          {
+                              "id":  120,
+                              "name":  "CourierPickUpByOzon",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð¾ÑÐ³ÑÑÐ·ÐºÐ¸ Ð´Ð¾ Ð¡Ð¦"
+                          },
+                          {
+                              "id":  121,
+                              "name":  "CourierPickUpReinvoice",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð¾ÑÐ³ÑÑÐ·ÐºÐ¸ Ð´Ð¾ Ð¡Ð¦ Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  122,
+                              "name":  "RfbsGlobalIntermediaryService",
+                              "description":  "Ð£ÑÐ»ÑÐ³Ð¸ Ð¿Ð¾ Ð·Ð°ÐºÐ»ÑÑÐµÐ½Ð¸Ñ Ð´Ð¾Ð³Ð¾Ð²Ð¾ÑÐ° Ð½Ð° Ð¾ÑÐ³Ð°Ð½Ð¸Ð·Ð°ÑÐ¸Ñ Ð¼ÐµÐ¶Ð´ÑÐ½Ð°ÑÐ¾Ð´Ð½Ð¾Ð¹ Ð¿ÐµÑÐµÐ²Ð¾Ð·ÐºÐ¸"
+                          },
+                          {
+                              "id":  123,
+                              "name":  "RfbsGlobalPlatformConnectionService",
+                              "description":  "Ð­Ð»ÐµÐºÑÑÐ¾Ð½Ð½Ð°Ñ ÑÑÐ»ÑÐ³Ð° Ð¿Ð¾Ð´ÐºÐ»ÑÑÐµÐ½Ð¸Ñ Ðº Ð»Ð¾Ð³Ð¸ÑÑÐ¸ÑÐµÑÐºÐ¾Ð¹ ÐÐ»Ð°ÑÑÐ¾ÑÐ¼Ðµ Ozon"
+                          },
+                          {
+                              "id":  124,
+                              "name":  "RfbsBuyerDelivery",
+                              "description":  "ÐÐµÑÐµÑÐ¸ÑÐ»ÐµÐ½Ð¸Ðµ Ð·Ð° Ð´Ð¾ÑÑÐ°Ð²ÐºÑ Ð¾Ñ Ð¿Ð¾ÐºÑÐ¿Ð°ÑÐµÐ»Ñ"
+                          },
+                          {
+                              "id":  125,
+                              "name":  "AnalyticsLite",
+                              "description":  "ÐÐ½Ð°Ð»Ð¸ÑÐ¸ÐºÐ° Lite"
+                          },
+                          {
+                              "id":  126,
+                              "name":  "AnalyticsPremium",
+                              "description":  "ÐÐ½Ð°Ð»Ð¸ÑÐ¸ÐºÐ° Premium"
+                          },
+                          {
+                              "id":  127,
+                              "name":  "AnalyticsPlus",
+                              "description":  "ÐÐ½Ð°Ð»Ð¸ÑÐ¸ÐºÐ° Plus"
+                          },
+                          {
+                              "id":  128,
+                              "name":  "AnalyticsPro",
+                              "description":  "ÐÐ½Ð°Ð»Ð¸ÑÐ¸ÐºÐ° Pro"
+                          },
+                          {
+                              "id":  129,
+                              "name":  "AnalyticsCorrection",
+                              "description":  "ÐÐ¾ÑÑÐµÐºÑÐ¸ÑÐ¾Ð²ÐºÐ° ÑÑÐ¾Ð¸Ð¼Ð¾ÑÑÐ¸ ÑÑÐ»ÑÐ³"
+                          },
+                          {
+                              "id":  130,
+                              "name":  "DisplayAdvertisingPlacement",
+                              "description":  "Ð Ð°Ð·Ð¼ÐµÑÐµÐ½Ð¸Ðµ Ð¼ÐµÐ´Ð¸Ð¹Ð½Ð¾Ð¹ ÑÐµÐºÐ»Ð°Ð¼Ñ"
+                          },
+                          {
+                              "id":  131,
+                              "name":  "MicroFulfillmentSupply",
+                              "description":  "ÐÑÐ¸ÑÐ¼ÐºÐ° ÑÐ¾Ð²Ð°ÑÐ° Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  132,
+                              "name":  "MicroFulfillmentPicking",
+                              "description":  "ÐÐ¾Ð´Ð³Ð¾ÑÐ¾Ð²ÐºÐ° ÑÐ¾Ð²Ð°ÑÐ° Ðº Ð¾ÑÐ³ÑÑÐ·ÐºÐµ Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  133,
+                              "name":  "CrossDockHandlingAtDropOff",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð³ÑÑÐ·Ð¾Ð¼ÐµÑÑÐ° Ð½Ð° ÑÐ¾ÑÐºÐµ Ð¾ÑÐ³ÑÑÐ·ÐºÐ¸"
+                          },
+                          {
+                              "id":  134,
+                              "name":  "CrossDockDeliveryToAcceptancePoint",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð³ÑÑÐ·Ð¾Ð¼ÐµÑÑÐ° Ð´Ð¾ ÑÐ¾ÑÐºÐ¸ Ð¿ÑÐ¸ÑÐ¼ÐºÐ¸"
+                          },
+                          {
+                              "id":  135,
+                              "name":  "CrossDockPartnerHandling",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð³ÑÑÐ·Ð¾Ð¼ÐµÑÑÐ° Ð½Ð° ÑÐ¾ÑÐºÐµ Ð¾ÑÐ³ÑÑÐ·ÐºÐ¸ Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  136,
+                              "name":  "SellerReturnPreparationByPartner",
+                              "description":  "ÐÐ¾Ð´Ð³Ð¾ÑÐ¾Ð²ÐºÐ° ÑÐ¾Ð²Ð°ÑÐ° Ðº Ð²ÑÐ²Ð¾Ð·Ñ Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  137,
+                              "name":  "SellerReturnDelivery",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð²ÑÐ²Ð¾Ð·Ð°"
+                          },
+                          {
+                              "id":  138,
+                              "name":  "OgrLogistics",
+                              "description":  "OGR ÐÐ¾Ð³Ð¸ÑÑÐ¸ÐºÐ°"
+                          },
+                          {
+                              "id":  139,
+                              "name":  "PenaltyFeeShipmentTimeExceeded",
+                              "description":  "Ð¡Ð±Ð¾Ñ Ð·Ð° ÑÐ²ÐµÐ»Ð¸ÑÐµÐ½Ð½Ð¾Ðµ Ð²ÑÐµÐ¼Ñ Ð½Ð° Ð¾ÑÐ³ÑÑÐ·ÐºÑ"
+                          },
+                          {
+                              "id":  140,
+                              "name":  "GlobalCertificationAgentReward",
+                              "description":  "ÐÐ³ÐµÐ½ÑÑÐºÐ¾Ðµ Ð²Ð¾Ð·Ð½Ð°Ð³ÑÐ°Ð¶Ð´ÐµÐ½Ð¸Ðµ Ð·Ð° ÑÐ´ÐµÐ»ÐºÐ¸ Ð¿Ð¾ ÐºÐ¾Ð½ÑÑÐ»ÑÑÐ°ÑÐ¸Ð¾Ð½Ð½ÑÐ¼ ÑÑÐ»ÑÐ³Ð°Ð¼"
+                          },
+                          {
+                              "id":  141,
+                              "name":  "GlobalCertificationPartnerFee",
+                              "description":  "ÐÐ¾Ð½ÑÑÐ»ÑÑÐ°ÑÐ¸Ð¾Ð½Ð½ÑÐµ ÑÑÐ»ÑÐ³Ð¸ ÐÐ°ÑÑÐ½ÑÑÐ°"
+                          },
+                          {
+                              "id":  142,
+                              "name":  "CourierDeliveryReinvoice",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ Ð´Ð¾ Ð¡Ð¦ Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  143,
+                              "name":  "CourierDeliveryReinvoiceReturn",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð²Ð¾Ð·Ð²ÑÐ°ÑÐ° Ð´Ð¾ Ð¡Ð¦ Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  144,
+                              "name":  "B2CCourierDeliveryReinvoice",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ Ð´Ð¾ Ð¡Ð¦ Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  145,
+                              "name":  "B2CCourierDeliveryReinvoiceReturn",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð²Ð¾Ð·Ð²ÑÐ°ÑÐ° Ð´Ð¾ Ð¡Ð¦ Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  146,
+                              "name":  "CargoCourierDeliveryReinvoice",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð³ÑÑÐ·Ð¾Ð¼ÐµÑÑÐ° Ð´Ð¾ Ð¡Ð¦ Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  147,
+                              "name":  "PrepaidBalance",
+                              "description":  "ÐÐµÑÐ½Ð¸Ð¶Ð°ÐµÐ¼ÑÐ¹ Ð¾ÑÑÐ°ÑÐ¾Ðº"
+                          },
+                          {
+                              "id":  148,
+                              "name":  "OffsettingClaimsBetweenBalances",
+                              "description":  "ÐÐ·Ð°Ð¸Ð¼Ð¾Ð·Ð°ÑÐµÑ ÑÑÐµÐ±Ð¾Ð²Ð°Ð½Ð¸Ð¹ Ð¼ÐµÐ¶Ð´Ñ Ð±Ð°Ð»Ð°Ð½ÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  149,
+                              "name":  "B2CCourierPickUpByPlatform",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð¾ÑÐ³ÑÑÐ·ÐºÐ¸ Ð´Ð¾ Ð¡Ð¦"
+                          },
+                          {
+                              "id":  150,
+                              "name":  "B2CCourierPickUpReinvoice",
+                              "description":  "ÐÐ¾ÑÑÐ°Ð²ÐºÐ° Ð¾ÑÐ³ÑÑÐ·ÐºÐ¸ Ð´Ð¾ Ð¡Ð¦ Ð¿Ð°ÑÑÐ½ÑÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  151,
+                              "name":  "ServiceDiscountCorrection",
+                              "description":  "ÐÐ¾ÑÑÐµÐºÑÐ¸ÑÐ¾Ð²ÐºÐ° Ð¿ÐµÑÐµÑÑÐµÑÐ° ÑÑÐ¾Ð¸Ð¼Ð¾ÑÑÐ¸ ÑÑÐ»ÑÐ³"
+                          },
+                          {
+                              "id":  152,
+                              "name":  "SecurityTagVerification",
+                              "description":  "ÐÑÐ¾Ð²ÐµÑÐºÐ° ÑÐ¾Ð²Ð°ÑÐ° Ð¿Ð°ÑÑÐ½ÐµÑÐ°Ð¼Ð¸"
+                          },
+                          {
+                              "id":  153,
+                              "name":  "AutoOrderProcessing",
+                              "description":  "ÐÐ±ÑÐ°Ð±Ð¾ÑÐºÐ° Ð¾ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ Ð½Ð° ÐÐÐ"
+                          },
+                          {
+                              "id":  154,
+                              "name":  "ServiceDiscountRemainingPayoutCorrection",
+                              "description":  "ÐÐ¾ÑÑÐµÐºÑÐ¸ÑÐ¾Ð²ÐºÐ° Ð°ÐºÑÐ° Ð¾ Ð²ÑÐ¿Ð»Ð°ÑÐµ"
+                          }
+                      ]
+}

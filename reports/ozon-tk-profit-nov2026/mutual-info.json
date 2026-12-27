@@ -1,0 +1,17 @@
+{
+    "result":  {
+                   "code":  "REPORT_mutual_settlement_6040408_1798207107_01a2ad7e-f063-7270-ac7c-67f6f7e399ec",
+                   "status":  "success",
+                   "error":  "",
+                   "file":  "https://ir.ozone.ru/s3/seller-report-service-files/01a2ad7e-f063-7270-ac7c-67f6f7e399ec.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261225%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261225T135827Z\u0026X-Amz-Expires=259200\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=28fbf12d6eece83fa6021b2bb779a625ba290fcf441c642980fe790420fc379f",
+                   "report_type":  "mutual_settlement",
+                   "params":  {
+
+                              },
+                   "created_at":  "2026-12-25T13:58:27.188227Z",
+                   "expires_at":  "2026-12-28T13:58:27.188227Z",
+                   "additional_data":  [
+
+                                       ]
+               }
+}

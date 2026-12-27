@@ -1,0 +1,117 @@
+{
+    "posting_accruals":  [
+                             {
+                                 "accruals":  [
+                                                  {
+                                                      "type_id":  69,
+                                                      "accrued":  {
+                                                                      "amount":  "-5750",
+                                                                      "currency":  "RUB"
+                                                                  },
+                                                      "accrual_date":  "2026-12-01",
+                                                      "seller_price":  {
+                                                                           "amount":  "11500",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                      "sku":  6102065840,
+                                                      "quantity":  1
+                                                  },
+                                                  {
+                                                      "type_id":  139,
+                                                      "accrued":  {
+                                                                      "amount":  "-115",
+                                                                      "currency":  "RUB"
+                                                                  },
+                                                      "accrual_date":  "2026-12-01",
+                                                      "seller_price":  null
+                                                  },
+                                                  {
+                                                      "type_id":  16,
+                                                      "accrued":  {
+                                                                      "amount":  "-10",
+                                                                      "currency":  "RUB"
+                                                                  },
+                                                      "accrual_date":  "2026-12-01",
+                                                      "seller_price":  null,
+                                                      "sku":  6102065840,
+                                                      "quantity":  1
+                                                  },
+                                                  {
+                                                      "type_id":  98,
+                                                      "accrued":  {
+                                                                      "amount":  "-25",
+                                                                      "currency":  "RUB"
+                                                                  },
+                                                      "accrual_date":  "2026-12-01",
+                                                      "seller_price":  null,
+                                                      "sku":  6102065840,
+                                                      "quantity":  1
+                                                  },
+                                                  {
+                                                      "type_id":  32,
+                                                      "accrued":  {
+                                                                      "amount":  "-168",
+                                                                      "currency":  "RUB"
+                                                                  },
+                                                      "accrual_date":  "2026-12-01",
+                                                      "seller_price":  null,
+                                                      "sku":  6102065840,
+                                                      "quantity":  1
+                                                  }
+                                              ],
+                                 "posting_number":  "64101517-0225-2"
+                             },
+                             {
+                                 "accruals":  [
+                                                  {
+                                                      "type_id":  29,
+                                                      "accrued":  {
+                                                                      "amount":  "-10.44",
+                                                                      "currency":  "RUB"
+                                                                  },
+                                                      "accrual_date":  "2026-11-28",
+                                                      "seller_price":  null,
+                                                      "sku":  6102065840,
+                                                      "quantity":  1
+                                                  },
+                                                  {
+                                                      "type_id":  32,
+                                                      "accrued":  {
+                                                                      "amount":  "-309",
+                                                                      "currency":  "RUB"
+                                                                  },
+                                                      "accrual_date":  "2026-11-28",
+                                                      "seller_price":  null,
+                                                      "sku":  6102065840,
+                                                      "quantity":  1
+                                                  },
+                                                  {
+                                                      "type_id":  69,
+                                                      "accrued":  {
+                                                                      "amount":  "-5750",
+                                                                      "currency":  "RUB"
+                                                                  },
+                                                      "accrual_date":  "2026-11-28",
+                                                      "seller_price":  {
+                                                                           "amount":  "11500",
+                                                                           "currency":  "RUB"
+                                                                       },
+                                                      "sku":  6102065840,
+                                                      "quantity":  1
+                                                  },
+                                                  {
+                                                      "type_id":  16,
+                                                      "accrued":  {
+                                                                      "amount":  "-10",
+                                                                      "currency":  "RUB"
+                                                                  },
+                                                      "accrual_date":  "2026-11-28",
+                                                      "seller_price":  null,
+                                                      "sku":  6102065840,
+                                                      "quantity":  1
+                                                  }
+                                              ],
+                                 "posting_number":  "45077022-0421-3"
+                             }
+                         ]
+}

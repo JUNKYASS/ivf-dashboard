@@ -2885,3 +2885,468 @@ select {
   color: var(--label-secondary);
   font-size: 12px;
 }
+
+.prices-period,
+.prices-add,
+.prices-analyze-pop {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.prices-page .orders-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.prices-page .orders-filter-rows {
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.prices-period {
+  margin-top: 8px;
+}
+
+.prices-period .clay-btn-secondary.is-active {
+  color: #ffffff;
+  background: var(--system-blue);
+}
+
+.prices-period-custom .clay-btn {
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.prices-period-custom-dates {
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+.prices-period-custom .clay-btn.is-active .prices-period-custom-dates {
+  opacity: 0.82;
+}
+
+.prices-add {
+  margin: 0 0 16px;
+}
+
+.prices-marketplaces {
+  flex-wrap: nowrap;
+}
+
+.prices-marketplaces .clay-btn {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.prices-date {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.prices-date .clay-input {
+  width: 148px;
+  min-width: 148px;
+  padding-right: 30px;
+}
+
+.prices-date-cal {
+  position: absolute;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--label-secondary);
+  pointer-events: none;
+}
+
+.prices-date-native {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 32px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  opacity: 0.01;
+  cursor: pointer;
+  background: transparent;
+  color: transparent;
+}
+
+.prices-date-native::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.prices-date-native:disabled {
+  cursor: not-allowed;
+}
+
+.prices-add .clay-input {
+  flex: 1 1 420px;
+  width: auto;
+  min-width: min(100%, 420px);
+}
+
+.prices-tax-caption {
+  margin: 0;
+  color: var(--label-secondary);
+  font-size: 14px;
+}
+
+.prices-page .orders-actions .section-hint {
+  margin: 0;
+  color: var(--label-secondary);
+  font-size: 14px;
+}
+
+.prices-page .orders-actions .prices-error {
+  margin: 0;
+}
+
+.prices-error {
+  margin: 8px 0 0;
+  color: var(--system-red);
+}
+
+.prices-table tbody tr {
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.prices-table tbody tr:hover {
+  background: var(--bg-fill);
+}
+
+.prices-table tbody tr.is-incomplete,
+.prices-card.is-incomplete {
+  background: color-mix(in srgb, var(--system-orange) 16%, transparent);
+}
+
+.prices-table tbody tr.is-incomplete:hover,
+.prices-card.is-incomplete:hover {
+  background: color-mix(in srgb, var(--system-orange) 26%, transparent);
+}
+
+.prices-card:hover {
+  background: var(--bg-fill);
+}
+
+.prices-dialog .clay-input {
+  min-height: 32px;
+  padding: 0 8px;
+  font-size: 13px;
+}
+
+.prices-dialog-grid .clay-input {
+  width: 112px;
+  min-width: 112px;
+}
+
+.prices-dialog .clay-input:disabled,
+.prices-dialog .prices-input-locked {
+  opacity: 1;
+  color: var(--label-tertiary);
+  background: var(--bg-fill-secondary);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.prices-dialog .clay-input:disabled:hover,
+.prices-dialog .prices-input-locked:hover {
+  background: var(--bg-fill-secondary);
+}
+
+.prices-dialog-analyze {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.prices-dialog-analyze .prices-period {
+  margin-top: 0;
+}
+
+.prices-dialog-analyze .section-hint {
+  margin: 0;
+  color: var(--label-secondary);
+  font-size: 14px;
+}
+
+.prices-dialog .prices-date .clay-input {
+  min-height: 44px;
+  font-size: 15px;
+  padding-right: 30px;
+}
+
+.prices-analyze-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.prices-analyze-wrap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 10px;
+}
+
+.prices-analyze-pop {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 2;
+  width: max-content;
+  max-width: min(520px, calc(100vw - 48px));
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-elevated);
+}
+
+.prices-analyze-wrap:hover .prices-analyze-pop,
+.prices-analyze-wrap:focus-within .prices-analyze-pop,
+.prices-period-custom.is-open .prices-analyze-pop {
+  display: flex;
+}
+
+.prices-period-custom .prices-analyze-pop {
+  top: calc(100% + 8px);
+  bottom: auto;
+  z-index: 5;
+}
+
+.prices-period-custom::after {
+  top: 100%;
+  bottom: auto;
+}
+
+.prices-net-neg {
+  color: var(--system-red);
+}
+
+.prices-margin-low {
+  color: var(--system-orange);
+}
+
+.prices-muted {
+  color: var(--label-secondary);
+}
+
+.prices-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.prices-dialog {
+  width: min(960px, 100%);
+  max-height: min(90vh, 900px);
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prices-dialog-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(230px, 0.7fr);
+  gap: 16px 20px;
+  overflow: auto;
+  max-height: min(68vh, 680px);
+}
+
+.prices-dialog-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  align-content: start;
+}
+
+.prices-dialog-grid h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.prices-dialog-calc {
+  padding-right: 8px;
+}
+
+.prices-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--label-secondary);
+}
+
+.prices-field span {
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.prices-field-tip {
+  position: relative;
+}
+
+.prices-spread-tip {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 6;
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--label-primary);
+  box-shadow: var(--shadow-elevated);
+  border: 0.5px solid var(--separator);
+  font-size: 12px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.prices-field-tip:hover .prices-spread-tip,
+.prices-field-tip:focus-within .prices-spread-tip {
+  display: block;
+}
+
+.prices-calc {
+  margin: 0;
+}
+
+.prices-calc div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 0.5px solid var(--separator);
+  font-size: 13px;
+}
+
+.prices-calc dt {
+  color: var(--label-secondary);
+}
+
+.prices-calc dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.prices-dialog-fees {
+  padding-bottom: 76px;
+}
+
+.prices-calc .prices-calc-net {
+  padding-top: 8px;
+  border-bottom: none;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.prices-calc .prices-calc-net dt,
+.prices-calc .prices-calc-net dd {
+  color: var(--label-primary);
+}
+
+.prices-calc .prices-calc-net.is-neg dd {
+  color: var(--system-red);
+}
+
+@media (max-width: 899px) {
+  .prices-page .orders-table {
+    display: none;
+  }
+
+  .prices-page .orders-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .prices-dialog-grid,
+  .prices-dialog-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .prices-field span {
+    white-space: normal;
+  }
+
+  .prices-dialog-calc {
+    padding-right: 8px;
+  }
+
+  .prices-period,
+  .prices-add,
+  .prices-marketplaces {
+    flex-wrap: wrap;
+  }
+
+  .prices-dialog .prices-period {
+    width: 100%;
+  }
+
+  .prices-period > .clay-btn,
+  .prices-period-custom .clay-btn {
+    width: 100%;
+  }
+
+  .prices-period-custom {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .prices-period-custom .prices-analyze-pop {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin-top: 8px;
+    padding: 0;
+    box-shadow: none;
+    background: transparent;
+    flex-wrap: nowrap;
+  }
+
+  .prices-period-custom .prices-date {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .prices-period-custom .prices-date .clay-input {
+    width: 100%;
+    min-width: 0;
+  }
+}

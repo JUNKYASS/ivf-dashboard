@@ -1,0 +1,1629 @@
+[
+    {
+        "accrual_id":  71645470446,
+        "date":  "2026-12-01",
+        "total_amount":  {
+                             "amount":  "5547",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "64101517-0225-2",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-203",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-168",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  98,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-25",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "6598",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-913.98",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "6663.98",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "65.98",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  71810457774,
+        "date":  "2026-12-02",
+        "total_amount":  {
+                             "amount":  "-113.56",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "72299335-0007",
+        "accrued_category":  "ITEM",
+        "posting":  null,
+        "item_fees":  {
+                          "fees":  [
+                                       {
+                                           "sku":  6102065840,
+                                           "fees":  [
+                                                        {
+                                                            "type_id":  1,
+                                                            "accrued":  {
+                                                                            "amount":  "-113.56",
+                                                                            "currency":  "RUB"
+                                                                        }
+                                                        }
+                                                    ],
+                                           "quantity":  1
+                                       }
+                                   ]
+                      },
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  71832635061,
+        "date":  "2026-12-02",
+        "total_amount":  {
+                             "amount":  "-124.77",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "45420533-0703",
+        "accrued_category":  "ITEM",
+        "posting":  null,
+        "item_fees":  {
+                          "fees":  [
+                                       {
+                                           "sku":  6102065840,
+                                           "fees":  [
+                                                        {
+                                                            "type_id":  1,
+                                                            "accrued":  {
+                                                                            "amount":  "-124.77",
+                                                                            "currency":  "RUB"
+                                                                        }
+                                                        }
+                                                    ],
+                                           "quantity":  1
+                                       }
+                                   ]
+                      },
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  72411225948,
+        "date":  "2026-12-07",
+        "total_amount":  {
+                             "amount":  "-115",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "45420533-0703-2",
+        "accrued_category":  "NON_ITEM",
+        "posting":  null,
+        "item_fees":  null,
+        "non_item_fee":  {
+                             "type_id":  139,
+                             "accrued":  {
+                                             "amount":  "-115",
+                                             "currency":  "RUB"
+                                         }
+                         },
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  72411435440,
+        "date":  "2026-12-07",
+        "total_amount":  {
+                             "amount":  "5433.3",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "45420533-0703-2",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-316.7",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-300",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  29,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-6.7",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "6567",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-882.67",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "6632.67",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "65.67",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  72539715690,
+        "date":  "2026-12-08",
+        "total_amount":  {
+                             "amount":  "-123.58",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0207317695-0233",
+        "accrued_category":  "ITEM",
+        "posting":  null,
+        "item_fees":  {
+                          "fees":  [
+                                       {
+                                           "sku":  6102065840,
+                                           "fees":  [
+                                                        {
+                                                            "type_id":  1,
+                                                            "accrued":  {
+                                                                            "amount":  "-123.58",
+                                                                            "currency":  "RUB"
+                                                                        }
+                                                        }
+                                                    ],
+                                           "quantity":  1
+                                       }
+                                   ]
+                      },
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  72836679015,
+        "date":  "2026-12-10",
+        "total_amount":  {
+                             "amount":  "5094.45",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "72299335-0007-3",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-655.55",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-637",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  29,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-8.55",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "5977",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-286.77",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "6036.77",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "59.77",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  72837094839,
+        "date":  "2026-12-10",
+        "total_amount":  {
+                             "amount":  "-115",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "72299335-0007-3",
+        "accrued_category":  "NON_ITEM",
+        "posting":  null,
+        "item_fees":  null,
+        "non_item_fee":  {
+                             "type_id":  139,
+                             "accrued":  {
+                                             "amount":  "-115",
+                                             "currency":  "RUB"
+                                         }
+                         },
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  73242748798,
+        "date":  "2026-12-13",
+        "total_amount":  {
+                             "amount":  "5332",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0199005325-0064-1",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-418",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-383",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  98,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-25",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "6401",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-715.01",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "6465.01",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "64.01",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  73243051213,
+        "date":  "2026-12-13",
+        "total_amount":  {
+                             "amount":  "-115",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0199005325-0064-1",
+        "accrued_category":  "NON_ITEM",
+        "posting":  null,
+        "item_fees":  null,
+        "non_item_fee":  {
+                             "type_id":  139,
+                             "accrued":  {
+                                             "amount":  "-115",
+                                             "currency":  "RUB"
+                                         }
+                         },
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  73246012141,
+        "date":  "2026-12-13",
+        "total_amount":  {
+                             "amount":  "-121.62",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0199005325-0064-1",
+        "accrued_category":  "ITEM",
+        "posting":  null,
+        "item_fees":  {
+                          "fees":  [
+                                       {
+                                           "sku":  6102065840,
+                                           "fees":  [
+                                                        {
+                                                            "type_id":  1,
+                                                            "accrued":  {
+                                                                            "amount":  "-121.62",
+                                                                            "currency":  "RUB"
+                                                                        }
+                                                        }
+                                                    ],
+                                           "quantity":  1
+                                       }
+                                   ]
+                      },
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  73540235621,
+        "date":  "2026-12-15",
+        "total_amount":  {
+                             "amount":  "5254.86",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0207317695-0233-1",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-495.14",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-476",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  29,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-9.14",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "6504",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-819.04",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "6569.04",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "65.04",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  73540834100,
+        "date":  "2026-12-15",
+        "total_amount":  {
+                             "amount":  "-115",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0207317695-0233-1",
+        "accrued_category":  "NON_ITEM",
+        "posting":  null,
+        "item_fees":  null,
+        "non_item_fee":  {
+                             "type_id":  139,
+                             "accrued":  {
+                                             "amount":  "-115",
+                                             "currency":  "RUB"
+                                         }
+                         },
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74103707318,
+        "date":  "2026-12-19",
+        "total_amount":  {
+                             "amount":  "5257.39",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "56726649-0079-1",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-492.61",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-476",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  29,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-6.61",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "6506",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-821.06",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "6571.06",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "65.06",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74104004929,
+        "date":  "2026-12-19",
+        "total_amount":  {
+                             "amount":  "-115",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "56726649-0079-1",
+        "accrued_category":  "NON_ITEM",
+        "posting":  null,
+        "item_fees":  null,
+        "non_item_fee":  {
+                             "type_id":  139,
+                             "accrued":  {
+                                             "amount":  "-115",
+                                             "currency":  "RUB"
+                                         }
+                         },
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74106095111,
+        "date":  "2026-12-19",
+        "total_amount":  {
+                             "amount":  "-148.99",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "56726649-0079-1",
+        "accrued_category":  "ITEM",
+        "posting":  null,
+        "item_fees":  {
+                          "fees":  [
+                                       {
+                                           "sku":  6102065840,
+                                           "fees":  [
+                                                        {
+                                                            "type_id":  1,
+                                                            "accrued":  {
+                                                                            "amount":  "-148.99",
+                                                                            "currency":  "RUB"
+                                                                        }
+                                                        }
+                                                    ],
+                                           "quantity":  1
+                                       }
+                                   ]
+                      },
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74322198348,
+        "date":  "2026-12-20",
+        "total_amount":  {
+                             "amount":  "5492.71",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0101528464-0181-1",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-257.29",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-241",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  29,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-6.29",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "6562",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-877.62",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "6627.62",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "65.62",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74323271523,
+        "date":  "2026-12-20",
+        "total_amount":  {
+                             "amount":  "-115",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0101528464-0181-1",
+        "accrued_category":  "NON_ITEM",
+        "posting":  null,
+        "item_fees":  null,
+        "non_item_fee":  {
+                             "type_id":  139,
+                             "accrued":  {
+                                             "amount":  "-115",
+                                             "currency":  "RUB"
+                                         }
+                         },
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74326459536,
+        "date":  "2026-12-20",
+        "total_amount":  {
+                             "amount":  "-150.27",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0101528464-0181-1",
+        "accrued_category":  "ITEM",
+        "posting":  null,
+        "item_fees":  {
+                          "fees":  [
+                                       {
+                                           "sku":  6102065840,
+                                           "fees":  [
+                                                        {
+                                                            "type_id":  1,
+                                                            "accrued":  {
+                                                                            "amount":  "-150.27",
+                                                                            "currency":  "RUB"
+                                                                        }
+                                                        }
+                                                    ],
+                                           "quantity":  1
+                                       }
+                                   ]
+                      },
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74398485899,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "5253.07",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-9",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-496.93",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-476",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  29,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10.93",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "7302.5",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-1552.5",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "7302.5",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "0",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74398532665,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "-115",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-7",
+        "accrued_category":  "NON_ITEM",
+        "posting":  null,
+        "item_fees":  null,
+        "non_item_fee":  {
+                             "type_id":  139,
+                             "accrued":  {
+                                             "amount":  "-115",
+                                             "currency":  "RUB"
+                                         }
+                         },
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74398546963,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "-115",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-5",
+        "accrued_category":  "NON_ITEM",
+        "posting":  null,
+        "item_fees":  null,
+        "non_item_fee":  {
+                             "type_id":  139,
+                             "accrued":  {
+                                             "amount":  "-115",
+                                             "currency":  "RUB"
+                                         }
+                         },
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74398555752,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "5253.07",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-7",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-496.93",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-476",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  29,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10.93",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "7302.5",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-1552.5",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "7302.5",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "0",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74398558515,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "5253.07",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-5",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-496.93",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-476",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  29,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10.93",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "7302.5",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-1552.5",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "7302.5",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "0",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74398699248,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "5239",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-1",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-511",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-476",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  98,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-25",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "7302.5",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-1552.5",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "7302.5",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "0",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74398709978,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "5253.07",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-3",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-496.93",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-476",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  29,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10.93",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "7302.5",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-1552.5",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "7302.5",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "0",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74399516126,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "-115",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-3",
+        "accrued_category":  "NON_ITEM",
+        "posting":  null,
+        "item_fees":  null,
+        "non_item_fee":  {
+                             "type_id":  139,
+                             "accrued":  {
+                                             "amount":  "-115",
+                                             "currency":  "RUB"
+                                         }
+                         },
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74399516133,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "-115",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-1",
+        "accrued_category":  "NON_ITEM",
+        "posting":  null,
+        "item_fees":  null,
+        "non_item_fee":  {
+                             "type_id":  139,
+                             "accrued":  {
+                                             "amount":  "-115",
+                                             "currency":  "RUB"
+                                         }
+                         },
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74399516184,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "-115",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-9",
+        "accrued_category":  "NON_ITEM",
+        "posting":  null,
+        "item_fees":  null,
+        "non_item_fee":  {
+                             "type_id":  139,
+                             "accrued":  {
+                                             "amount":  "-115",
+                                             "currency":  "RUB"
+                                         }
+                         },
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74401548341,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "-48.2",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-1",
+        "accrued_category":  "ITEM",
+        "posting":  null,
+        "item_fees":  {
+                          "fees":  [
+                                       {
+                                           "sku":  6102065840,
+                                           "fees":  [
+                                                        {
+                                                            "type_id":  1,
+                                                            "accrued":  {
+                                                                            "amount":  "-48.2",
+                                                                            "currency":  "RUB"
+                                                                        }
+                                                        }
+                                                    ],
+                                           "quantity":  1
+                                       }
+                                   ]
+                      },
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74401548342,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "-48.2",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-3",
+        "accrued_category":  "ITEM",
+        "posting":  null,
+        "item_fees":  {
+                          "fees":  [
+                                       {
+                                           "sku":  6102065840,
+                                           "fees":  [
+                                                        {
+                                                            "type_id":  1,
+                                                            "accrued":  {
+                                                                            "amount":  "-48.2",
+                                                                            "currency":  "RUB"
+                                                                        }
+                                                        }
+                                                    ],
+                                           "quantity":  1
+                                       }
+                                   ]
+                      },
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74401548345,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "-48.2",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-5",
+        "accrued_category":  "ITEM",
+        "posting":  null,
+        "item_fees":  {
+                          "fees":  [
+                                       {
+                                           "sku":  6102065840,
+                                           "fees":  [
+                                                        {
+                                                            "type_id":  1,
+                                                            "accrued":  {
+                                                                            "amount":  "-48.2",
+                                                                            "currency":  "RUB"
+                                                                        }
+                                                        }
+                                                    ],
+                                           "quantity":  1
+                                       }
+                                   ]
+                      },
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74401548455,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "-48.2",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-7",
+        "accrued_category":  "ITEM",
+        "posting":  null,
+        "item_fees":  {
+                          "fees":  [
+                                       {
+                                           "sku":  6102065840,
+                                           "fees":  [
+                                                        {
+                                                            "type_id":  1,
+                                                            "accrued":  {
+                                                                            "amount":  "-48.2",
+                                                                            "currency":  "RUB"
+                                                                        }
+                                                        }
+                                                    ],
+                                           "quantity":  1
+                                       }
+                                   ]
+                      },
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74401548460,
+        "date":  "2026-12-21",
+        "total_amount":  {
+                             "amount":  "-48.2",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "0221478220-0006-9",
+        "accrued_category":  "ITEM",
+        "posting":  null,
+        "item_fees":  {
+                          "fees":  [
+                                       {
+                                           "sku":  6102065840,
+                                           "fees":  [
+                                                        {
+                                                            "type_id":  1,
+                                                            "accrued":  {
+                                                                            "amount":  "-48.2",
+                                                                            "currency":  "RUB"
+                                                                        }
+                                                        }
+                                                    ],
+                                           "quantity":  1
+                                       }
+                                   ]
+                      },
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74543604940,
+        "date":  "2026-12-22",
+        "total_amount":  {
+                             "amount":  "5255.54",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "43356711-1312-1",
+        "accrued_category":  "POSTING",
+        "posting":  {
+                        "delivery_schema":  "Fbs",
+                        "products":  [
+                                         {
+                                             "sku":  6102065840,
+                                             "delivery":  {
+                                                              "total_accrued":  {
+                                                                                    "amount":  "-494.46",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                              "services":  [
+                                                                               {
+                                                                                   "type_id":  32,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-476",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  16,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-10",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               },
+                                                                               {
+                                                                                   "type_id":  29,
+                                                                                   "accrued":  {
+                                                                                                   "amount":  "-8.46",
+                                                                                                   "currency":  "RUB"
+                                                                                               }
+                                                                               }
+                                                                           ]
+                                                          },
+                                             "commission":  {
+                                                                "seller_price":  {
+                                                                                     "amount":  "11500",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "sale_price":  {
+                                                                                   "amount":  "6541",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "sale_commission":  null,
+                                                                "commission":  {
+                                                                                   "amount":  "-856.41",
+                                                                                   "currency":  "RUB"
+                                                                               },
+                                                                "commission_ratio":  "",
+                                                                "sale_amount":  {
+                                                                                    "amount":  "6606.41",
+                                                                                    "currency":  "RUB"
+                                                                                },
+                                                                "coinvestment":  {
+                                                                                     "amount":  "65.41",
+                                                                                     "currency":  "RUB"
+                                                                                 },
+                                                                "bonus":  {
+                                                                              "amount":  "0",
+                                                                              "currency":  "RUB"
+                                                                          }
+                                                            },
+                                             "quantity":  1
+                                         }
+                                     ]
+                    },
+        "item_fees":  null,
+        "non_item_fee":  null,
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74543708779,
+        "date":  "2026-12-22",
+        "total_amount":  {
+                             "amount":  "-115",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "43356711-1312-1",
+        "accrued_category":  "NON_ITEM",
+        "posting":  null,
+        "item_fees":  null,
+        "non_item_fee":  {
+                             "type_id":  139,
+                             "accrued":  {
+                                             "amount":  "-115",
+                                             "currency":  "RUB"
+                                         }
+                         },
+        "container_fees":  null
+    },
+    {
+        "accrual_id":  74544376565,
+        "date":  "2026-12-22",
+        "total_amount":  {
+                             "amount":  "-149.79",
+                             "currency":  "RUB"
+                         },
+        "unit_number":  "43356711-1312-1",
+        "accrued_category":  "ITEM",
+        "posting":  null,
+        "item_fees":  {
+                          "fees":  [
+                                       {
+                                           "sku":  6102065840,
+                                           "fees":  [
+                                                        {
+                                                            "type_id":  1,
+                                                            "accrued":  {
+                                                                            "amount":  "-149.79",
+                                                                            "currency":  "RUB"
+                                                                        }
+                                                        }
+                                                    ],
+                                           "quantity":  1
+                                       }
+                                   ]
+                      },
+        "non_item_fee":  null,
+        "container_fees":  null
+    }
+]

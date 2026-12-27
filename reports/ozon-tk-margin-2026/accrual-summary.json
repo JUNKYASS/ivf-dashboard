@@ -1,0 +1,139 @@
+{
+  "months": {
+    "2026-11": {
+      "seller": 1882412,
+      "saleAmount": 1882412,
+      "saleCommission": -920535.5,
+      "commissionField": -920535.5,
+      "delivery": -109406.75,
+      "acquiring": -22188.71,
+      "penalties": -5039.2,
+      "other": -4061,
+      "total": 821180.84,
+      "saleQty": 170,
+      "postingSales": 170,
+      "families": [
+        {
+          "fam": "GT-220120-BZ-33",
+          "qty": 89,
+          "seller": 963900,
+          "avg": 10830.34
+        },
+        {
+          "fam": "GT-220110-PP-33",
+          "qty": 40,
+          "seller": 448235,
+          "avg": 11205.88
+        },
+        {
+          "fam": "GT-150120-BZ-50",
+          "qty": 33,
+          "seller": 368901,
+          "avg": 11178.82
+        },
+        {
+          "fam": "GT-220140-BZ-33",
+          "qty": 8,
+          "seller": 101376,
+          "avg": 12672
+        }
+      ],
+      "unknownSku": {}
+    },
+    "2026-12": {
+      "seller": 3686508,
+      "saleAmount": 2043089.29,
+      "saleCommission": 0,
+      "commissionField": -197824.67,
+      "delivery": -228203.61,
+      "acquiring": -37846.58,
+      "penalties": -31621.4,
+      "other": -9799.61,
+      "total": 1541395.6,
+      "saleQty": 373,
+      "postingSales": 367,
+      "families": [
+        {
+          "fam": "GT-220120-BZ-33",
+          "qty": 148,
+          "seller": 1656300,
+          "avg": 11191.22
+        },
+        {
+          "fam": "GT-220110-PP-33",
+          "qty": 99,
+          "seller": 1040983,
+          "avg": 10514.98
+        },
+        {
+          "fam": "GT-150120-BZ-50",
+          "qty": 79,
+          "seller": 826865,
+          "avg": 10466.65
+        },
+        {
+          "fam": "TT-220120-M-BZ",
+          "qty": 17,
+          "seller": 71950,
+          "avg": 4232.35
+        },
+        {
+          "fam": "GT-220140-BZ-33",
+          "qty": 3,
+          "seller": 39600,
+          "avg": 13200
+        },
+        {
+          "fam": "LT-240105-MCFS-12",
+          "qty": 5,
+          "seller": 16750,
+          "avg": 3350
+        },
+        {
+          "fam": "LT-240105-MCFS-8",
+          "qty": 3,
+          "seller": 8250,
+          "avg": 2750
+        },
+        {
+          "fam": "LT-240105-MCFS-10",
+          "qty": 4,
+          "seller": 6110,
+          "avg": 1527.5
+        },
+        {
+          "fam": "LT-240105-MCFS-4",
+          "qty": 3,
+          "seller": 6000,
+          "avg": 2000
+        },
+        {
+          "fam": "LT-220105-MCFS-8",
+          "qty": 2,
+          "seller": 5500,
+          "avg": 2750
+        },
+        {
+          "fam": "za-bal",
+          "qty": 1,
+          "seller": 5500,
+          "avg": 5500
+        },
+        {
+          "fam": "LT-240105-MCFS-1",
+          "qty": 8,
+          "seller": 2400,
+          "avg": 300
+        },
+        {
+          "fam": "LT-220105-MCFS-1",
+          "qty": 1,
+          "seller": 300,
+          "avg": 300
+        }
+      ],
+      "unknownSku": {}
+    }
+  },
+  "skuMapped": 155
+}

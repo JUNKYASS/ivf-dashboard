@@ -1,0 +1,145 @@
+{
+    "total":  {
+                  "opening_balance":  {
+                                          "value":  0,
+                                          "currency_code":  "RUB"
+                                      },
+                  "closing_balance":  {
+                                          "value":  821180.84,
+                                          "currency_code":  "RUB"
+                                      },
+                  "accrued":  {
+                                  "value":  821180.84,
+                                  "currency_code":  "RUB"
+                              },
+                  "payments":  [
+                                   {
+                                       "value":  0,
+                                       "currency_code":  "RUB"
+                                   }
+                               ]
+              },
+    "cashflows":  {
+                      "sales":  {
+                                    "amount":  {
+                                                   "value":  1893312,
+                                                   "currency_code":  "RUB"
+                                               },
+                                    "fee":  {
+                                                "value":  -925658.5,
+                                                "currency_code":  "RUB"
+                                            },
+                                    "amount_details":  {
+                                                           "revenue":  {
+                                                                           "value":  1063641.57,
+                                                                           "currency_code":  "RUB"
+                                                                       },
+                                                           "points_for_discounts":  "819148.1",
+                                                           "partner_programs":  {
+                                                                                    "value":  10522.33,
+                                                                                    "currency_code":  "RUB"
+                                                                                }
+                                                       }
+                                },
+                      "returns":  {
+                                      "amount":  {
+                                                     "value":  -10900,
+                                                     "currency_code":  "RUB"
+                                                 },
+                                      "fee":  {
+                                                  "value":  5123,
+                                                  "currency_code":  "RUB"
+                                              },
+                                      "amount_details":  {
+                                                             "revenue":  {
+                                                                             "value":  -6469.5,
+                                                                             "currency_code":  "RUB"
+                                                                         },
+                                                             "points_for_discounts":  "-4365.8",
+                                                             "partner_programs":  {
+                                                                                      "value":  -64.7,
+                                                                                      "currency_code":  "RUB"
+                                                                                  }
+                                                         }
+                                  },
+                      "services":  [
+                                       {
+                                           "name":  "acquiring",
+                                           "amount":  {
+                                                          "value":  -22188.71,
+                                                          "currency_code":  "RUB"
+                                                      }
+                                       },
+                                       {
+                                           "name":  "defect_fine_errors",
+                                           "amount":  {
+                                                          "value":  -2492,
+                                                          "currency_code":  "RUB"
+                                                      }
+                                       },
+                                       {
+                                           "name":  "defect_fine_shipment_delay_rated",
+                                           "amount":  {
+                                                          "value":  -4698.4,
+                                                          "currency_code":  "RUB"
+                                                      }
+                                       },
+                                       {
+                                           "name":  "drop_off_processing",
+                                           "amount":  {
+                                                          "value":  -1940,
+                                                          "currency_code":  "RUB"
+                                                      }
+                                       },
+                                       {
+                                           "name":  "temporary_placement_agent",
+                                           "amount":  {
+                                                          "value":  -1569,
+                                                          "currency_code":  "RUB"
+                                                      }
+                                       },
+                                       {
+                                           "name":  "logistics",
+                                           "amount":  {
+                                                          "value":  -94118,
+                                                          "currency_code":  "RUB"
+                                                      }
+                                       },
+                                       {
+                                           "name":  "reverse_logistics",
+                                           "amount":  {
+                                                          "value":  -11134,
+                                                          "currency_code":  "RUB"
+                                                      }
+                                       },
+                                       {
+                                           "name":  "partner_returns_cancellations_processing",
+                                           "amount":  {
+                                                          "value":  -150,
+                                                          "currency_code":  "RUB"
+                                                      }
+                                       },
+                                       {
+                                           "name":  "delivery_to_handover_place_by_ozon",
+                                           "amount":  {
+                                                          "value":  -150,
+                                                          "currency_code":  "RUB"
+                                                      }
+                                       },
+                                       {
+                                           "name":  "courier_client_reinvoice",
+                                           "amount":  {
+                                                          "value":  -1914.75,
+                                                          "currency_code":  "RUB"
+                                                      }
+                                       },
+                                       {
+                                           "name":  "penalty_fee_shipment_time_exceeded",
+                                           "amount":  {
+                                                          "value":  -340.8,
+                                                          "currency_code":  "RUB"
+                                                      }
+                                       }
+                                   ]
+                  }
+}

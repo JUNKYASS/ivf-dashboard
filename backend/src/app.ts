@@ -6,6 +6,7 @@ import { createAuthMiddleware, errorHandler } from './middleware/auth';
 import apiRouter from './routes/api';
 import configRouter from './routes/config';
 import marketplaceRouter from './routes/marketplace';
+import pricesRouter from './routes/prices';
 import stockSyncRouter from './routes/stockSync';
 import stockWebhooksRouter from './routes/stockWebhooks';
 import { initStorage } from './services/configService';
@@ -34,6 +35,7 @@ export function createApp() {
   app.use('/api', configRouter);
   app.use('/api', apiRouter);
   app.use('/api', marketplaceRouter);
+  app.use('/api', pricesRouter);
   app.use('/api', stockSyncRouter);
 
   const frontendDist = path.resolve(__dirname, '../../frontend/dist');

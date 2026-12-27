@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "json": {
+    "total": {
+      "opening_balance": {
+        "value": 0,
+        "currency_code": "RUB"
+      },
+      "closing_balance": {
+        "value": 0,
+        "currency_code": "RUB"
+      },
+      "accrued": {
+        "value": 0,
+        "currency_code": "RUB"
+      },
+      "payments": []
+    },
+    "cashflows": {
+      "sales": {
+        "amount": {
+          "value": 0,
+          "currency_code": "RUB"
+        },
+        "fee": {
+          "value": 0,
+          "currency_code": "RUB"
+        },
+        "amount_details": null
+      },
+      "returns": {
+        "amount": {
+          "value": 0,
+          "currency_code": "RUB"
+        },
+        "fee": {
+          "value": 0,
+          "currency_code": "RUB"
+        },
+        "amount_details": null
+      },
+      "services": []
+    }
+  }
+}

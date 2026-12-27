@@ -1,0 +1,65 @@
+{
+  "posting_accruals": [
+    {
+      "accruals": [
+        {
+          "type_id": 139,
+          "accrued": {
+            "amount": "-372.6",
+            "currency": "RUB"
+          },
+          "accrual_date": "2026-12-25",
+          "seller_price": null
+        },
+        {
+          "type_id": 16,
+          "accrued": {
+            "amount": "-10",
+            "currency": "RUB"
+          },
+          "accrual_date": "2026-12-25",
+          "seller_price": null,
+          "sku": 1698045514,
+          "quantity": 1
+        },
+        {
+          "type_id": 29,
+          "accrued": {
+            "amount": "-6.02",
+            "currency": "RUB"
+          },
+          "accrual_date": "2026-12-25",
+          "seller_price": null,
+          "sku": 1698045514,
+          "quantity": 1
+        },
+        {
+          "type_id": 32,
+          "accrued": {
+            "amount": "-312",
+            "currency": "RUB"
+          },
+          "accrual_date": "2026-12-25",
+          "seller_price": null,
+          "sku": 1698045514,
+          "quantity": 1
+        },
+        {
+          "type_id": 69,
+          "accrued": {
+            "amount": "-6210",
+            "currency": "RUB"
+          },
+          "accrual_date": "2026-12-25",
+          "seller_price": {
+            "amount": "12420",
+            "currency": "RUB"
+          },
+          "sku": 1698045514,
+          "quantity": 1
+        }
+      ],
+      "posting_number": "33088648-0343-1"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+    "header":  {
+                   "number":  "",
+                   "doc_date":  "",
+                   "start_date":  "",
+                   "stop_date":  "",
+                   "contract_date":  "",
+                   "contract_number":  "",
+                   "payer_name":  "",
+                   "payer_inn":  "",
+                   "payer_kpp":  "",
+                   "receiver_name":  "",
+                   "receiver_inn":  "",
+                   "receiver_kpp":  "",
+                   "currency_sys_name":  ""
+               },
+    "rows":  [
+
+             ]
+}

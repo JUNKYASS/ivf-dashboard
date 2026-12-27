@@ -16,13 +16,13 @@
 ivf-dashboard/
 ├── backend/src/
 │   ├── app.ts              # Express app factory
-│   ├── routes/             # API роуты (config, api, marketplace)
+│   ├── routes/             # API роуты (config, api, marketplace, prices, stock-sync)
 │   ├── services/           # Бизнес-логика
 │   │   └── parsers/        # Парсеры по поставщикам
 │   ├── middleware/         # Auth, error handler
 │   └── constants.ts        # Листы mapping, префиксы поставщиков
 ├── frontend/src/
-│   ├── pages/              # ParserPage, OrdersPage, StickersPage
+│   ├── pages/              # ParserPage, OrdersPage, StickersPage, PricesPage
 │   ├── components/         # UI-блоки
 │   └── api/client.ts       # HTTP-клиент
 ├── mapping.xlsx            # Начальный mapping (копируется в storage)
@@ -59,6 +59,14 @@ ivf-dashboard/
 - Подробности: `docs/features/stock-sync.md`
 - Ozon write требует роль с `/v2/products/stocks`. Read-only ключ читает остатки и не пишет. Проверка: `POST /v1/roles`.
 - Ключи из `.env` процесс читает при старте. Ручная правка файла без рестарта backend не подхватывается.
+
+### Prices
+- `GET /api/prices/:storeId/:marketplace` — профиль налога, группы артикулов, посчитанный итог
+- `PATCH /api/prices/:storeId/:marketplace/families/:familyKey` — поля группы
+- `PATCH /api/prices/:storeId/:marketplace/tax` — только `targetMargin`; УСН/НДС/минималка с страницы не меняются
+- `POST /api/prices/:storeId/:marketplace/families` — добавить группу артикулов
+- `POST /api/prices/:storeId/:marketplace/analyze` `{ from, to, familyKey? }` — синхронный разбор начислений Ozon, все группы или одна. Комиссия — средняя из отчёта, не фиксированные 50%
+- Расчёт сейчас только `tk` + `ozon`. Без `DATABASE_URL` — 503. Документация: `docs/features/prices.md`
 
 ## Хранилище (runtime)
 - `backend/storage/mapping.xlsx` — загруженный mapping

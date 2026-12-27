@@ -1,0 +1,189 @@
+{
+  "salesTotal": 2008,
+  "salesNov": 1138,
+  "salesDec": 870,
+  "gtSalesNov": 299,
+  "gtSalesDec": 103,
+  "finesNovByAccrualDate": {
+    "n": 249,
+    "sum": -37859.39,
+    "byType": {
+      "93": {
+        "n": 96,
+        "sum": -18572.56
+      },
+      "94": {
+        "n": 147,
+        "sum": -18907.27
+      },
+      "139": {
+        "n": 6,
+        "sum": -379.56
+      }
+    }
+  },
+  "finesDecByAccrualDate": {
+    "n": 623,
+    "sum": -76351.57,
+    "byType": {
+      "93": {
+        "n": 13,
+        "sum": -892.86
+      },
+      "94": {
+        "n": 7,
+        "sum": -958.3
+      },
+      "139": {
+        "n": 603,
+        "sum": -74500.41
+      }
+    }
+  },
+  "dec139": {
+    "n": 603,
+    "uniqueUnits": 598,
+    "sum": -74500.41,
+    "min": 7.74,
+    "p50": 63.3,
+    "mean": 126.28,
+    "max": 765,
+    "matchedToSale": 583,
+    "unmatched": 20
+  },
+  "nov139": {
+    "n": 6,
+    "uniqueUnits": 6,
+    "sum": -379.56
+  },
+  "coverageDecSalesByAccrualDate": {
+    "sales": 870,
+    "with139": 578,
+    "share": 66.4368,
+    "fbs": 668,
+    "fbsHit": 578,
+    "fbsShare": 86.52690000000001,
+    "fbo": 202,
+    "fboHit": 0,
+    "fboShare": 0,
+    "meanWhenHit": 127.72,
+    "meanPerSale": 84.85,
+    "sumHit": 73821.24
+  },
+  "coverageGtDec": {
+    "sales": 103,
+    "with139": 60,
+    "share": 58.252399999999994,
+    "fbs": 83,
+    "fbsHit": 60,
+    "fbsShare": 72.2892,
+    "fbo": 20,
+    "fboHit": 0,
+    "fboShare": 0,
+    "meanWhenHit": 372.79,
+    "meanPerSale": 217.16,
+    "sumHit": 22367.58
+  },
+  "coverageGtNov": {
+    "sales": 299,
+    "with139": 0,
+    "share": 0,
+    "fbs": 270,
+    "fbsHit": 0,
+    "fbsShare": 0,
+    "fbo": 29,
+    "fboHit": 0,
+    "fboShare": 0,
+    "meanWhenHit": 0,
+    "meanPerSale": 0,
+    "sumHit": 0
+  },
+  "coverageAllDecPostingDate": {
+    "sales": 622,
+    "with139": 474,
+    "share": 76.2058,
+    "fbs": 474,
+    "fbsHit": 474,
+    "fbsShare": 100,
+    "fbo": 148,
+    "fboHit": 0,
+    "fboShare": 0,
+    "meanWhenHit": 124.92,
+    "meanPerSale": 95.2,
+    "sumHit": 59212.08
+  },
+  "coverageGtAll": {
+    "sales": 402,
+    "with139": 60,
+    "share": 14.9254,
+    "fbs": 353,
+    "fbsHit": 60,
+    "fbsShare": 16.9972,
+    "fbo": 49,
+    "fboHit": 0,
+    "fboShare": 0,
+    "meanWhenHit": 372.79,
+    "meanPerSale": 55.64,
+    "sumHit": 22367.58
+  },
+  "sampleUnmatched": [
+    {
+      "date": "2026-12-01",
+      "unit": "0153844705-0069-1",
+      "type": 139,
+      "amount": -9
+    },
+    {
+      "date": "2026-12-02",
+      "unit": "0270869572-0017-1",
+      "type": 139,
+      "amount": -18
+    },
+    {
+      "date": "2026-12-03",
+      "unit": "0222535695-0188-1",
+      "type": 139,
+      "amount": -22.2
+    },
+    {
+      "date": "2026-12-03",
+      "unit": "79601292-0595-1",
+      "type": 139,
+      "amount": -9
+    },
+    {
+      "date": "2026-12-06",
+      "unit": "77504671-0064-3",
+      "type": 139,
+      "amount": -69.15
+    },
+    {
+      "date": "2026-12-09",
+      "unit": "86783018-0072-1",
+      "type": 139,
+      "amount": -9
+    },
+    {
+      "date": "2026-12-10",
+      "unit": "0269191056-0031-1",
+      "type": 139,
+      "amount": -9
+    },
+    {
+      "date": "2026-12-10",
+      "unit": "0121725293-0105-1",
+      "type": 139,
+      "amount": -372.6
+    }
+  ],
+  "gtDec139": {
+    "n": 60,
+    "sum": -22367.58,
+    "perSale": 217.16
+  },
+  "allDecSales139": {
+    "n": 583,
+    "sum": -72997.53,
+    "perSale": 83.91
+  }
+}

@@ -1,0 +1,157 @@
+{
+    "items":  [
+                  {
+                      "id":  6672249957,
+                      "name":  "ÐÑÐ·Ñ ÑÐºÐ°Ð½Ñ Ð´Ð»Ñ Ð¿Ð¾ÑÑÐµÐ»ÑÐ½Ð¾Ð³Ð¾ Ð±ÐµÐ»ÑÑ 220 ÑÐ¼, ÑÑÐ»Ð¾Ð½ 33 Ð¼, 120 Ð³Ñ, 100% Ñ\u0085Ð»Ð¾Ð¿Ð¾Ðº",
+                      "offer_id":  "2GT-220120-BZ-33-CvetenieGrayBlue",
+                      "is_archived":  false,
+                      "is_autoarchived":  false,
+                      "barcodes":  [
+                                       "OZN6102065840"
+                                   ],
+                      "description_category_id":  17028963,
+                      "type_id":  92344,
+                      "created_at":  "2026-10-19T16:54:56.211483Z",
+                      "images":  [
+                                     "https://ir.ozone.ru/s3/multimedia-1-b/20762171183.jpg",
+                                     "https://ir.ozone.ru/s3/multimedia-1-j/20762169031.jpg",
+                                     "https://ir.ozone.ru/s3/multimedia-1-3/20556481755.jpg",
+                                     "https://ir.ozone.ru/s3/multimedia-1-r/20762167671.jpg",
+                                     "https://ir.ozone.ru/s3/multimedia-1-w/20551852436.jpg",
+                                     "https://ir.ozone.ru/s3/multimedia-1-b/20762173451.jpg",
+                                     "https://ir.ozone.ru/s3/multimedia-1-9/20551843125.jpg",
+                                     "https://ir.ozone.ru/s3/multimedia-1-r/20762174187.jpg"
+                                 ],
+                      "currency_code":  "RUB",
+                      "min_price":  "12200.00",
+                      "old_price":  "23500.00",
+                      "price":  "12200.00",
+                      "sources":  [
+                                      {
+                                          "sku":  6102065840,
+                                          "source":  "sds",
+                                          "created_at":  "2026-10-21T11:57:39.028317Z",
+                                          "shipment_type":  "SHIPMENT_TYPE_GENERAL",
+                                          "quant_code":  ""
+                                      }
+                                  ],
+                      "model_info":  {
+                                         "model_id":  6738946879,
+                                         "count":  255
+                                     },
+                      "commissions":  [
+                                          {
+                                              "delivery_amount":  25,
+                                              "percent":  50,
+                                              "return_amount":  198,
+                                              "sale_schema":  "FBO",
+                                              "value":  6100
+                                          },
+                                          {
+                                              "delivery_amount":  25,
+                                              "percent":  50,
+                                              "return_amount":  1086,
+                                              "sale_schema":  "FBS",
+                                              "value":  6100
+                                          },
+                                          {
+                                              "percent":  50,
+                                              "sale_schema":  "RFBS",
+                                              "value":  6100
+                                          },
+                                          {
+                                              "percent":  50,
+                                              "sale_schema":  "FBP",
+                                              "value":  6100
+                                          }
+                                      ],
+                      "is_prepayment_allowed":  true,
+                      "volume_weight":  9,
+                      "has_discounted_fbo_item":  false,
+                      "is_discounted":  false,
+                      "discounted_fbo_stocks":  0,
+                      "stocks":  {
+                                     "has_stock":  false,
+                                     "stocks":  [
+                                                    {
+                                                        "present":  0,
+                                                        "reserved":  0,
+                                                        "sku":  6102065840,
+                                                        "source":  "fbs"
+                                                    }
+                                                ]
+                                 },
+                      "errors":  [
+
+                                 ],
+                      "updated_at":  "2026-11-24T17:24:00.616039Z",
+                      "vat":  "0.00",
+                      "visibility_details":  {
+                                                 "has_price":  true,
+                                                 "has_stock":  false
+                                             },
+                      "price_indexes":  {
+                                            "color_index":  "COLOR_INDEX_WITHOUT_INDEX",
+                                            "external_index_data":  {
+                                                                        "minimal_price":  "",
+                                                                        "minimal_price_currency":  "",
+                                                                        "price_index_value":  0
+                                                                    },
+                                            "ozon_index_data":  {
+                                                                    "minimal_price":  "",
+                                                                    "minimal_price_currency":  "",
+                                                                    "price_index_value":  0
+                                                                },
+                                            "self_marketplaces_index_data":  {
+                                                                                 "minimal_price":  "",
+                                                                                 "minimal_price_currency":  "",
+                                                                                 "price_index_value":  0
+                                                                             }
+                                        },
+                      "images360":  [
+
+                                    ],
+                      "is_kgt":  false,
+                      "color_image":  [
+                                          "https://ir.ozone.ru/s3/multimedia-1-x/20762168793.jpg"
+                                      ],
+                      "primary_image":  [
+                                            "https://ir.ozone.ru/s3/multimedia-1-s/20762167600.jpg"
+                                        ],
+                      "statuses":  {
+                                       "status":  "price_sent",
+                                       "status_failed":  "",
+                                       "moderate_status":  "approved",
+                                       "validation_status":  "success",
+                                       "status_name":  "ÐÐ¾ÑÐ¾Ð² Ðº Ð¿ÑÐ¾Ð´Ð°Ð¶Ðµ",
+                                       "status_description":  "ÐÐµÑ Ð½Ð° ÑÐºÐ»Ð°Ð´Ðµ",
+                                       "is_created":  true,
+                                       "status_tooltip":  "ÐÐ¾Ð¶Ð½Ð¾ ÑÐ¾Ð·Ð´Ð°ÑÑ Ð½Ð¾Ð²ÑÑ Ð¿Ð¾ÑÑÐ°Ð²ÐºÑ Ð¸Ð»Ð¸ ÑÐºÐ°Ð·Ð°ÑÑ ÐºÐ¾Ð»Ð¸ÑÐµÑÑÐ²Ð¾ Ð½Ð° ÑÐ²Ð¾ÐµÐ¼ ÑÐºÐ»Ð°Ð´Ðµ",
+                                       "status_updated_at":  "2026-11-24T17:25:14.191689Z"
+                                   },
+                      "is_super":  false,
+                      "is_seasonal":  false,
+                      "promotions":  [
+                                         {
+                                             "is_enabled":  false,
+                                             "type":  "REVIEWS_PROMO"
+                                         }
+                                     ],
+                      "sku":  6102065840,
+                      "availabilities":  [
+                                             {
+                                                 "availability":  "AVAILABLE",
+                                                 "reasons":  [
+
+                                                             ],
+                                                 "sku":  6102065840,
+                                                 "source":  "sds"
+                                             }
+                                         ],
+                      "declared_price":  {
+                                             "amount":  "0",
+                                             "currency":  "RUB"
+                                         }
+                  }
+              ]
+}

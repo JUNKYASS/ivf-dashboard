@@ -1,0 +1,1507 @@
+{
+    "result":  {
+                   "reports":  [
+                                   {
+                                       "code":  "REPORT_mutual_settlement_6040408_1798207107_01a2ad7e-f063-7270-ac7c-67f6f7e399ec",
+                                       "status":  "processing",
+                                       "error":  "",
+                                       "file":  "",
+                                       "report_type":  "mutual_settlement",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-25T13:58:27.188227Z",
+                                       "expires_at":  "2026-12-28T13:58:27.188227Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797030420_01a2675c-20f2-7966-bd7c-33b39f659a50",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797030420_01a2675c-20f2-7966-bd7c-33b39f659a50.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261211%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261211T230741Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=d2ae9b4e8ac8ed456555120b201a8242481046662d4e8947b73a2c7d4238c269",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-11T23:07:00.723669Z",
+                                       "expires_at":  "2026-12-12T23:07:00.723669Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797117465_01a26c8c-52fc-7e6b-bb35-866048ea565a",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797117465_01a26c8c-52fc-7e6b-bb35-866048ea565a.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T231806Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=600a4581f55833ace429853edbf39cf401ff830153494c4cd5e69bc7de1b492c",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T23:17:45.341419Z",
+                                       "expires_at":  "2026-12-13T23:17:45.341419Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797204429_01a271bb-4aed-7382-8c83-0d57984d379d",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797204429_01a271bb-4aed-7382-8c83-0d57984d379d.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261213%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261213T232807Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=2e960fab3a6018fc0038104b9ccec9dd420867d0db14189b5d2399c53464c54b",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-13T23:27:09.550865Z",
+                                       "expires_at":  "2026-12-14T23:27:09.550865Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797291680_01a276ee-a45e-74bb-abd1-3974b4bd3955",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797291680_01a276ee-a45e-74bb-abd1-3974b4bd3955.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261214%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261214T234202Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=3b4fdfd459f9220267ffbb8efd500aa74355ea2accacf49a39b34d490a24528a",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-14T23:41:20.862600Z",
+                                       "expires_at":  "2026-12-15T23:41:20.862600Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797422220_01a27eb6-867d-755d-bc28-78d8b2237d37",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797422220_01a27eb6-867d-755d-bc28-78d8b2237d37.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T115739Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=0bdfc726ee8cce2d7041270f62b9bfc994dce0d8f5ddd4f7b758af42e87157c2",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T11:57:00.925887Z",
+                                       "expires_at":  "2026-12-17T11:57:00.925887Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797335290_01a27988-1447-7d22-862b-fa47d6de9ef0",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797335290_01a27988-1447-7d22-862b-fa47d6de9ef0.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T114905Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=d5d35dfa334ec17dab8085c006ba930b6ce7c316deeac3fbf0bd2e224728eb74",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T11:48:10.953724Z",
+                                       "expires_at":  "2026-12-16T11:48:10.953724Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797378722_01a27c1e-cc8f-75f0-80af-6d1d0e7f7049",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797378722_01a27c1e-cc8f-75f0-80af-6d1d0e7f7049.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T235302Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=c40738d59f8e428d7c4f404c17fea66475a03e966c0b848be4da55d96c139dbe",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T23:52:02.960909Z",
+                                       "expires_at":  "2026-12-16T23:52:02.960909Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797465714_01a2814e-2db3-782f-b44c-1793a8455607",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797465714_01a2814e-2db3-782f-b44c-1793a8455607.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261217%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261217T000246Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=f24c840d2cdf1d17a8754230ebee090dbd82fa1732b27ee5efb59218897c19fc",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-17T00:01:54.100277Z",
+                                       "expires_at":  "2026-12-18T00:01:54.100277Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797552733_01a2867d-fc63-7856-8d87-cfb4e1792f28",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797552733_01a2867d-fc63-7856-8d87-cfb4e1792f28.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261218%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261218T001247Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=22d4d985cccf95f87d527a91252b6900b31eedca036db508e5389919b2171641",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-18T00:12:13.283960Z",
+                                       "expires_at":  "2026-12-19T00:12:13.283960Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797639675_01a28bac-9f69-70bd-b3e6-1345acaad54f",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797639675_01a28bac-9f69-70bd-b3e6-1345acaad54f.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261219%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261219T002205Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=b30d923f63ec6f913b1be27096e845c556a72ca3eeb46a6a140fc99510c8c709",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-19T00:21:15.753791Z",
+                                       "expires_at":  "2026-12-20T00:21:15.753791Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797726696_01a290dc-73aa-7f40-9e02-f43707f2aa55",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797726696_01a290dc-73aa-7f40-9e02-f43707f2aa55.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261220%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261220T003236Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=1cabd12a5f3b3129149d55354b2261d645f7a0a28f649ce7345f94aff0bb473b",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-20T00:31:36.363556Z",
+                                       "expires_at":  "2026-12-21T00:31:36.363556Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797813671_01a2960b-972c-73d1-b030-5ef233ae4189",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797813671_01a2960b-972c-73d1-b030-5ef233ae4189.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261221%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261221T004533Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=be33ed236e4b56910ea3737fb243505f948fcb65794755494b32c858adc1e434",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-21T00:41:11.724731Z",
+                                       "expires_at":  "2026-12-22T00:41:11.724731Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797900993_01a29b40-01f6-7a0d-ad51-3d093a24041c",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797900993_01a29b40-01f6-7a0d-ad51-3d093a24041c.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261222%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261222T005653Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=4e042859b15bf61c72a2206bee2bb4d4d2196ba069f4c75b80d70b210755700f",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-22T00:56:33.015571Z",
+                                       "expires_at":  "2026-12-23T00:56:33.015571Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797987966_01a2a06f-1f51-79ce-bef5-12b4e4f69291",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797987966_01a2a06f-1f51-79ce-bef5-12b4e4f69291.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261223%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261223T010709Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=49915833f135fcd9cdb2225901b89d582769a61aac629507876f8420ff3e6b31",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-23T01:06:06.801921Z",
+                                       "expires_at":  "2026-12-24T01:06:06.801921Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797509205_01a283e5-cfb8-7622-adb5-b8555924351c",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797509205_01a283e5-cfb8-7622-adb5-b8555924351c.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261217%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261217T120741Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=9f2a978967e047094ce6b075feebcae1da40d6d09d96614cb2b7b8d5bd789542",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-17T12:06:45.945764Z",
+                                       "expires_at":  "2026-12-18T12:06:45.945764Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797596229_01a28915-b087-70a0-9944-bbfb7bd904d5",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797596229_01a28915-b087-70a0-9944-bbfb7bd904d5.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261218%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261218T121800Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=2941bd11eb8fc6ccf50b652cf44a22f33ba7dc9f22bb30f129247b45ca6836cd",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-18T12:17:09.768602Z",
+                                       "expires_at":  "2026-12-19T12:17:09.768602Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1798194535_01a2acbf-1bd6-7210-b422-90de85d95055",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1798194535_01a2acbf-1bd6-7210-b422-90de85d95055.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261225%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261225T102946Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=3b8e5cf47eb3150eaed440f4f03d52e75b0128de280e15d9df9b35786fc9b11a",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-25T10:28:55.382951Z",
+                                       "expires_at":  "2026-12-26T10:28:55.382951Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1798108092_01a2a798-173b-78fe-82fd-793c9906c958",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1798108092_01a2a798-173b-78fe-82fd-793c9906c958.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261224%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261224T102913Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=7eddcd422a2d99b1de6b56e2af8536b7fc2ee62a1dc6ff16d9edb29a071a3f0c",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-24T10:28:12.221494Z",
+                                       "expires_at":  "2026-12-25T10:28:12.221494Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1798031472_01a2a306-f87e-7768-8a0b-eb76598b80ae",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1798031472_01a2a306-f87e-7768-8a0b-eb76598b80ae.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261223%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261223T131123Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=eabdf4ddb4614031cb3490e1d8982cb2f87c32cff739e538354951bf0df8421f",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-23T13:11:12.767160Z",
+                                       "expires_at":  "2026-12-24T13:11:12.767160Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1796986909_01a264c4-322d-7494-8408-25f0351774cb",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1796986909_01a264c4-322d-7494-8408-25f0351774cb.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261211%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261211T110217Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=82648603f7eaa0f85932882237c5b728fa9ef83e92229e76a5a95ba6c48e27bd",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-11T11:01:49.230170Z",
+                                       "expires_at":  "2026-12-12T11:01:49.230170Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797073904_01a269f3-a30a-7bd6-86af-738a5bf23bb5",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797073904_01a269f3-a30a-7bd6-86af-738a5bf23bb5.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T111231Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=c06d298bdc09390dc4124f13ad09dfeaae5e3ccdc31cbb5b0ddeab3fe398ce1f",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T11:11:44.395558Z",
+                                       "expires_at":  "2026-12-13T11:11:44.395558Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797160941_01a26f23-b66c-71fe-9dc4-b153ceaa919a",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797160941_01a26f23-b66c-71fe-9dc4-b153ceaa919a.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261213%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261213T112252Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=38bc6856fc7b3e5f976f4ed2500e15429bb43033ed36e1f743808587502ce4be",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-13T11:22:21.164539Z",
+                                       "expires_at":  "2026-12-14T11:22:21.164539Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797248119_01a27455-f46b-79e5-890e-ded1acc61aec",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797248119_01a27455-f46b-79e5-890e-ded1acc61aec.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261214%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261214T113631Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=d30bb1f8583e039f63cdb449df493e6c5850a3d0450bc6750b95f6276a458dda",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-14T11:35:19.916316Z",
+                                       "expires_at":  "2026-12-15T11:35:19.916316Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797944486_01a29dd7-aae4-7d2e-b12c-394fa86c161e",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797944486_01a29dd7-aae4-7d2e-b12c-394fa86c161e.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261222%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261222T130206Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=2dc115dbb437021025d371dbca47e0d12186075493e9317c96d671cb0ec7cc0b",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-22T13:01:26.629596Z",
+                                       "expires_at":  "2026-12-23T13:01:26.629596Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797683209_01a28e44-e6ef-74d1-b1ce-606253c81ab3",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797683209_01a28e44-e6ef-74d1-b1ce-606253c81ab3.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261219%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261219T122738Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=defd879838fc27ddcbe6ac43eb21a402870ed5e299d8cd686cef6b0f39384e39",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-19T12:26:49.967616Z",
+                                       "expires_at":  "2026-12-20T12:26:49.967616Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797770227_01a29374-af35-73f8-8dbd-5d6efd3a3ecd",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797770227_01a29374-af35-73f8-8dbd-5d6efd3a3ecd.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261220%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261220T123918Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=7ab1899a8fdb1086ed3e67185425783b184a5239246982fe9c3a43826d5e9e13",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-20T12:37:07.509952Z",
+                                       "expires_at":  "2026-12-21T12:37:07.509952Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1797857588_01a298a9-b5ad-7dc6-a45d-6790962a52cc",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1797857588_01a298a9-b5ad-7dc6-a45d-6790962a52cc.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261221%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261221T125416Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=8fa01d907f5da80fff5e6f1e4208a351da6d34439a55f3f9c75a7e57ede36403",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-21T12:53:08.654548Z",
+                                       "expires_at":  "2026-12-22T12:53:08.654548Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1798063533_01a2a4f0-2c3e-7a4a-9655-426d784217d6",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1798063533_01a2a4f0-2c3e-7a4a-9655-426d784217d6.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261223%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261223T220549Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=94279f9f57a0f955758d6097d8486b5d7e62d23698d86dfeb2b0a25cd758e222",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-23T22:05:33.119358Z",
+                                       "expires_at":  "2026-12-24T22:05:33.119358Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_discounted_6040408_1798149878_01a2aa15-b21e-7e85-9be8-c20c915b429c",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_discounted/REPORT_seller_discounted_6040408_1798149878_01a2aa15-b21e-7e85-9be8-c20c915b429c.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261224%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261224T220523Z\u0026X-Amz-Expires=86400\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=22c0a0a96aa6d2938eec96d30561abc5a921590e5f565e21594803dbe396c7fa",
+                                       "report_type":  "seller_discounted",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-24T22:04:38.304157Z",
+                                       "expires_at":  "2026-12-25T22:04:38.304157Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1797390759_01a27cd6-773c-736c-8f04-a8dd8f1015d2",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1797390759_01a27cd6-773c-736c-8f04-a8dd8f1015d2.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T031253Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=5b250e713e96c36dbb011bf3ef17db795b6ca1af937debd4037f4a0c0ba198af",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T03:12:39.740989Z",
+                                       "expires_at":  "2026-12-16T06:12:39.740989Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1797909237_01a29bbd-cd68-7a79-beae-16dbc67b5b04",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1797909237_01a29bbd-cd68-7a79-beae-16dbc67b5b04.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261222%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261222T031412Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=ae56c785e1fe3fa52a1a11893ae7083f6ef89959b72f67d62c80d978f394dfbf",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-22T03:13:57.097221Z",
+                                       "expires_at":  "2026-12-22T06:13:57.097221Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1798081853_01a2a607-b9fd-7805-8115-5b458fb37cc6",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1798081853_01a2a607-b9fd-7805-8115-5b458fb37cc6.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261224%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261224T031115Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=b79274ac14e5a5e24d0175fd0853981e2e5839a9f54776375aef1597da901042",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-24T03:10:53.950546Z",
+                                       "expires_at":  "2026-12-24T06:10:53.950546Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1798173516_01a2ab7e-641d-7a52-aa9f-f30a451f689e",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1798173516_01a2ab7e-641d-7a52-aa9f-f30a451f689e.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261225%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261225T043850Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=033cdaf1ece9916cef58fcfefbb702c8d378c77778d7e8caa009c3aac045799f",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-25T04:38:36.830402Z",
+                                       "expires_at":  "2026-12-25T07:38:36.830402Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1797131775_01a26d66-af37-7050-a996-ee4fc7703f2e",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1797131775_01a26d66-af37-7050-a996-ee4fc7703f2e.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261213%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261213T031622Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=98eec0e4c5b6548fe907a209e8d7bbe43fa048cd2ceb41815472c78f056956e7",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-13T03:16:15.799930Z",
+                                       "expires_at":  "2026-12-13T06:16:15.799930Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1797218050_01a2728b-214d-708d-a6f5-ff747a0498b6",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1797218050_01a2728b-214d-708d-a6f5-ff747a0498b6.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261214%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261214T031418Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=0088e50e10bcc2fb596d3af8cc53ac07ced79f3206fa70f3b16e8fe4a44b5dfc",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-14T03:14:10.381670Z",
+                                       "expires_at":  "2026-12-14T06:14:10.381670Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1797304563_01a277b3-37c2-78e7-b4a1-2276d3042c71",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1797304563_01a277b3-37c2-78e7-b4a1-2276d3042c71.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T031615Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=3ed58d5f77fd6cf1cc78a4581f322c2a640cb20a99e21053d577e928bdcc4929",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T03:16:03.651680Z",
+                                       "expires_at":  "2026-12-15T06:16:03.651680Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1797477654_01a28204-60eb-7514-b739-6de008d2667f",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1797477654_01a28204-60eb-7514-b739-6de008d2667f.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261217%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261217T032127Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=9cff6f2b4d87b7ab3d98887d478347502e9a4cf7aced65ac65a45a02941a84e5",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-17T03:20:54.763775Z",
+                                       "expires_at":  "2026-12-17T06:20:54.763775Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1797822703_01a29695-6913-7b75-8bef-da6eff986a0a",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1797822703_01a29695-6913-7b75-8bef-da6eff986a0a.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261221%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261221T031303Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=6b9444952fc61835140d251174bdba0a27197d24d37cd7f4a1719360a15f8fa9",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-21T03:11:43.892447Z",
+                                       "expires_at":  "2026-12-21T06:11:43.892447Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1797563401_01a28720-c33f-7d47-92ba-2e8b2cf61d62",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1797563401_01a28720-c33f-7d47-92ba-2e8b2cf61d62.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261218%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261218T031021Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=1462c6a6b326d6aed013f86b76e1cc7444d800214c413d301b1e36f4773f6489",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-18T03:10:01.024531Z",
+                                       "expires_at":  "2026-12-18T06:10:01.024531Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1797649963_01a28c49-981d-78cb-853e-00a5f73430b5",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1797649963_01a28c49-981d-78cb-853e-00a5f73430b5.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261219%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261219T031433Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=f590d1ec6d019257ed1e635f968778cac8448918740641c1ee7500d0cd1fc46b",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-19T03:12:43.037843Z",
+                                       "expires_at":  "2026-12-19T06:12:43.037843Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1797736261_01a2916e-6696-7bd6-aaa5-8d4ffd1ee1e4",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1797736261_01a2916e-6696-7bd6-aaa5-8d4ffd1ee1e4.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261220%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261220T031314Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=755c7f1928d4ead3d7bd032a8cf59c584908d5b500996aea16afd8b2afaf0fe1",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-20T03:11:01.270795Z",
+                                       "expires_at":  "2026-12-20T06:11:01.270795Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1797995430_01a2a0e1-009b-74e3-a21a-3241ee05d5d8",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1797995430_01a2a0e1-009b-74e3-a21a-3241ee05d5d8.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261223%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261223T031040Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=4f9ce367ec849f6b9b5a1f206d3a419f113fa2d2e6854e1a5caf087f2b778c15",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-23T03:10:30.043760Z",
+                                       "expires_at":  "2026-12-23T06:10:30.043760Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1796958843_01a26317-f192-78a3-9ad7-fe61c4695f19",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1796958843_01a26317-f192-78a3-9ad7-fe61c4695f19.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261211%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261211T031421Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=ff782f7e15e8ba1f6b3d9def60275a009b7cf26afa8f5a07b9741bc04fea19bf",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-11T03:14:03.283572Z",
+                                       "expires_at":  "2026-12-11T06:14:03.283572Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_placement_by_products_6040408_1797045394_01a26840-9b15-7630-94b4-277a6766e423",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/seller-report-service-files/seller_placement_by_products/REPORT_seller_placement_by_products_6040408_1797045394_01a26840-9b15-7630-94b4-277a6766e423.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=4EGU955Y-seller-report-service-OGSI%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T031648Z\u0026X-Amz-Expires=10800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=c63e479f7ea1f2be83d0769022f7be3c243b0f065f165e1d1be89196050aeb3a",
+                                       "report_type":  "seller_placement_by_products",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T03:16:34.197964Z",
+                                       "expires_at":  "2026-12-12T06:16:34.197964Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797116603_01a26c7f-2df9-7181-bd1a-f5b5578dd2e9",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-5/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797116603.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T230335Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=82b60a8f941562d353ede248095b1fce1be751319d1e712e3928d87751de2302",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T23:03:23.897644Z",
+                                       "expires_at":  "2026-12-19T23:03:23.897644Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1796944314_01a2623a-4049-7aa1-a675-f9330ce2024a",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-8/seller_postings_v2/seller_postings_v2-seller-6040408-time-1796944314.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261210%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261210T231211Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=8bb0663433fa6b42eba29e2653a303ee762053958631db31d344b7cdfd87dadb",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-10T23:11:54.442082Z",
+                                       "expires_at":  "2026-12-17T23:11:54.442082Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1796968042_01a263a4-505a-7403-8a8e-86475a08f2ee",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-1/seller_postings_v2/seller_postings_v2-seller-6040408-time-1796968042.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261211%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261211T054751Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=e661f7b814ed8d1110afb6c0fe8873b1ee80dca04ade2e561f2194579d4e0c5f",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-11T05:47:22.586349Z",
+                                       "expires_at":  "2026-12-18T05:47:22.586349Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797030316_01a2675a-894a-7e88-8735-15f76e582c05",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-10/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797030317.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261211%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261211T230518Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=5171b85edfe01d681d600d8abc79262d566a5b91c20b0575705709e35e4e7243",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-11T23:05:16.363105Z",
+                                       "expires_at":  "2026-12-18T23:05:16.363105Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797030813_01a26762-1e46-7d99-91c1-d1701d726d2c",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-9/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797030813.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261211%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261211T231338Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=341ebad0b4ed278be73d36305d243939e342abb0ebcd2dbdb6a26dcc2695e5ef",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-11T23:13:33.254647Z",
+                                       "expires_at":  "2026-12-18T23:13:33.254647Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797118820_01a26ca0-febf-7111-b611-52edbfd6842f",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-9/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797118820.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T234039Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=f45ad8dd9042869af9878b0f8a52a4add8b6bcd8afa8f5b42764f7fd60e81b66",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T23:40:20.031682Z",
+                                       "expires_at":  "2026-12-19T23:40:20.031682Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797118840_01a26ca1-4e76-7370-bbe7-a6448c33afdc",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-8/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797118840.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T234041Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=aa7a8986989faf4eabbc1d23c2faa7468dbff9d740334a6cc568edde166dd238",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T23:40:40.438813Z",
+                                       "expires_at":  "2026-12-19T23:40:40.438813Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797118845_01a26ca1-6389-7683-ae94-f47d1026f4ac",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-5/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797118846.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T234114Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=0b8b3b2a218446b82bb051d12c32127fba01a5acaaca9c5ca9f3dfd1d17375ca",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T23:40:45.834202Z",
+                                       "expires_at":  "2026-12-19T23:40:45.834202Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797035812_01a267ae-6548-722c-a68e-80bc35109cea",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-1/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797035812.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T003703Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=d5bab05029ca269862fbc9dd13b650714e8f5dc0103d1994553c29bb070dc8af",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T00:36:52.168819Z",
+                                       "expires_at":  "2026-12-19T00:36:52.168819Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797036273_01a267b5-6e5f-761b-8f3b-5f422f7c7001",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-9/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797036273.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T004443Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=ba575e4287d0bd226afe764494d8f7635e65efe861c389e00e078b22abe98b2b",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T00:44:33.248074Z",
+                                       "expires_at":  "2026-12-19T00:44:33.248074Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797054648_01a268cd-d1c4-78a5-923a-fa2e114e5bae",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-1/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797054648.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T055106Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=21dcc2c21ad2519bdb0ee1f7368355422f88d74ec8cff4d22dd62b713265280f",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T05:50:48.773962Z",
+                                       "expires_at":  "2026-12-19T05:50:48.773962Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1796945932_01a26252-f1a1-77ff-9641-fff77b35467f",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-4/seller_postings_v2/seller_postings_v2-seller-6040408-time-1796945932.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261210%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261210T233856Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=7dac998616877520129f9acb18eba37bd959e20037f1eba8c116a5b3146ede7f",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-10T23:38:52.706035Z",
+                                       "expires_at":  "2026-12-17T23:38:52.706035Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797107538_01a26bf4-dad4-7829-993b-930f02882224",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-2/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797107539.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T203221Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=e53ca54a49aea5a5281713785cfdb5c5ef234efcf0377db6ec92a0e40be99def",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T20:32:18.646280Z",
+                                       "expires_at":  "2026-12-19T20:32:18.646280Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797036960_01a267bf-e9ca-7006-8517-99a889ee9883",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-10/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797036960.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T005623Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=7661cbdf402f220fa7428d1b2b060c616d645883322d592d4a7b277ae52b7a74",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T00:56:00.202621Z",
+                                       "expires_at":  "2026-12-19T00:56:00.202621Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797055218_01a268d6-838f-7ac6-83d7-c0614f12fd36",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-2/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797055219.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261212%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261212T060047Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=d8a643d4e545aa6ed1dfa4f24b2efe9fda2e98c47e23db318027debfe7588c52",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-12T06:00:18.577365Z",
+                                       "expires_at":  "2026-12-19T06:00:18.577365Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797141165_01a26df5-f53b-7c55-8f6f-26137522191c",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-5/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797141165.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261213%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261213T055319Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=719520f307331b3fc7b80387a1a6d4148d4f5bb1c1fdf1c69f3935d0d710ec12",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-13T05:52:45.372523Z",
+                                       "expires_at":  "2026-12-20T05:52:45.372523Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797141277_01a26df7-ab48-70c5-bb09-50f502933711",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-8/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797141277.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261213%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261213T055501Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=087b8e3160ac548de1e26bffb0cb492284146b768144d1b56c14c1b134cb2c07",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-13T05:54:37.512811Z",
+                                       "expires_at":  "2026-12-20T05:54:37.512811Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797141358_01a26df8-e602-77a9-8ac0-736b807f5855",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-5/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797141358.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261213%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261213T055616Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=4e1f64a6e2be3616d3349ccbd9145475b92cd1f844d2c33062dd523a892ac90d",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-13T05:55:58.082896Z",
+                                       "expires_at":  "2026-12-20T05:55:58.082896Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797207716_01a271ed-71bb-7394-80fe-364d1aa682fb",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-7/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797207716.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261214%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261214T002204Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=bb504fa456091ea83c595a8276de6289e248eceb7a0a12dacb94cd32692769d5",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-14T00:21:56.284697Z",
+                                       "expires_at":  "2026-12-21T00:21:56.284697Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797207794_01a271ee-a4f2-779b-85c3-94431de81135",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-3/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797207795.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261214%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261214T002335Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=b5a894d4118eba74720f1a89f248e5b4f00ed59de4c5ad55ded128875a8d23bb",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-14T00:23:14.932245Z",
+                                       "expires_at":  "2026-12-21T00:23:14.932245Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797207878_01a271ef-eae7-7b90-8a3c-ee076e13329f",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-4/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797207878.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261214%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261214T002441Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=76091b01d0a33ce8d79a36da0f34a0425bc8d72e10250fe15d3ce4088fff6f69",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-14T00:24:38.376092Z",
+                                       "expires_at":  "2026-12-21T00:24:38.376092Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797127579_01a26d26-a929-7660-9d63-3462efc02ff4",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-3/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797127580.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261213%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261213T020629Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=5f7d498f573d85980ad91d115a5a2537abeafc86319f990635e2a2462ef79260",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-13T02:06:19.945868Z",
+                                       "expires_at":  "2026-12-20T02:06:19.945868Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797127619_01a26d27-44c3-7d7b-b0cc-e068c2847764",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-6/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797127620.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261213%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261213T020728Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=d81622c6c7a05c9d91a969d770588bcac3d03f9f8c276d79953ec31859399c59",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-13T02:06:59.780709Z",
+                                       "expires_at":  "2026-12-20T02:06:59.780709Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797127667_01a26d27-fd85-7242-9654-2f277fb710a1",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-8/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797127667.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261213%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261213T020805Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=6a91de99dc45ba8763b7f9da1e8fba70803f1bb2f7efd0a61882f1a863b48f55",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-13T02:07:47.077672Z",
+                                       "expires_at":  "2026-12-20T02:07:47.077672Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797209178_01a27203-c351-784d-8a22-cc3f95213a31",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-4/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797209179.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261214%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261214T004625Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=b8c1741b974ea5569a1205aec97e5fe5aaeeb33c8a2b29911b02329962db3421",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-14T00:46:18.961909Z",
+                                       "expires_at":  "2026-12-21T00:46:18.961909Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797209210_01a27204-4048-7cfa-87f6-767d01bd8712",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-5/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797209211.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261214%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261214T004658Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=47ec2dddacc0205b29795958d2f92783a807477843f4c854e44bbe772c90fc01",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-14T00:46:50.952924Z",
+                                       "expires_at":  "2026-12-21T00:46:50.952924Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797209245_01a27204-c706-7bba-a546-e7eb426bb859",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-9/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797209246.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261214%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261214T004735Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=7752d27224da208fd97bddc318912662bda7a29b20096cf072434ed9dc8b723f",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-14T00:47:25.446799Z",
+                                       "expires_at":  "2026-12-21T00:47:25.446799Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797130023_01a26d4b-f3ea-7ea8-9645-6bf9344bb1bb",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-1/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797130023.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261213%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261213T024708Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=3a11677950e26387d7a14413ea09b30fe1ca0a4f9f94742a782df2fd0e12a0e3",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-13T02:47:03.915614Z",
+                                       "expires_at":  "2026-12-20T02:47:03.915614Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797130077_01a26d4c-c694-729d-865e-ac2c8b800e58",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-5/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797130077.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261213%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261213T024814Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=cf13c45c4e59c9603a8f7f420a58a917bcf449084c0fcb6ce6b24b1a20d8a1fb",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-13T02:47:57.845063Z",
+                                       "expires_at":  "2026-12-20T02:47:57.845063Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797130163_01a26d4e-135e-7850-a73a-75a394cdea68",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-4/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797130163.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261213%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261213T024951Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=04a00bc43041ac5d628916e4e037265d7dd62e9f506ba98948a575396d3e73fc",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-13T02:49:23.039612Z",
+                                       "expires_at":  "2026-12-20T02:49:23.039612Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797376581_01a27bfe-2140-7be7-8ad5-c4ce5baa9840",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-5/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797376581.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T231635Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=0ff8bd7ac94f8a63814a71a78158dccd74e2158ee9e0caa5c48af60f116537c0",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T23:16:21.953701Z",
+                                       "expires_at":  "2026-12-22T23:16:21.953701Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797376614_01a27bfe-a094-7956-97fa-2b7d5f0423bf",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-4/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797376614.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T231710Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=db2bba28ffb83b0e036e51b33be64f55a090659bf06596ff768fcd1835ec9001",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T23:16:54.549541Z",
+                                       "expires_at":  "2026-12-22T23:16:54.549541Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797376640_01a27bff-05e0-78be-8649-78f8a15efe6e",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-8/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797376640.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T231745Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=81fa7ef446d72bbe54d5aa4b5802ba4e220fcc7eda4be6d3f0b16f367f0708dd",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T23:17:20.481600Z",
+                                       "expires_at":  "2026-12-22T23:17:20.481600Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797297736_01a2774b-0958-7876-9e9a-b73914801826",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-8/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797297736.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T012228Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=12b445faed11826e5b3d6416333cd7f52fe11390998c7b316c214d5855833c48",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T01:22:16.025151Z",
+                                       "expires_at":  "2026-12-22T01:22:16.025151Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797376904_01a27c03-0c2d-740c-a3fd-7e418f80337b",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-9/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797376904.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T232205Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=72ec19615248c0d9b362bc13c8b071b58b8884c344df957a697d9221a436e31f",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T23:21:44.238233Z",
+                                       "expires_at":  "2026-12-22T23:21:44.238233Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797297812_01a2774c-3335-74bb-96ee-fd07b6a3b2cc",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-8/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797297812.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T012353Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=c9385c191ac595a2402c5353c65308489851cef2873831635c4d6737a1ae260c",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T01:23:32.278021Z",
+                                       "expires_at":  "2026-12-22T01:23:32.278021Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797297991_01a2774e-eec9-7ce9-b31e-156c32e2806b",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-9/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797297991.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T012651Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=c05c9279851bdc41779b5bd7f44f80f8079a5b9d6932b12314b9afeed6adcdb4",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T01:26:31.370429Z",
+                                       "expires_at":  "2026-12-22T01:26:31.370429Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797376994_01a27c04-6d72-7cb3-94dd-f62103325cf2",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-7/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797376995.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T232316Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=4ece644d1e45dc113b3e2065f3b70ecfaa7174db7a2abd122624caf3fda27a07",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T23:23:14.675648Z",
+                                       "expires_at":  "2026-12-22T23:23:14.675648Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797377017_01a27c04-c651-7016-837f-baef41bc75af",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-10/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797377017.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T232347Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=0398470e54d80843b885884064c9982c334386aa11fae262fd292a7a48bbd636",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T23:23:37.425762Z",
+                                       "expires_at":  "2026-12-22T23:23:37.425762Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797298591_01a27758-18cb-72be-bbe7-06468dc12478",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-10/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797298592.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T013642Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=840282815c16c62f61b1f6a5b7ae59c1edb0448945d434febeff3b067b3269aa",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T01:36:31.947892Z",
+                                       "expires_at":  "2026-12-22T01:36:31.947892Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797298610_01a27758-5fa2-7c38-9879-b8680855abf2",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-3/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797298610.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T013711Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=8ab697f9ea53eb267abace7e40bb9ab01efbb48046f17675c2b3acfa082e4cc4",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T01:36:50.083675Z",
+                                       "expires_at":  "2026-12-22T01:36:50.083675Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797298685_01a27759-854f-7712-9fe2-3ddc8fa0dd00",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-10/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797298685.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261215%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261215T013815Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=ca51bc5af11a940fc795214ff3490ecef3d4085efe8737bbce0ea732a93097f1",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-15T01:38:05.264990Z",
+                                       "expires_at":  "2026-12-22T01:38:05.264990Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797398773_01a27d50-bd47-7066-b90d-6a213059c580",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-2/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797398773.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T052635Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=529eb51b198eead93ed81cad9827f9e27f44a7ac3e3ab76cbd5e41220741ca9b",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T05:26:13.063102Z",
+                                       "expires_at":  "2026-12-23T05:26:13.063102Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797398796_01a27d51-18a2-7af5-9d3f-96124184fb78",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-3/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797398796.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T052640Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=8bbd42506d9a1fed3e51d08762a6a3ebada37cfe3c00bda51c8aaba9c9f392bf",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T05:26:36.451081Z",
+                                       "expires_at":  "2026-12-23T05:26:36.451081Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797398809_01a27d51-4adc-7403-8183-fc0d4696965d",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-8/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797398809.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T052708Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=2dc012eddd423151b00ce3a53046b4db9f10fedea6fd80c29f3cc2b27606125f",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T05:26:49.308481Z",
+                                       "expires_at":  "2026-12-23T05:26:49.308481Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797399335_01a27d59-50a5-7bc0-927d-4d63cf9d97f1",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-10/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797399335.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T053606Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=2b6f3f0f1ad52e906c432198ecc53a79a74a51dc51f124a6c27dec1703fb7766",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T05:35:35.078228Z",
+                                       "expires_at":  "2026-12-23T05:35:35.078228Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797399092_01a27d55-9c9d-7cb2-a3a2-a27d2bb1f505",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-2/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797399092.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T053141Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=af2c5eafcc484c8bd5855cd1dc9bff83472873dde40e07d0a5257fe3362541da",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T05:31:32.383228Z",
+                                       "expires_at":  "2026-12-23T05:31:32.383228Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797399108_01a27d55-da46-7630-b56f-4b7891bec61d",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-4/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797399108.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T053213Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=062ee076e9ab3fc15de004c8e34e28b6b97f9613565d05c9f67c3c9cd41ebd82",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T05:31:48.166689Z",
+                                       "expires_at":  "2026-12-23T05:31:48.166689Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797387673_01a27ca7-6019-7b40-891e-f050b9ef4ccb",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-1/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797387673.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T022127Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=32f5869de5c84fe2f4e4e954c7cc79e7fb23a48a3f2448df30374b162d2c82b0",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T02:21:13.627643Z",
+                                       "expires_at":  "2026-12-23T02:21:13.627643Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797387820_01a27ca9-9be5-7d4c-9820-514411b0d07b",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-8/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797387820.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T022409Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=df184e254e847c0904cd9acb24a4b8eef7339af9be5147d3c997f8e0d7bccb8f",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T02:23:40.006087Z",
+                                       "expires_at":  "2026-12-23T02:23:40.006087Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797387860_01a27caa-3a37-715f-843c-baa8a36716e5",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-9/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797387860.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T022441Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=66ffca93a1559116f606e94612932e6ba7e3cc6da2a5c12719070ca3e5b03899",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T02:24:20.535832Z",
+                                       "expires_at":  "2026-12-23T02:24:20.535832Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797388007_01a27cac-79d3-7692-9350-054f009ff429",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-1/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797388008.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T022649Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=93b0d628c30543e080f942984ba3478280a6666545519729ee02b236369f587a",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T02:26:47.892121Z",
+                                       "expires_at":  "2026-12-23T02:26:47.892121Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797388041_01a27cac-fbed-7938-95c2-455c3bf797d8",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-4/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797388041.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T022722Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=dada2e47e43285a3214782e8b38c69124a2178b82113e2bc5ddddc40cd7c34db",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T02:27:21.198397Z",
+                                       "expires_at":  "2026-12-23T02:27:21.198397Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797388075_01a27cad-82e7-7936-882f-21a37f1fba25",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-5/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797388075.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261216%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261216T022824Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=1ec96ab627e657de9ec4c6b2aec803e34c734a357a70f7c6ec0beb85a22b192d",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-16T02:27:55.753116Z",
+                                       "expires_at":  "2026-12-23T02:27:55.753116Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "code":  "REPORT_seller_postings_6040408_1797466279_01a28156-ce84-75fa-b52b-ea4a8cbf25ba",
+                                       "status":  "success",
+                                       "error":  "",
+                                       "file":  "https://ir.ozone.ru/s3/ord-report-service-2/seller_postings_v2/seller_postings_v2-seller-6040408-time-1797466280.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=57ZFADTV8-17683-3UD0%2F20261217%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261217T001124Z\u0026X-Amz-Expires=604800\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=74ac3a34556da01c5c434bb68831c913cd6b8a66de89a43bdca88c3df4f81e8e",
+                                       "report_type":  "seller_postings",
+                                       "params":  {
+
+                                                  },
+                                       "created_at":  "2026-12-17T00:11:19.556770Z",
+                                       "expires_at":  "2026-12-24T00:11:19.556770Z",
+                                       "additional_data":  [
+
+                                                           ]
+                                   }
+                               ],
+                   "total":  691
+               }
+}

@@ -20,15 +20,30 @@ import type {
   StockSyncOverview,
   StockSyncSettingsView,
   StockChannelId,
+  PricesFamilyInputs,
+  PricesMarketplace,
+  PricesSnapshot,
+  PricesTaxProfile,
 } from '../types';
 
-async function request<T>(url: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(url, options);
-  if (!response.ok) {
-    const body = await response.json().catch(() => ({}));
-    throw new Error((body as { error?: string }).error ?? `HTTP ${response.status}`);
+async function request<T>(url: string, options?: RequestInit, timeoutMs?: number): Promise<T> {
+  const controller = timeoutMs ? new AbortController() : null;
+  const timer = timeoutMs ? window.setTimeout(() => controller?.abort(), timeoutMs) : null;
+  try {
+    const response = await fetch(url, { ...options, signal: controller?.signal ?? options?.signal });
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      throw new Error((body as { error?: string }).error ?? `HTTP ${response.status}`);
+    }
+    return response.json() as Promise<T>;
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      throw new Error('Превышено время ожидания анализа');
+    }
+    throw error;
+  } finally {
+    if (timer != null) window.clearTimeout(timer);
   }
-  return response.json() as Promise<T>;
 }
 
 export const api = {
@@ -200,6 +215,52 @@ export const api = {
       window.clearTimeout(timer);
     }
   },
+
+  getPrices: (storeId: StoreId, marketplace: PricesMarketplace) =>
+    request<PricesSnapshot>(`/api/prices/${storeId}/${marketplace}`),
+
+  patchPricesFamily: (
+    storeId: StoreId,
+    marketplace: PricesMarketplace,
+    familyKey: string,
+    patch: Partial<PricesFamilyInputs>,
+  ) =>
+    request<PricesSnapshot>(`/api/prices/${storeId}/${marketplace}/families/${encodeURIComponent(familyKey)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    }),
+
+  patchPricesTax: (storeId: StoreId, marketplace: PricesMarketplace, patch: Partial<PricesTaxProfile>) =>
+    request<PricesSnapshot>(`/api/prices/${storeId}/${marketplace}/tax`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    }),
+
+  addPricesFamily: (storeId: StoreId, marketplace: PricesMarketplace, familyKey: string) =>
+    request<PricesSnapshot>(`/api/prices/${storeId}/${marketplace}/families`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ familyKey }),
+    }),
+
+  analyzePricesPeriod: (
+    storeId: StoreId,
+    marketplace: PricesMarketplace,
+    from: string,
+    to: string,
+    familyKey?: string,
+  ) =>
+    request<PricesSnapshot>(
+      `/api/prices/${storeId}/${marketplace}/analyze`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(familyKey ? { from, to, familyKey } : { from, to }),
+      },
+      120_000,
+    ),
 };
 
 export const stockSyncApi = {
