@@ -1,9 +1,13 @@
-import fs from 'fs';
 import {
   GALTEX_MATERIALS,
   MATERIAL_KEY_TO_THRESHOLD_KEY,
 } from '../constants';
 import { getStoreDefinition, type StoreId } from '../stores/registry';
+import {
+  sharedMappingExists,
+  sharedMappingPath,
+  withStoreMarketplaceArticlesOnStockRows,
+} from '../stores/sharedMapping';
 import { storePaths } from '../stores/storePaths';
 import { StockRow, SupplierResult } from '../types';
 import { getOutputStatus, readSettings, readStoreSettings } from './configService';
@@ -36,8 +40,11 @@ function aggregateSupplierStatus(slots: { status: string }[]): SupplierResult {
 
 export async function runGeneration(files: UploadedFiles, storeId: StoreId) {
   const paths = storePaths(storeId);
-  if (!fs.existsSync(paths.mapping)) {
-    throw new Error(`Mapping-файл не загружен для кабинета ${getStoreDefinition(storeId).shortLabel}`);
+  const mappingPath = sharedMappingPath();
+  if (!sharedMappingExists()) {
+    throw new Error(
+      `Mapping-файл не загружен (загрузите в настройках IVF, для ТК используется тот же файл)`,
+    );
   }
 
   const globalSettings = readSettings();
@@ -61,7 +68,7 @@ export async function runGeneration(files: UploadedFiles, storeId: StoreId) {
       const thresholdConfig = storeSettings.thresholds[thresholdKey];
       const data = parseGaltexStocks(
         uploaded.buffer,
-        paths.mapping,
+        mappingPath,
         material.sheetName,
         thresholdConfig,
       );
@@ -107,7 +114,7 @@ export async function runGeneration(files: UploadedFiles, storeId: StoreId) {
       try {
         const data = await parseTexdesignStocks(
           texdesignUrl,
-          paths.mapping,
+          mappingPath,
           storeSettings.thresholds.td,
         );
         allStockRows.push(...data);
@@ -138,7 +145,7 @@ export async function runGeneration(files: UploadedFiles, storeId: StoreId) {
     try {
       const data = supplier.parse(
         uploaded.buffer,
-        paths.mapping,
+        mappingPath,
         storeSettings.thresholds[supplier.thresholdKey],
       );
       allStockRows.push(...data);
@@ -155,8 +162,9 @@ export async function runGeneration(files: UploadedFiles, storeId: StoreId) {
 
   if (hasAnySuccess && allStockRows.length > 0) {
     const storeDef = getStoreDefinition(storeId);
-    const ozonRows = toOzonRows(allStockRows, storeDef.ozonStockWarehouseId);
-    const wbRows = toWbRows(allStockRows);
+    const stockRowsForStore = withStoreMarketplaceArticlesOnStockRows(allStockRows, storeId);
+    const ozonRows = toOzonRows(stockRowsForStore, storeDef.ozonStockWarehouseId);
+    const wbRows = toWbRows(stockRowsForStore);
     writeOutputFiles(ozonRows, wbRows, paths.ozonOutput, paths.wbOutput);
   }
 

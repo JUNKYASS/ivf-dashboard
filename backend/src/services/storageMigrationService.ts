@@ -1,8 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import * as XLSX from 'xlsx';
-import { MAPPING_SHEETS } from '../constants';
 import { STORES, type StoreId } from '../stores/registry';
+import { removeRedundantTkMappingFile } from '../stores/sharedMapping';
 import { storePaths } from '../stores/storePaths';
 import { CONFIG_PATH, LEGACY_MAPPING_PATH, OUTPUT_DIR, STORAGE_DIR } from '../types';
 import type { AppConfig, MappingFileInfo } from '../types';
@@ -106,35 +105,12 @@ export function migrateLegacyStorageLayout(): void {
     fs.mkdirSync(storePaths(store.id).outputDir, { recursive: true });
   }
 
-  seedTkMappingFromIvf();
+  removeRedundantTkMappingFile();
 }
 
+/** @deprecated отдельный TK mapping больше не создаётся */
 export function seedTkMappingFromIvf(): void {
-  const ivfMapping = storePaths('ivf').mapping;
-  const tkMapping = storePaths('tk').mapping;
-  if (!fs.existsSync(ivfMapping) || fs.existsSync(tkMapping)) return;
-
-  const workbook = XLSX.readFile(ivfMapping);
-  for (const sheetDef of MAPPING_SHEETS) {
-    const sheet = workbook.Sheets[sheetDef.name];
-    if (!sheet) continue;
-
-    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 }) as unknown[][];
-    for (const row of rows) {
-      const cell = row[0];
-      if (cell === null || cell === undefined) continue;
-      const raw = String(cell).trim();
-      if (!raw) continue;
-      if (raw.startsWith('2')) continue;
-      row[0] = `2${raw}`;
-    }
-
-    const nextSheet = XLSX.utils.aoa_to_sheet(rows);
-    workbook.Sheets[sheetDef.name] = nextSheet;
-  }
-
-  fs.mkdirSync(path.dirname(tkMapping), { recursive: true });
-  XLSX.writeFile(workbook, tkMapping);
+  removeRedundantTkMappingFile();
 }
 
 export type SettingsFileV2 = {
@@ -179,13 +155,7 @@ export function migrateSettingsV1ToV2(legacy: AppConfig): SettingsFileV2 {
       },
       tk: {
         ...defaultSlice,
-        mappingFile: fs.existsSync(storePaths('tk').mapping)
-          ? {
-              storedFileName: 'mapping.xlsx',
-              originalFileName: 'mapping.xlsx (из IVF + префикс 2)',
-              uploadedAt: new Date().toISOString(),
-            }
-          : null,
+        mappingFile: null,
       },
     },
   };

@@ -3,7 +3,7 @@ import fs from 'fs';
 import multer from 'multer';
 import path from 'path';
 import { isStoreId } from '../stores/registry';
-import { storePaths } from '../stores/storePaths';
+import { sharedMappingPath, removeRedundantTkMappingFile } from '../stores/sharedMapping';
 import {
   getPublicAppConfig,
   readSettings,
@@ -30,7 +30,7 @@ router.get('/config/stores/:storeId/mapping', (req, res) => {
     return;
   }
 
-  const mappingPath = storePaths(storeId).mapping;
+  const mappingPath = sharedMappingPath();
   if (!fs.existsSync(mappingPath)) {
     res.status(404).json({ error: 'Файл не найден' });
     return;
@@ -38,7 +38,7 @@ router.get('/config/stores/:storeId/mapping', (req, res) => {
 
   const settings = readSettings();
   const originalFileName =
-    settings.stores[storeId].mappingFile?.originalFileName ?? 'mapping.xlsx';
+    settings.stores.ivf.mappingFile?.originalFileName ?? 'mapping.xlsx';
   res.download(mappingPath, originalFileName);
 });
 
@@ -48,15 +48,22 @@ router.post('/config/stores/:storeId/mapping', upload.single('file'), (req, res)
     res.status(400).json({ error: 'Неизвестный кабинет' });
     return;
   }
+  if (storeId === 'tk') {
+    res.status(400).json({
+      error: 'Для ТК отдельный mapping не используется — загрузите файл в кабинете IVF',
+    });
+    return;
+  }
   if (!req.file) {
     res.status(400).json({ error: 'Файл не передан' });
     return;
   }
 
-  const mappingPath = storePaths(storeId).mapping;
+  const mappingPath = sharedMappingPath();
   fs.mkdirSync(path.dirname(mappingPath), { recursive: true });
   fs.writeFileSync(mappingPath, req.file.buffer);
-  updateStoreMappingMeta(storeId, decodeUploadedFileName(req.file.originalname));
+  removeRedundantTkMappingFile();
+  updateStoreMappingMeta('ivf', decodeUploadedFileName(req.file.originalname));
   res.json(getPublicAppConfig());
 });
 
@@ -66,9 +73,10 @@ router.post('/config/mapping', upload.single('file'), (req, res) => {
     res.status(400).json({ error: 'Файл не передан' });
     return;
   }
-  const mappingPath = storePaths('ivf').mapping;
+  const mappingPath = sharedMappingPath();
   fs.mkdirSync(path.dirname(mappingPath), { recursive: true });
   fs.writeFileSync(mappingPath, req.file.buffer);
+  removeRedundantTkMappingFile();
   updateStoreMappingMeta('ivf', decodeUploadedFileName(req.file.originalname));
   res.json(getPublicAppConfig());
 });

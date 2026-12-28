@@ -5,6 +5,10 @@ import {
   GALTEX_THRESHOLD_KEYS,
 } from '../constants';
 import { STORES, type StoreId } from '../stores/registry';
+import {
+  removeRedundantTkMappingFile,
+  sharedMappingExists,
+} from '../stores/sharedMapping';
 import { storePaths } from '../stores/storePaths';
 import {
   migrateLegacyStorageLayout,
@@ -13,7 +17,6 @@ import {
   isSettingsV2,
   type SettingsFileV2,
   type StoreSettingsSlice,
-  seedTkMappingFromIvf,
 } from './storageMigrationService';
 import { CONFIG_PATH, STORAGE_DIR, ThresholdValue } from '../types';
 
@@ -123,7 +126,7 @@ export function initStorage(): void {
       seedMappingFromRoot('ivf');
     }
   }
-  seedTkMappingFromIvf();
+  removeRedundantTkMappingFile();
 
   const raw = readSettingsFileRaw();
   if (!raw) {
@@ -133,13 +136,6 @@ export function initStorage(): void {
       settings.stores.ivf.mappingFile = {
         storedFileName: 'mapping.xlsx',
         originalFileName: 'mapping.xlsx',
-        uploadedAt: new Date().toISOString(),
-      };
-    }
-    if (fs.existsSync(storePaths('tk').mapping)) {
-      settings.stores.tk.mappingFile = {
-        storedFileName: 'mapping.xlsx',
-        originalFileName: 'mapping.xlsx (из IVF + префикс 2)',
         uploadedAt: new Date().toISOString(),
       };
     }
@@ -210,13 +206,19 @@ export function updateStoreThreshold(
 }
 
 export function updateStoreMappingMeta(storeId: StoreId, originalFileName: string): SettingsFileV2 {
+  if (storeId === 'tk') {
+    throw new Error('Mapping ТК не хранится отдельно');
+  }
   const settings = readSettings();
-  settings.stores[storeId].mappingFile = {
+  const meta = {
     storedFileName: 'mapping.xlsx',
     originalFileName,
     uploadedAt: new Date().toISOString(),
   };
+  settings.stores.ivf.mappingFile = meta;
+  settings.stores.tk.mappingFile = null;
   writeSettings(settings);
+  removeRedundantTkMappingFile();
   return settings;
 }
 
@@ -243,6 +245,8 @@ export type PublicStoreConfig = {
   galtexThreshold: ThresholdValue;
   mappingFile: StoreSettingsSlice['mappingFile'];
   hasMapping: boolean;
+  /** ТК: тот же файл, что IVF; префикс 2 на артикулах в рантайме */
+  mappingSharedFromIvf?: boolean;
   hasOutput: { ozon: boolean; wb: boolean };
   outputGeneratedAt: string | null;
 };
@@ -252,13 +256,16 @@ export function getPublicStoreConfig(storeId: StoreId): PublicStoreConfig {
   const slice = settings.stores[storeId];
   const firstGaltex = slice.thresholds[GALTEX_THRESHOLD_KEYS[0]];
   const outputStatus = getOutputStatus(storeId);
-  const mappingPath = storePaths(storeId).mapping;
+  const ivfMappingFile = settings.stores.ivf.mappingFile;
+  const usesSharedMapping = storeId === 'tk';
+  const hasMapping = sharedMappingExists();
 
   return {
     thresholds: slice.thresholds,
     galtexThreshold: firstGaltex,
-    mappingFile: slice.mappingFile,
-    hasMapping: fs.existsSync(mappingPath),
+    mappingFile: usesSharedMapping ? ivfMappingFile : slice.mappingFile,
+    hasMapping,
+    mappingSharedFromIvf: usesSharedMapping,
     ...outputStatus,
   };
 }

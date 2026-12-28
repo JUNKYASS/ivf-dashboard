@@ -16,6 +16,7 @@ export type PublicStoreConfig = {
   galtexThreshold: ThresholdValue;
   mappingFile: MappingFileInfo;
   hasMapping: boolean;
+  mappingSharedFromIvf?: boolean;
   hasOutput: {
     ozon: boolean;
     wb: boolean;

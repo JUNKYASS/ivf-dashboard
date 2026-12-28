@@ -1,7 +1,21 @@
 ﻿# Tasks
 
-Нет активной задачи.
+**Task:** `shared-mapping-tk`  
+**Complexity:** Level 2  
+**Status:** BUILD (implemented)
 
-Последний архив: `memory-bank/archive/archive-prices-unit-economics.md` (`prices-unit-economics`, 2026-12-28).
+## Goal
 
-Следующий шаг: `/van`.
+Убрать отдельный `stores/tk/mapping.xlsx` — ТК использует IVF mapping, префикс `2` только в рантайме (парсер, заказы, stock sync уже через `marketplaceArticlePrefix`).
+
+## Checklist
+
+- [x] `sharedMapping.ts` — путь IVF, prefix helpers, удаление legacy tk file
+- [x] `buildMappingIndex`, `runGeneration`, orders, config API
+- [x] UI: MappingBlock read-only для ТК
+- [x] Unit-тест префикса
+- [ ] Manual: загрузить mapping только в IVF → generate ТК → артикулы с `2`
+
+## Next
+
+`/reflect` после smoke.

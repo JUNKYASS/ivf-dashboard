@@ -1,7 +1,5 @@
 # Active Context
 
-**Фокус:** нет активной задачи.
+**Focus:** единый mapping IVF для обоих кабинетов (`shared-mapping-tk`).
 
-`prices-unit-economics` закрыт и лежит в `memory-bank/archive/archive-prices-unit-economics.md`.
-
-Страница `/prices` считает TK Ozon. IVF / WB / ЯМ — следующие итерации, отдельным `/van`.
+**Правило:** правки mapping только в IVF; при boot/загрузке `stores/tk/mapping.xlsx` удаляется если есть IVF.

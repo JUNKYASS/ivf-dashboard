@@ -1,7 +1,7 @@
 {
   "version": 2,
   "texdesignUrl": "https://texdesign.ru/bitrix/catalog_export/cloth.xml",
-  "texdesignEnabled": true,
+  "texdesignEnabled": false,
   "warehouseStockEnabled": false,
   "stores": {
     "ivf": {
@@ -57,8 +57,8 @@
       },
       "mappingFile": {
         "storedFileName": "mapping.xlsx",
-        "originalFileName": "mapping (7).xlsx",
-        "uploadedAt": "2026-08-25T17:11:25.957Z"
+        "originalFileName": "mapping1312.xlsx",
+        "uploadedAt": "2026-12-28T13:01:46.109Z"
       }
     },
     "tk": {
@@ -112,11 +112,7 @@
           "remain": 10
         }
       },
-      "mappingFile": {
-        "storedFileName": "mapping.xlsx",
-        "originalFileName": "mapping.xlsx (из IVF + префикс 2)",
-        "uploadedAt": "2026-11-04T19:50:27.946Z"
-      }
+      "mappingFile": null
     }
   }
 }

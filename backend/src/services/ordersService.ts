@@ -1,4 +1,3 @@
-import fs from 'fs';
 import {
   BEDDING_ARTICLE_PREFIXES,
   ORDER_GROUP_KEYS,
@@ -7,7 +6,7 @@ import {
 } from '../constants';
 import { toLogicalMarketplaceArticle } from '../stores/articleLogic';
 import { getStoreDefinition, STORES, type StoreId } from '../stores/registry';
-import { storePaths } from '../stores/storePaths';
+import { sharedMappingExists } from '../stores/sharedMapping';
 import type {
   MarketplaceFetchStatus,
   OrderGroup,
@@ -225,9 +224,8 @@ async function fetchStoreOrders(storeId: StoreId): Promise<{
   lines: RawOrderLine[];
   status: StoreMarketplaceStatus;
 }> {
-  const mappingPath = storePaths(storeId).mapping;
-  if (!fs.existsSync(mappingPath)) {
-    const message = `Mapping не загружен (${getStoreDefinition(storeId).shortLabel})`;
+  if (!sharedMappingExists()) {
+    const message = `Mapping не загружен (загрузите в настройках IVF)`;
     return { lines: [], status: emptyStoreStatus(message) };
   }
 
@@ -294,8 +292,7 @@ async function fetchStoreOrders(storeId: StoreId): Promise<{
 }
 
 export async function fetchAndProcessOrders(): Promise<OrdersFetchResponse> {
-  const hasAnyMapping = STORES.some((store) => fs.existsSync(storePaths(store.id).mapping));
-  if (!hasAnyMapping) {
+  if (!sharedMappingExists()) {
     throw new Error('Mapping-файлы не загружены, сопоставление артикулов невозможно');
   }
 
@@ -310,8 +307,8 @@ export async function fetchAndProcessOrders(): Promise<OrdersFetchResponse> {
   }
 
   const mappingByStore = new Map<StoreId, ReturnType<typeof buildMappingIndex>>();
-  for (const store of STORES) {
-    if (fs.existsSync(storePaths(store.id).mapping)) {
+  if (sharedMappingExists()) {
+    for (const store of STORES) {
       mappingByStore.set(store.id, buildMappingIndex(store.id));
     }
   }

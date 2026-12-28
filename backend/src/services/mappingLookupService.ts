@@ -1,6 +1,9 @@
 import { MAPPING_SHEETS } from '../constants';
 import type { StoreId } from '../stores/registry';
-import { storePaths } from '../stores/storePaths';
+import {
+  marketplaceArticleForStore,
+  sharedMappingPath,
+} from '../stores/sharedMapping';
 import { readWorkbookFile, sheetToMatrix } from './parserUtils';
 
 export type MappingMatch = {
@@ -25,7 +28,7 @@ export function getArticlePrefix(article: string): string {
 }
 
 export function buildMappingIndex(storeId: StoreId = 'ivf'): Map<string, MappingMatch> {
-  const mappingPath = storePaths(storeId).mapping;
+  const mappingPath = sharedMappingPath();
   const workbook = readWorkbookFile(mappingPath);
   const index = new Map<string, MappingMatch>();
 
@@ -36,7 +39,7 @@ export function buildMappingIndex(storeId: StoreId = 'ivf'): Map<string, Mapping
       const marketplaceRaw = row[0];
       if (marketplaceRaw === null || marketplaceRaw === undefined) continue;
 
-      const marketplaceArticle = String(marketplaceRaw).trim();
+      const marketplaceArticle = marketplaceArticleForStore(String(marketplaceRaw), storeId);
       if (!marketplaceArticle) continue;
 
       const supplierRaw = row[sheet.supplierColumnIndex];

@@ -159,6 +159,7 @@ export function SettingsPage() {
               storeId={store.id}
               mappingFile={storeConfig.mappingFile}
               hasMapping={storeConfig.hasMapping}
+              mappingSharedFromIvf={storeConfig.mappingSharedFromIvf}
               file={mappingFiles[store.id] ?? null}
               uploading={mappingUploading[store.id] ?? false}
               onFileChange={(file) => void handleMappingFileChange(store.id, file)}
