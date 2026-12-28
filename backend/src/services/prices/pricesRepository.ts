@@ -39,6 +39,10 @@ export type FamilyAnalysis = {
   seller: number;
   avgSellerPrice: number | null;
   cardPriceMedian: number | null;
+  /** Сумма обратной логистики за период, ₽ (модуль). */
+  reverseTotal: number;
+  /** Сумма штрафов за период, ₽ (модуль). */
+  penaltyTotal: number;
   spreads: FeeSpreads | null;
   analyzedAt: string;
 };

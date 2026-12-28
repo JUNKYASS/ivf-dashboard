@@ -437,6 +437,8 @@ export type PricesFamilyAnalysis = {
   seller: number;
   avgSellerPrice: number | null;
   cardPriceMedian: number | null;
+  reverseTotal?: number;
+  penaltyTotal?: number;
   spreads: PricesFeeSpreads | null;
   analyzedAt: string;
 };

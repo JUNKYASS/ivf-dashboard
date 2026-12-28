@@ -280,6 +280,8 @@ function buildFamilyAnalysis(
     seller: stats.seller,
     avgSellerPrice: stats.sales > 0 ? stats.seller / stats.sales : null,
     cardPriceMedian: cardPriceMedian(bundle.snapshot.cardPrices, familyKey) ?? median(prices),
+    reverseTotal: Math.abs(stats.reverse),
+    penaltyTotal: Math.abs(stats.penalty),
     spreads: feeSpreadsOf(stats),
     analyzedAt,
   };

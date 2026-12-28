@@ -3311,8 +3311,7 @@ select {
   pointer-events: none;
 }
 
-.prices-field-tip:hover .prices-spread-tip,
-.prices-field-tip:focus-within .prices-spread-tip {
+.prices-field-tip:hover .prices-spread-tip {
   display: block;
 }
 

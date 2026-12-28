@@ -96,11 +96,25 @@ function formatSpreadValue(value: number, percent?: boolean): string {
   const shown = percent ? value * 100 : value;
   const rounded = Math.round(shown * 10) / 10;
   const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
-  return percent ? `${text}%` : text;
+  return percent ? `${text}%` : `${text} ₽`;
 }
 
 function formatSaleAverage(value: number): string {
   return (Math.round(value * 100) / 100).toFixed(2);
+}
+
+function periodFeeTotalRub(
+  key: 'reverse' | 'penalty',
+  analysis: PricesFamilyView['analysis'],
+  perSale: number | null,
+): number | null {
+  if (!analysis) return null;
+  const stored = key === 'reverse' ? analysis.reverseTotal : analysis.penaltyTotal;
+  if (stored != null) return stored;
+  if (perSale != null && analysis.sales > 0) {
+    return Math.round(perSale * analysis.sales * 100) / 100;
+  }
+  return null;
 }
 
 function NumberField({
@@ -116,6 +130,8 @@ function NumberField({
   onRefreshField,
   spread,
   spreadScope,
+  periodSales,
+  periodTotalRub,
   onChange,
   onFocus,
   onBlur,
@@ -132,6 +148,8 @@ function NumberField({
   onRefreshField?: () => void;
   spread?: PricesValueSpread | null;
   spreadScope?: 'sale' | 'posting' | 'unit' | 'return' | 'penalty';
+  periodSales?: number | null;
+  periodTotalRub?: number | null;
   onChange?: (raw: string) => void;
   onFocus?: () => void;
   onBlur?: () => void;
@@ -203,37 +221,50 @@ function NumberField({
         <span className="prices-spread-tip">
           {spreadScope === 'return' && (
             <>
-              на возврат
+              На возврат
               <br />
             </>
           )}
           {spreadScope === 'penalty' && (
             <>
-              на штраф
+              На штраф
               <br />
             </>
           )}
           {spreadScope === 'posting' && (
             <>
-              на отправление
+              На отправление
               <br />
             </>
           )}
           {spreadScope === 'unit' && (
             <>
-              на штуку
+              На штуку
               <br />
             </>
           )}
-          мин {formatSpreadValue(spread.min, percent)} – макс {formatSpreadValue(spread.max, percent)}
+          Мин {formatSpreadValue(spread.min, percent)} – макс {formatSpreadValue(spread.max, percent)}
           <br />
-          средняя {formatSpreadValue(spread.avg, percent)}
+          Средняя {formatSpreadValue(spread.avg, percent)}
           <br />
-          медиана {formatSpreadValue(spread.median, percent)}
+          Медиана {formatSpreadValue(spread.median, percent)}
+          {(spreadScope === 'return' || spreadScope === 'penalty') && periodTotalRub != null && (
+            <>
+              <br />
+              <br />
+              Сумма итого {formatMoney(periodTotalRub)} ₽
+            </>
+          )}
+          {(spreadScope === 'return' || spreadScope === 'penalty') && periodSales != null && (
+            <>
+              <br />
+              Продаж всего {periodSales}
+            </>
+          )}
           {(spreadScope === 'return' || spreadScope === 'penalty') && value != null && (
             <>
               <br />
-              средняя на продажу {formatSaleAverage(value)}
+              Средняя на продажу {formatSaleAverage(value)} ₽
             </>
           )}
         </span>
@@ -519,6 +550,14 @@ export function PricesFamilyDialog({
                         : field.key === 'logistics' || field.key === 'lastMile'
                           ? 'unit'
                           : 'sale'
+                  }
+                  periodSales={
+                    field.key === 'reverse' || field.key === 'penalty' ? (family.analysis?.sales ?? null) : null
+                  }
+                  periodTotalRub={
+                    field.key === 'reverse' || field.key === 'penalty'
+                      ? periodFeeTotalRub(field.key, family.analysis, inputs[field.key])
+                      : null
                   }
                   onChange={(raw) => changeFamily(field.key, raw, field.percent)}
                   onFocus={markFocused}
