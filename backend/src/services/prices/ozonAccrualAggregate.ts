@@ -127,12 +127,13 @@ function emptyStats(): FamilyAccrualStats {
 function pushSaleCommissionSample(
   stats: FamilyAccrualStats,
   qty: number,
-  sellerPrice: number,
+  lineSeller: number,
   commission: number,
 ): void {
   const units = Math.max(1, Math.round(qty));
+  const rate = lineSeller > 0 ? commission / lineSeller : 0;
   for (let i = 0; i < units; i += 1) {
-    stats.samples.commissionRate.push(sellerPrice > 0 ? commission / sellerPrice : 0);
+    stats.samples.commissionRate.push(rate);
   }
 }
 
@@ -175,16 +176,16 @@ export function feeSpreadsOf(stats: FamilyAccrualStats): FeeSpreads | null {
 
 export function saleCommissionAmount(
   commission: AccrualProduct['commission'],
-  sellerPrice: number,
+  sellerAmount: number,
 ): number {
-  if (!commission || !(sellerPrice > 0)) return 0;
+  if (!commission || !(sellerAmount > 0)) return 0;
   if (commission.sale_commission != null) {
     return Math.abs(moneyAmount(commission.sale_commission));
   }
   const field = Math.abs(moneyAmount(commission.commission));
   const saleAmount = commission.sale_amount != null ? moneyAmount(commission.sale_amount) : null;
-  if (saleAmount != null && saleAmount + 0.009 < sellerPrice) {
-    return sellerPrice - saleAmount + field;
+  if (saleAmount != null && saleAmount + 0.009 < sellerAmount) {
+    return sellerAmount - saleAmount + field;
   }
   return field;
 }
@@ -226,6 +227,43 @@ function unitSamples(units: Map<string, number> | undefined): number[] {
   return [...units.values()].map((amount) => Math.abs(amount)).filter((amount) => amount > 0);
 }
 
+function unitQtyKey(
+  unitNumber: string | null | undefined,
+  fallbackKey: string,
+): string {
+  return unitNumber && unitNumber.trim() ? unitNumber : fallbackKey;
+}
+
+function rememberUnitQty(
+  qtyByUnit: Map<string, number>,
+  seenQty: Set<string>,
+  unitNumber: string | null | undefined,
+  sku: number | undefined,
+  qty: number,
+  fallbackKey: string,
+): void {
+  const unitKey = unitQtyKey(unitNumber, fallbackKey);
+  const seenKey = `${unitKey}|${sku ?? ''}`;
+  if (seenQty.has(seenKey)) return;
+  seenQty.add(seenKey);
+  qtyByUnit.set(unitKey, (qtyByUnit.get(unitKey) ?? 0) + Math.max(1, qty));
+}
+
+function unitSamplesPerItem(
+  units: Map<string, number> | undefined,
+  qtyByUnit: Map<string, number> | undefined,
+): number[] {
+  if (!units) return [];
+  const samples: number[] = [];
+  for (const [key, amount] of units) {
+    const abs = Math.abs(amount);
+    if (!(abs > 0)) continue;
+    const qty = Math.max(1, qtyByUnit?.get(key) ?? 1);
+    samples.push(abs / qty);
+  }
+  return samples;
+}
+
 export function median(values: number[]): number | null {
   const sorted = values.filter((value) => Number.isFinite(value)).sort((a, b) => a - b);
   if (sorted.length === 0) return null;
@@ -243,6 +281,10 @@ export function aggregateOzonAccruals(
   const reverseUnits = new Map<string, Map<string, number>>();
   const logisticsUnits = new Map<string, Map<string, number>>();
   const lastMileUnits = new Map<string, Map<string, number>>();
+  const logisticsQty = new Map<string, Map<string, number>>();
+  const lastMileQty = new Map<string, Map<string, number>>();
+  const seenLogisticsQty = new Set<string>();
+  const seenLastMileQty = new Set<string>();
   const dropoffUnits = new Map<string, Map<string, number>>();
   const acquiringUnits = new Map<string, Map<string, number>>();
   let reverseFallback = 0;
@@ -279,12 +321,29 @@ export function aggregateOzonAccruals(
       const services = product.delivery?.services ?? [];
 
       if (accrual.unit_number) unitToFamily.set(accrual.unit_number, familyKey);
+      rememberUnitQty(
+        familyUnits(logisticsQty, familyKey),
+        seenLogisticsQty,
+        accrual.unit_number,
+        product.sku,
+        qty,
+        `logistics-qty-${familyKey}-${product.sku ?? 'sku'}`,
+      );
+      rememberUnitQty(
+        familyUnits(lastMileQty, familyKey),
+        seenLastMileQty,
+        accrual.unit_number,
+        product.sku,
+        qty,
+        `last-mile-qty-${familyKey}-${product.sku ?? 'sku'}`,
+      );
       if (hasSeller && sellerPrice > 0) {
-        const commission = saleCommissionAmount(product.commission, sellerPrice);
+        const lineSeller = sellerPrice * qty;
+        const commission = saleCommissionAmount(product.commission, lineSeller);
         stats.sales += qty;
-        stats.seller += sellerPrice * qty;
-        stats.commission += commission * qty;
-        pushSaleCommissionSample(stats, qty, sellerPrice, commission);
+        stats.seller += lineSeller;
+        stats.commission += commission;
+        pushSaleCommissionSample(stats, qty, lineSeller, commission);
       } else {
         stats.returns += qty;
       }
@@ -303,19 +362,21 @@ export function aggregateOzonAccruals(
           );
         } else if (bucketName === 'logistics') {
           logisticsFallback += 1;
+          const fallbackKey = `logistics-${logisticsFallback}`;
           addUnitAmount(
             familyUnits(logisticsUnits, familyKey),
             accrual.unit_number,
             amount,
-            `logistics-${logisticsFallback}`,
+            fallbackKey,
           );
         } else if (bucketName === 'lastMile') {
           lastMileFallback += 1;
+          const fallbackKey = `last-mile-${lastMileFallback}`;
           addUnitAmount(
             familyUnits(lastMileUnits, familyKey),
             accrual.unit_number,
             amount,
-            `last-mile-${lastMileFallback}`,
+            fallbackKey,
           );
         } else if (bucketName === 'dropoff') {
           dropoffFallback += 1;
@@ -359,20 +420,38 @@ export function aggregateOzonAccruals(
           } else if (fee.type_id != null && LOGISTICS_TYPES.has(fee.type_id)) {
             stats.logistics += amount;
             logisticsFallback += 1;
+            const fallbackKey = `item-logistics-${logisticsFallback}`;
             addUnitAmount(
               familyUnits(logisticsUnits, familyKey),
               accrual.unit_number,
               amount,
-              `item-logistics-${logisticsFallback}`,
+              fallbackKey,
+            );
+            rememberUnitQty(
+              familyUnits(logisticsQty, familyKey),
+              seenLogisticsQty,
+              accrual.unit_number,
+              feeSku.sku,
+              1,
+              fallbackKey,
             );
           } else if (fee.type_id != null && LAST_MILE_TYPES.has(fee.type_id)) {
             stats.lastMile += amount;
             lastMileFallback += 1;
+            const fallbackKey = `item-last-mile-${lastMileFallback}`;
             addUnitAmount(
               familyUnits(lastMileUnits, familyKey),
               accrual.unit_number,
               amount,
-              `item-last-mile-${lastMileFallback}`,
+              fallbackKey,
+            );
+            rememberUnitQty(
+              familyUnits(lastMileQty, familyKey),
+              seenLastMileQty,
+              accrual.unit_number,
+              feeSku.sku,
+              1,
+              fallbackKey,
             );
           }
         }
@@ -394,8 +473,14 @@ export function aggregateOzonAccruals(
 
   for (const [familyKey, stats] of families) {
     stats.samples.reverse = unitSamples(reverseUnits.get(familyKey));
-    stats.samples.logistics = unitSamples(logisticsUnits.get(familyKey));
-    stats.samples.lastMile = unitSamples(lastMileUnits.get(familyKey));
+    stats.samples.logistics = unitSamplesPerItem(
+      logisticsUnits.get(familyKey),
+      logisticsQty.get(familyKey),
+    );
+    stats.samples.lastMile = unitSamplesPerItem(
+      lastMileUnits.get(familyKey),
+      lastMileQty.get(familyKey),
+    );
     stats.samples.dropoff = unitSamples(dropoffUnits.get(familyKey));
     stats.samples.acquiring = unitSamples(acquiringUnits.get(familyKey));
   }
@@ -408,28 +493,82 @@ function postingMean(values: number[]): number {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
+export type FamilyInputLocks = Partial<Record<keyof FamilyInputs, boolean>>;
+
+/** Поля, которые заполняет анализ Ozon (не себестоимость и не труд). */
+export const FAMILY_ANALYZE_FIELD_KEYS: Array<keyof FamilyInputs> = [
+  'price',
+  'commissionRate',
+  'acquiringRate',
+  'dropoff',
+  'logistics',
+  'lastMile',
+  'reverse',
+  'penalty',
+];
+
+export function isFamilyAnalyzeField(key: string): key is keyof FamilyInputs {
+  return (FAMILY_ANALYZE_FIELD_KEYS as string[]).includes(key);
+}
+
+/** Значение одного поля как после полного анализа (без учёта inputLocks). */
+export function analyzedInputFieldValue(
+  key: keyof FamilyInputs,
+  current: FamilyInputs,
+  stats: FamilyAccrualStats,
+  cardPrices: number[],
+): number | null | undefined {
+  if (!isFamilyAnalyzeField(key)) return undefined;
+  const averaged = applyFamilyAverages(current, stats, cardPrices, {});
+  if (stats.sales <= 0 && key !== 'dropoff') return undefined;
+  return averaged[key];
+}
+
+function keepLocked<K extends keyof FamilyInputs>(
+  locks: FamilyInputLocks,
+  key: K,
+  current: FamilyInputs,
+  next: FamilyInputs[K],
+): FamilyInputs[K] {
+  return locks[key] ? current[key] : next;
+}
+
 export function applyFamilyAverages(
   current: FamilyInputs,
   stats: FamilyAccrualStats,
   cardPrices: number[],
+  locks: FamilyInputLocks = {},
 ): FamilyInputs {
   if (stats.sales <= 0) {
-    return { ...current, dropoff: current.dropoff ?? DEFAULT_DROPOFF };
+    return {
+      ...current,
+      dropoff: keepLocked(locks, 'dropoff', current, current.dropoff ?? DEFAULT_DROPOFF),
+    };
   }
 
   const cardMedian = median(cardPrices.filter((price) => price > 0));
   const periodAvg = stats.seller / stats.sales;
   return {
     ...current,
-    price: cardMedian ?? periodAvg,
-    commissionRate: stats.seller > 0 && stats.commission > 0
-      ? stats.commission / stats.seller
-      : (current.commissionRate ?? DEFAULT_COMMISSION_RATE),
-    acquiringRate: stats.seller > 0 ? Math.abs(stats.acquiring) / stats.seller : current.acquiringRate,
-    dropoff: current.dropoff ?? DEFAULT_DROPOFF,
-    logistics: postingMean(stats.samples.logistics),
-    lastMile: postingMean(stats.samples.lastMile),
-    reverse: Math.abs(stats.reverse) / stats.sales,
-    penalty: Math.abs(stats.penalty) / stats.sales,
+    price: keepLocked(locks, 'price', current, cardMedian ?? periodAvg),
+    commissionRate: keepLocked(
+      locks,
+      'commissionRate',
+      current,
+      stats.seller > 0 && stats.commission > 0
+        ? stats.commission / stats.seller
+        : (current.commissionRate ?? DEFAULT_COMMISSION_RATE),
+    ),
+    acquiringRate: keepLocked(
+      locks,
+      'acquiringRate',
+      current,
+      stats.seller > 0 ? Math.abs(stats.acquiring) / stats.seller : current.acquiringRate,
+    ),
+    dropoff: keepLocked(locks, 'dropoff', current, current.dropoff ?? DEFAULT_DROPOFF),
+    logistics: keepLocked(locks, 'logistics', current, postingMean(stats.samples.logistics)),
+    lastMile: keepLocked(locks, 'lastMile', current, postingMean(stats.samples.lastMile)),
+    reverse: keepLocked(locks, 'reverse', current, Math.abs(stats.reverse) / stats.sales),
+    penalty: keepLocked(locks, 'penalty', current, Math.abs(stats.penalty) / stats.sales),
   };
 }

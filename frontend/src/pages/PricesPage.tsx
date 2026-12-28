@@ -5,6 +5,7 @@ import { PricesFamilyDialog } from '../components/PricesFamilyDialog';
 import { STORES } from '../stores/registry';
 import type {
   PricesFamilyInputs,
+  PricesFamilyPatch,
   PricesFamilyView,
   PricesMarketplace,
   PricesSnapshot,
@@ -124,7 +125,23 @@ export function PricesPage() {
     }
   };
 
-  const patchFamily = async (familyKey: string, patch: Partial<PricesFamilyInputs>) => {
+  const refreshFamilyInput = async (
+    familyKey: string,
+    nextFrom: string,
+    nextTo: string,
+    field: keyof PricesFamilyInputs,
+  ) => {
+    if (!sliceReady || analyzing) return;
+    setAnalyzing(true);
+    setError(null);
+    try {
+      applySnapshot(await api.refreshPricesFamilyInput(storeId, marketplace, familyKey, nextFrom, nextTo, field));
+    } finally {
+      setAnalyzing(false);
+    }
+  };
+
+  const patchFamily = async (familyKey: string, patch: PricesFamilyPatch) => {
     setSaving(true);
     setError(null);
     try {
@@ -317,6 +334,7 @@ export function PricesPage() {
           onPatchFamily={(patch) => patchFamily(openFamily.familyKey, patch)}
           onPatchTax={patchTax}
           onAnalyze={(nextFrom, nextTo) => runAnalyze(nextFrom, nextTo, openFamily.familyKey)}
+          onRefreshInput={(nextFrom, nextTo, field) => refreshFamilyInput(openFamily.familyKey, nextFrom, nextTo, field)}
         />
       )}
     </div>

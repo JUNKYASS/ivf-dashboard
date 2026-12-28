@@ -21,6 +21,7 @@ import type {
   StockSyncSettingsView,
   StockChannelId,
   PricesFamilyInputs,
+  PricesFamilyPatch,
   PricesMarketplace,
   PricesSnapshot,
   PricesTaxProfile,
@@ -223,7 +224,7 @@ export const api = {
     storeId: StoreId,
     marketplace: PricesMarketplace,
     familyKey: string,
-    patch: Partial<PricesFamilyInputs>,
+    patch: PricesFamilyPatch,
   ) =>
     request<PricesSnapshot>(`/api/prices/${storeId}/${marketplace}/families/${encodeURIComponent(familyKey)}`, {
       method: 'PATCH',
@@ -258,6 +259,24 @@ export const api = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(familyKey ? { from, to, familyKey } : { from, to }),
+      },
+      120_000,
+    ),
+
+  refreshPricesFamilyInput: (
+    storeId: StoreId,
+    marketplace: PricesMarketplace,
+    familyKey: string,
+    from: string,
+    to: string,
+    field: keyof PricesFamilyInputs,
+  ) =>
+    request<PricesSnapshot>(
+      `/api/prices/${storeId}/${marketplace}/families/${encodeURIComponent(familyKey)}/refresh-input`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, to, field }),
       },
       120_000,
     ),

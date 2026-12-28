@@ -8,6 +8,7 @@ import {
   getTaxProfile,
   listFamilies,
   normalizeFamilyInputs,
+  normalizeFamilyInputLocks,
 } from './pricesRepository';
 
 loadEnvFile();
@@ -18,6 +19,13 @@ test('normalizeFamilyInputs читает jsonb и ставит комиссию 
   assert.equal(inputs.logistics, 480);
   assert.equal(inputs.commissionRate, 0.5);
   assert.equal(inputs.price, null);
+});
+
+test('normalizeFamilyInputLocks читает inputLocks из jsonb', () => {
+  assert.deepEqual(
+    normalizeFamilyInputLocks({ price: 100, inputLocks: { commissionRate: true, logistics: false, cost: true } }),
+    { commissionRate: true, cost: true },
+  );
 });
 
 test('сид TK Ozon создаёт профиль 15/22 и 18 семейств', async (t) => {

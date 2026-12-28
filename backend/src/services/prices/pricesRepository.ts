@@ -43,9 +43,12 @@ export type FamilyAnalysis = {
   analyzedAt: string;
 };
 
+export type FamilyInputLocks = Partial<Record<keyof FamilyInputs, boolean>>;
+
 export type PricesFamilyRow = {
   familyKey: string;
   inputs: FamilyInputs;
+  inputLocks: FamilyInputLocks;
   analysis: FamilyAnalysis | null;
   updatedAt: string;
 };
@@ -98,6 +101,35 @@ export function normalizeFamilyInputs(raw: unknown): FamilyInputs {
   }
   if (inputs.commissionRate == null) inputs.commissionRate = EMPTY_FAMILY_INPUTS.commissionRate;
   return inputs;
+}
+
+export function normalizeFamilyInputLocks(raw: unknown): FamilyInputLocks {
+  const source = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const locksRaw = source.inputLocks;
+  if (!locksRaw || typeof locksRaw !== 'object') return {};
+  const locks = locksRaw as Record<string, unknown>;
+  const inputLocks: FamilyInputLocks = {};
+  for (const key of INPUT_KEYS) {
+    if (locks[key] === true) inputLocks[key] = true;
+  }
+  return inputLocks;
+}
+
+export function familyInputsJson(inputs: FamilyInputs, inputLocks: FamilyInputLocks): Record<string, unknown> {
+  const payload: Record<string, unknown> = { ...inputs };
+  if (Object.keys(inputLocks).length > 0) payload.inputLocks = inputLocks;
+  return payload;
+}
+
+function mergeInputLocks(current: FamilyInputLocks, patch: FamilyInputLocks | undefined): FamilyInputLocks {
+  if (!patch) return current;
+  const next = { ...current };
+  for (const key of INPUT_KEYS) {
+    if (!(key in patch)) continue;
+    if (patch[key] === true) next[key] = true;
+    else delete next[key];
+  }
+  return next;
 }
 
 function seedInputs(familyKey: string): FamilyInputs {
@@ -210,6 +242,7 @@ export async function listFamilies(
   return rows.map((row) => ({
     familyKey: row.family_key,
     inputs: normalizeFamilyInputs(row.inputs),
+    inputLocks: normalizeFamilyInputLocks(row.inputs),
     analysis: row.analysis,
     updatedAt: row.updated_at.toISOString(),
   }));
@@ -237,6 +270,7 @@ export async function getFamily(
   return {
     familyKey: row.family_key,
     inputs: normalizeFamilyInputs(row.inputs),
+    inputLocks: normalizeFamilyInputLocks(row.inputs),
     analysis: row.analysis,
     updatedAt: row.updated_at.toISOString(),
   };
@@ -247,14 +281,16 @@ export async function patchFamilyInputs(
   marketplace: PricesMarketplace,
   familyKey: string,
   patch: Partial<FamilyInputs>,
+  inputLocksPatch?: FamilyInputLocks,
 ): Promise<PricesFamilyRow> {
   const current = await getFamily(storeId, marketplace, familyKey);
   const inputs = mergeFamilyInputs(current.inputs, patch);
+  const inputLocks = mergeInputLocks(current.inputLocks, inputLocksPatch);
   await getPool().query(
     `UPDATE prices_family
      SET inputs = $4::jsonb, updated_at = now()
      WHERE store_id = $1 AND marketplace = $2 AND family_key = $3`,
-    [storeId, marketplace, familyKey, JSON.stringify(inputs)],
+    [storeId, marketplace, familyKey, JSON.stringify(familyInputsJson(inputs, inputLocks))],
   );
   return getFamily(storeId, marketplace, familyKey);
 }
@@ -284,12 +320,19 @@ export async function saveFamilyAnalysis(
   marketplace: PricesMarketplace,
   familyKey: string,
   inputs: FamilyInputs,
+  inputLocks: FamilyInputLocks,
   analysis: FamilyAnalysis,
 ): Promise<void> {
   await getPool().query(
     `UPDATE prices_family
      SET inputs = $4::jsonb, analysis = $5::jsonb, updated_at = now()
      WHERE store_id = $1 AND marketplace = $2 AND family_key = $3`,
-    [storeId, marketplace, familyKey, JSON.stringify(inputs), JSON.stringify(analysis)],
+    [
+      storeId,
+      marketplace,
+      familyKey,
+      JSON.stringify(familyInputsJson(inputs, inputLocks)),
+      JSON.stringify(analysis),
+    ],
   );
 }

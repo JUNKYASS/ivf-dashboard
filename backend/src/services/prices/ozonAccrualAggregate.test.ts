@@ -4,6 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {
   aggregateOzonAccruals,
+  analyzedInputFieldValue,
   applyFamilyAverages,
   feeSpreadsOf,
   saleCommissionAmount,
@@ -92,6 +93,99 @@ test('декабрьская комиссия = скидка Ozon + residual', (
   );
 });
 
+test('qty>1: комиссия и sale_amount уже на отправление, ставка 23%', () => {
+  const skuToOffer = new Map<number, string>([[6517734173, '2LT-240105-MCFS-1-3x3lightblue']]);
+  const sale: OzonAccrual = {
+    unit_number: '62009655-0260-1',
+    accrued_category: 'POSTING',
+    posting: {
+      products: [{
+        sku: 6517734173,
+        quantity: 5,
+        commission: {
+          seller_price: { amount: '300' },
+          sale_amount: { amount: '1427.2' },
+          sale_commission: null,
+          commission: { amount: '-272.2' },
+        },
+      }],
+    },
+  };
+
+  assert.equal(
+    round2(saleCommissionAmount(sale.posting?.products?.[0]?.commission, 1500)),
+    345,
+  );
+
+  const { families } = aggregateOzonAccruals([sale], skuToOffer);
+  const lt = families.get('LT-240105-MCFS-1');
+  assert.ok(lt);
+  assert.equal(lt.sales, 5);
+  assert.equal(round2(lt.seller), 1500);
+  assert.equal(round2(lt.commission), 345);
+  const averaged = applyFamilyAverages({ ...EMPTY_FAMILY_INPUTS, cost: 100 }, lt, [300]);
+  assert.equal(round2((averaged.commissionRate ?? 0) * 100), 23);
+  const spreads = feeSpreadsOf(lt);
+  assert.equal(round2((spreads?.commissionRate?.avg ?? 0) * 100), 23);
+  assert.equal(round2((spreads?.commissionRate?.min ?? 0) * 100), 23);
+  assert.equal(round2((spreads?.commissionRate?.max ?? 0) * 100), 23);
+  assertSpreadInside(spreads);
+});
+
+test('qty>1: логистика и миля отправления делятся на количество штук', () => {
+  const skuToOffer = new Map<number, string>([
+    [6517734173, '2LT-240105-MCFS-1-3x3lightblue'],
+    [6517734130, '2LT-240105-MCFS-1-1x1yellow'],
+  ]);
+  const posting = (
+    unit: string,
+    sku: number,
+    qty: number,
+    logistics: string,
+    lastMile: string,
+    lastMileType: number,
+  ): OzonAccrual => ({
+    unit_number: unit,
+    accrued_category: 'POSTING',
+    posting: {
+      products: [{
+        sku,
+        quantity: qty,
+        commission: {
+          seller_price: { amount: '300' },
+          sale_amount: { amount: String(285 * qty) },
+          sale_commission: null,
+          commission: { amount: String(-50 * qty) },
+        },
+        delivery: {
+          services: [
+            { type_id: 32, accrued: { amount: logistics } },
+            { type_id: lastMileType, accrued: { amount: lastMile } },
+          ],
+        },
+      }],
+    },
+  });
+
+  const { families } = aggregateOzonAccruals([
+    posting('62009655-0260-1', 6517734173, 5, '-290', '-19.95', 29),
+    posting('32768198-0135-1', 6517734130, 3, '-132', '-75', 98),
+  ], skuToOffer);
+  const lt = families.get('LT-240105-MCFS-1');
+  assert.ok(lt);
+  assert.equal(lt.sales, 8);
+  assert.equal(round2(Math.abs(lt.logistics)), 422);
+  const averaged = applyFamilyAverages({ ...EMPTY_FAMILY_INPUTS, cost: 100 }, lt, [300]);
+  assert.equal(round2(averaged.logistics ?? NaN), 51);
+  assert.equal(round2(averaged.lastMile ?? NaN), 14.5);
+  const spreads = feeSpreadsOf(lt);
+  assert.equal(round2(spreads?.logistics?.min ?? NaN), 44);
+  assert.equal(round2(spreads?.logistics?.max ?? NaN), 58);
+  assert.equal(round2(spreads?.logistics?.avg ?? NaN), 51);
+  assert.equal(round2(spreads?.lastMile?.avg ?? NaN), 14.5);
+  assertSpreadInside(spreads);
+});
+
 test('возврат и reverse не увеличивают продажи, sales=0 не затирает inputs', () => {
   const skuToOffer = new Map<number, string>([[6134014040, '2GT-150120-BZ-50-StarNightBlack']]);
   const sale: OzonAccrual = {
@@ -150,6 +244,24 @@ test('возврат и reverse не увеличивают продажи, sale
   assert.equal(gt.commission, 4800);
   const averaged = applyFamilyAverages({ ...EMPTY_FAMILY_INPUTS, cost: 4000 }, gt, [10000]);
   assert.equal(averaged.commissionRate, 0.48);
+
+  assert.equal(
+    analyzedInputFieldValue('commissionRate', { ...EMPTY_FAMILY_INPUTS, cost: 4000 }, gt, [10000]),
+    0.48,
+  );
+  assert.equal(
+    analyzedInputFieldValue('commissionRate', { ...EMPTY_FAMILY_INPUTS, cost: 4000 }, { ...gt, sales: 0 }, [10000]),
+    undefined,
+  );
+
+  const lockedCommission = applyFamilyAverages(
+    { ...EMPTY_FAMILY_INPUTS, commissionRate: 0.23, cost: 4000 },
+    gt,
+    [10000],
+    { commissionRate: true },
+  );
+  assert.equal(lockedCommission.commissionRate, 0.23);
+  assert.equal(lockedCommission.logistics, averaged.logistics);
   assert.equal(round2(Math.abs(gt.reverse)), 50);
   assert.equal(gt.penalty, 0);
   assert.equal(cabinetPenalty, -30);

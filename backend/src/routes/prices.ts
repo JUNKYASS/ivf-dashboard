@@ -8,6 +8,7 @@ import {
   parseStoreParam,
   patchPricesFamily,
   patchPricesTax,
+  refreshPricesFamilyInput,
 } from '../services/prices/pricesService';
 import { PricesStorageError } from '../services/prices/pricesRepository';
 
@@ -71,6 +72,16 @@ router.post('/prices/:storeId/:marketplace/families', async (req, res, next) => 
     const storeId = parseStoreParam(req.params.storeId);
     const marketplace = parsePricesMarketplace(req.params.marketplace);
     res.json(await addPricesFamily(storeId, marketplace, req.body));
+  } catch (error) {
+    handleError(error, res, next);
+  }
+});
+
+router.post('/prices/:storeId/:marketplace/families/:familyKey/refresh-input', async (req, res, next) => {
+  try {
+    const storeId = parseStoreParam(req.params.storeId);
+    const marketplace = parsePricesMarketplace(req.params.marketplace);
+    res.json(await refreshPricesFamilyInput(storeId, marketplace, req.params.familyKey, req.body));
   } catch (error) {
     handleError(error, res, next);
   }

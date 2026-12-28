@@ -2,9 +2,11 @@ import { parseStoreId, type StoreId } from '../../stores/registry';
 import { getStoreDefinition } from '../../stores/registry';
 import {
   aggregateOzonAccruals,
+  analyzedInputFieldValue,
   applyFamilyAverages,
   emptyFamilyStats,
   feeSpreadsOf,
+  isFamilyAnalyzeField,
   median,
 } from './ozonAccrualAggregate';
 import {
@@ -15,6 +17,7 @@ import {
 } from './ozonUnitEconomicsAnalyzeService';
 import { displayFamilyKey, parseFamilyKey } from './pricesFamily';
 import {
+  getFamily,
   getTaxProfile,
   insertFamily,
   listFamilies,
@@ -22,6 +25,7 @@ import {
   saveFamilyAnalysis,
   updateTaxProfile,
   type FamilyAnalysis,
+  type FamilyInputLocks,
   type PricesFamilyRow,
   type PricesMarketplace,
   PricesStorageError,
@@ -137,15 +141,38 @@ function parseNullableNumber(value: unknown, field: string): number | null {
   throw new PricesStorageError(`Некорректное поле ${field}`);
 }
 
-export function parseFamilyPatch(body: unknown): Partial<FamilyInputs> {
+export type FamilyPatch = {
+  inputs: Partial<FamilyInputs>;
+  inputLocks?: FamilyInputLocks;
+};
+
+function parseInputLocksPatch(raw: unknown): FamilyInputLocks | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const source = raw as Record<string, unknown>;
+  const patch: FamilyInputLocks = {};
+  let has = false;
+  for (const key of FAMILY_PATCH_KEYS) {
+    if (!(key in source)) continue;
+    has = true;
+    if (source[key] === true) patch[key] = true;
+    else if (source[key] === false) patch[key] = false;
+    else throw new PricesStorageError(`Некорректная блокировка поля ${key}`);
+  }
+  return has ? patch : undefined;
+}
+
+export function parseFamilyPatch(body: unknown): FamilyPatch {
   if (!body || typeof body !== 'object') throw new PricesStorageError('Пустое тело запроса');
   const source = body as Record<string, unknown>;
-  const patch: Partial<FamilyInputs> = {};
+  const inputs: Partial<FamilyInputs> = {};
   for (const key of FAMILY_PATCH_KEYS) {
-    if (key in source) patch[key] = parseNullableNumber(source[key], key);
+    if (key in source) inputs[key] = parseNullableNumber(source[key], key);
   }
-  if (Object.keys(patch).length === 0) throw new PricesStorageError('Нет полей для сохранения');
-  return patch;
+  const inputLocks = 'inputLocks' in source ? parseInputLocksPatch(source.inputLocks) : undefined;
+  if (Object.keys(inputs).length === 0 && !inputLocks) {
+    throw new PricesStorageError('Нет полей для сохранения');
+  }
+  return { inputs, inputLocks };
 }
 
 export function parseTaxPatch(body: unknown): Partial<TaxProfile> {
@@ -175,7 +202,8 @@ export async function patchPricesFamily(
   assertTkOzonSlice(storeId, marketplace);
   const familyKey = parseFamilyKey(familyKeyRaw);
   if (!familyKey) throw new PricesStorageError('Некорректный ключ группы артикулов');
-  await patchFamilyInputs(storeId, marketplace, familyKey, parseFamilyPatch(body));
+  const { inputs, inputLocks } = parseFamilyPatch(body);
+  await patchFamilyInputs(storeId, marketplace, familyKey, inputs, inputLocks);
   return getPricesSnapshot(storeId, marketplace);
 }
 
@@ -226,6 +254,96 @@ export function parseAnalyzeBody(body: unknown): { from: string; to: string; fam
   return { from, to, familyKey };
 }
 
+type OzonAnalyzeBundle = Awaited<ReturnType<typeof loadOzonAnalyzeBundle>>;
+
+async function loadOzonAnalyzeBundle(storeId: StoreId, from: string, to: string) {
+  const snapshot = await fetchOzonMarketSnapshot(storeId);
+  const accruals = await fetchOzonAccrualsForRange(storeId, from, to);
+  const { families: statsByFamily } = aggregateOzonAccruals(accruals, snapshot.skuToOffer);
+  return { snapshot, statsByFamily };
+}
+
+function buildFamilyAnalysis(
+  bundle: OzonAnalyzeBundle,
+  familyKey: string,
+  from: string,
+  to: string,
+  stats: ReturnType<typeof emptyFamilyStats>,
+  analyzedAt: string,
+): FamilyAnalysis {
+  const prices = bundle.snapshot.cardPrices.get(familyKey) ?? [];
+  return {
+    from,
+    to,
+    sales: stats.sales,
+    returns: stats.returns,
+    seller: stats.seller,
+    avgSellerPrice: stats.sales > 0 ? stats.seller / stats.sales : null,
+    cardPriceMedian: cardPriceMedian(bundle.snapshot.cardPrices, familyKey) ?? median(prices),
+    spreads: feeSpreadsOf(stats),
+    analyzedAt,
+  };
+}
+
+async function withAnalyzeLock<T>(
+  storeId: StoreId,
+  marketplace: PricesMarketplace,
+  run: () => Promise<T>,
+): Promise<T> {
+  const key = lockKey(storeId, marketplace);
+  if (analyzeLocks.has(key)) {
+    throw new PricesStorageError('Анализ уже выполняется', 409);
+  }
+  analyzeLocks.add(key);
+  try {
+    return await run();
+  } finally {
+    analyzeLocks.delete(key);
+  }
+}
+
+export function parseRefreshInputBody(
+  body: unknown,
+): { from: string; to: string; field: keyof FamilyInputs } {
+  const { from, to } = parseAnalyzeBody(
+    body && typeof body === 'object' ? { ...(body as object), familyKey: '' } : body,
+  );
+  if (!body || typeof body !== 'object') throw new PricesStorageError('Укажите период from/to и поле field');
+  const fieldRaw = (body as { field?: unknown }).field;
+  if (typeof fieldRaw !== 'string' || !isFamilyAnalyzeField(fieldRaw)) {
+    throw new PricesStorageError('Укажите поле field из анализа Ozon');
+  }
+  return { from, to, field: fieldRaw };
+}
+
+export async function refreshPricesFamilyInput(
+  storeId: StoreId,
+  marketplace: PricesMarketplace,
+  familyKeyRaw: string,
+  body: unknown,
+): Promise<PricesSnapshot> {
+  assertTkOzonSlice(storeId, marketplace);
+  const familyKey = parseFamilyKey(familyKeyRaw);
+  if (!familyKey) throw new PricesStorageError('Некорректный ключ группы артикулов');
+  const { from, to, field } = parseRefreshInputBody(body);
+
+  return withAnalyzeLock(storeId, marketplace, async () => {
+    const row = await getFamily(storeId, marketplace, familyKey);
+    const bundle = await loadOzonAnalyzeBundle(storeId, from, to);
+    const stats = bundle.statsByFamily.get(familyKey) ?? emptyFamilyStats();
+    const prices = bundle.snapshot.cardPrices.get(familyKey) ?? [];
+    const nextValue = analyzedInputFieldValue(field, row.inputs, stats, prices);
+    if (nextValue === undefined) {
+      throw new PricesStorageError('Нет продаж за период — это поле не обновляется', 422);
+    }
+    const inputs: FamilyInputs = { ...row.inputs, [field]: nextValue };
+    const analyzedAt = new Date().toISOString();
+    const analysis = buildFamilyAnalysis(bundle, familyKey, from, to, stats, analyzedAt);
+    await saveFamilyAnalysis(storeId, marketplace, familyKey, inputs, row.inputLocks, analysis);
+    return getPricesSnapshot(storeId, marketplace);
+  });
+}
+
 export async function analyzePrices(
   storeId: StoreId,
   marketplace: PricesMarketplace,
@@ -233,15 +351,9 @@ export async function analyzePrices(
 ): Promise<PricesSnapshot> {
   assertTkOzonSlice(storeId, marketplace);
   const { from, to, familyKey } = parseAnalyzeBody(body);
-  const key = lockKey(storeId, marketplace);
-  if (analyzeLocks.has(key)) {
-    throw new PricesStorageError('Анализ уже выполняется', 409);
-  }
-  analyzeLocks.add(key);
-  try {
-    const snapshot = await fetchOzonMarketSnapshot(storeId);
-    const accruals = await fetchOzonAccrualsForRange(storeId, from, to);
-    const { families: statsByFamily } = aggregateOzonAccruals(accruals, snapshot.skuToOffer);
+
+  return withAnalyzeLock(storeId, marketplace, async () => {
+    const bundle = await loadOzonAnalyzeBundle(storeId, from, to);
     const rows = await listFamilies(storeId, marketplace);
     const targets = familyKey ? rows.filter((row) => row.familyKey === familyKey) : rows;
     if (familyKey && targets.length === 0) {
@@ -250,25 +362,13 @@ export async function analyzePrices(
     const analyzedAt = new Date().toISOString();
 
     for (const row of targets) {
-      const stats = statsByFamily.get(row.familyKey) ?? emptyFamilyStats();
-      const prices = snapshot.cardPrices.get(row.familyKey) ?? [];
-      const inputs = applyFamilyAverages(row.inputs, stats, prices);
-      const analysis: FamilyAnalysis = {
-        from,
-        to,
-        sales: stats.sales,
-        returns: stats.returns,
-        seller: stats.seller,
-        avgSellerPrice: stats.sales > 0 ? stats.seller / stats.sales : null,
-        cardPriceMedian: cardPriceMedian(snapshot.cardPrices, row.familyKey) ?? median(prices),
-        spreads: feeSpreadsOf(stats),
-        analyzedAt,
-      };
-      await saveFamilyAnalysis(storeId, marketplace, row.familyKey, inputs, analysis);
+      const stats = bundle.statsByFamily.get(row.familyKey) ?? emptyFamilyStats();
+      const prices = bundle.snapshot.cardPrices.get(row.familyKey) ?? [];
+      const inputs = applyFamilyAverages(row.inputs, stats, prices, row.inputLocks);
+      const analysis = buildFamilyAnalysis(bundle, row.familyKey, from, to, stats, analyzedAt);
+      await saveFamilyAnalysis(storeId, marketplace, row.familyKey, inputs, row.inputLocks, analysis);
     }
 
     return getPricesSnapshot(storeId, marketplace);
-  } finally {
-    analyzeLocks.delete(key);
-  }
+  });
 }

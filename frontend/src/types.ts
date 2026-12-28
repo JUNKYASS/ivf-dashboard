@@ -406,6 +406,12 @@ export type PricesFamilyInputs = {
   laborCost: number | null;
 };
 
+export type PricesInputLocks = Partial<Record<keyof PricesFamilyInputs, boolean>>;
+
+export type PricesFamilyPatch = Partial<PricesFamilyInputs> & {
+  inputLocks?: Partial<Record<keyof PricesFamilyInputs, boolean>>;
+};
+
 export type PricesValueSpread = {
   min: number;
   max: number;
@@ -461,6 +467,7 @@ export type PricesFamilyView = {
   familyKey: string;
   displayName: string;
   inputs: PricesFamilyInputs;
+  inputLocks: PricesInputLocks;
   analysis: PricesFamilyAnalysis | null;
   updatedAt: string;
   result: PricesUnitResult;

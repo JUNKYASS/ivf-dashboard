@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { PricesFamilyInputs, PricesFamilyView, PricesTaxProfile, PricesValueSpread } from '../types';
+import type {
+  PricesFamilyInputs,
+  PricesFamilyPatch,
+  PricesFamilyView,
+  PricesInputLocks,
+  PricesTaxProfile,
+  PricesValueSpread,
+} from '../types';
 import { calculateUnitEconomics } from '../utils/unitEconomics';
 import { PricesAnalyzeControl, last30DaysRange } from './PricesAnalyzeControl';
 import { formatRuDate } from '../utils/ruDate';
@@ -12,10 +19,33 @@ type Props = {
   defaultFrom: string;
   defaultTo: string;
   onClose: () => void;
-  onPatchFamily: (patch: Partial<PricesFamilyInputs>) => Promise<void>;
+  onPatchFamily: (patch: PricesFamilyPatch) => Promise<void>;
   onPatchTax: (patch: Partial<PricesTaxProfile>) => Promise<void>;
   onAnalyze: (from: string, to: string) => Promise<void>;
+  onRefreshInput: (from: string, to: string, field: keyof PricesFamilyInputs) => Promise<void>;
 };
+
+const REFRESHABLE_INPUT_KEYS = new Set<keyof PricesFamilyInputs>([
+  'price',
+  'commissionRate',
+  'acquiringRate',
+  'dropoff',
+  'logistics',
+  'lastMile',
+  'reverse',
+  'penalty',
+]);
+
+function RefreshIcon() {
+  return (
+    <svg className="prices-input-refresh-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden>
+      <path
+        fill="currentColor"
+        d="M13.65 2.35A7.96 7.96 0 0 0 8 0a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 8 2c1.65 0 3.15.67 4.24 1.76L9 7h7V0l-2.35 2.35z"
+      />
+    </svg>
+  );
+}
 
 const FAMILY_FIELDS: Array<{ key: keyof PricesFamilyInputs; label: string; unit: string; percent?: boolean }> = [
   { key: 'price', label: 'Цена продажи', unit: '₽' },
@@ -80,6 +110,10 @@ function NumberField({
   percent,
   disabled,
   locked,
+  valueLocked,
+  onToggleValueLock,
+  fieldRefreshing,
+  onRefreshField,
   spread,
   spreadScope,
   onChange,
@@ -92,38 +126,79 @@ function NumberField({
   percent?: boolean;
   disabled?: boolean;
   locked?: boolean;
+  valueLocked?: boolean;
+  onToggleValueLock?: () => void;
+  fieldRefreshing?: boolean;
+  onRefreshField?: () => void;
   spread?: PricesValueSpread | null;
-  spreadScope?: 'sale' | 'posting' | 'return' | 'penalty';
+  spreadScope?: 'sale' | 'posting' | 'unit' | 'return' | 'penalty';
   onChange?: (raw: string) => void;
   onFocus?: () => void;
   onBlur?: () => void;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
+  const readOnly = Boolean(locked || valueLocked);
 
   return (
     <label className={`prices-field${spread ? ' prices-field-tip' : ''}`}>
       <span>{label}, {unit}</span>
-      <input
-        className={`clay-input${locked ? ' prices-input-locked' : ''}`}
-        inputMode="decimal"
-        value={draft ?? formatInputNumber(value, percent)}
-        disabled={disabled || locked}
-        readOnly={locked}
-        onFocus={() => {
-          if (!locked) {
-            setDraft(formatInputNumber(value, percent));
-            onFocus?.();
-          }
-        }}
-        onChange={(event) => {
-          setDraft(event.target.value);
-          onChange?.(event.target.value);
-        }}
-        onBlur={() => {
-          setDraft(null);
-          onBlur?.();
-        }}
-      />
+      <span className="prices-input-wrap">
+        <input
+          className={`clay-input${readOnly ? ' prices-input-locked' : ''}`}
+          inputMode="decimal"
+          value={draft ?? formatInputNumber(value, percent)}
+          disabled={disabled && !valueLocked}
+          readOnly={readOnly}
+          onFocus={() => {
+            if (!readOnly) {
+              setDraft(formatInputNumber(value, percent));
+              onFocus?.();
+            }
+          }}
+          onChange={(event) => {
+            setDraft(event.target.value);
+            onChange?.(event.target.value);
+          }}
+          onBlur={() => {
+            setDraft(null);
+            onBlur?.();
+          }}
+        />
+        {(onRefreshField || onToggleValueLock) && (
+          <span className="prices-input-actions">
+            {onRefreshField && (
+              <button
+                type="button"
+                className={`prices-input-refresh${fieldRefreshing ? ' is-loading' : ''}`}
+                disabled={disabled || fieldRefreshing}
+                aria-label="Обновить значение из Ozon за выбранный период"
+                title="Подтянуть из анализа Ozon за период в шапке"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onRefreshField();
+                }}
+              >
+                <RefreshIcon />
+              </button>
+            )}
+            {onToggleValueLock && (
+              <button
+                type="button"
+                className={`prices-input-lock${valueLocked ? ' is-locked' : ''}`}
+                aria-pressed={valueLocked}
+                aria-label={valueLocked ? 'Разблокировать значение' : 'Заблокировать значение от перезаписи анализом'}
+                title={valueLocked ? 'Разблокировать' : 'Не перезаписывать при анализе'}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onToggleValueLock();
+                }}
+              >
+                {valueLocked ? '🔒' : '🔓'}
+              </button>
+            )}
+          </span>
+        )}
+      </span>
       {spread && (
         <span className="prices-spread-tip">
           {spreadScope === 'return' && (
@@ -141,6 +216,12 @@ function NumberField({
           {spreadScope === 'posting' && (
             <>
               на отправление
+              <br />
+            </>
+          )}
+          {spreadScope === 'unit' && (
+            <>
+              на штуку
               <br />
             </>
           )}
@@ -172,8 +253,10 @@ export function PricesFamilyDialog({
   onPatchFamily,
   onPatchTax,
   onAnalyze,
+  onRefreshInput,
 }: Props) {
   const [inputs, setInputs] = useState(family.inputs);
+  const [inputLocks, setInputLocks] = useState<PricesInputLocks>(family.inputLocks ?? {});
   const [targetMargin, setTargetMargin] = useState(tax.targetMargin);
   const [from, setFrom] = useState(defaultFrom);
   const [to, setTo] = useState(defaultTo);
@@ -184,15 +267,19 @@ export function PricesFamilyDialog({
   const focusedFields = useRef(0);
   const seenAnalysisAt = useRef(family.analysis?.analyzedAt ?? null);
   const [noSalesAfterAnalyze, setNoSalesAfterAnalyze] = useState(false);
+  const [refreshingField, setRefreshingField] = useState<keyof PricesFamilyInputs | null>(null);
+  const [refreshFieldError, setRefreshFieldError] = useState<string | null>(null);
 
   useEffect(() => {
     focusedFields.current = 0;
     setInputs(family.inputs);
+    setInputLocks(family.inputLocks ?? {});
   }, [family.familyKey]);
 
   useEffect(() => {
     if (focusedFields.current > 0 || familyTimer.current != null) return;
     setInputs(family.inputs);
+    setInputLocks(family.inputLocks ?? {});
   }, [family.updatedAt]);
 
   useEffect(() => {
@@ -273,6 +360,41 @@ export function PricesFamilyDialog({
     familyTimer.current = window.setTimeout(flushFamily, SAVE_DELAY_MS);
   };
 
+  const toggleInputLock = (key: keyof PricesFamilyInputs) => {
+    const next = !inputLocks[key];
+    setInputLocks((current) => {
+      const updated = { ...current };
+      if (next) updated[key] = true;
+      else delete updated[key];
+      return updated;
+    });
+    void onPatchFamily({ inputLocks: { [key]: next } });
+  };
+
+  const fieldLockProps = (key: keyof PricesFamilyInputs) => {
+    if (!REFRESHABLE_INPUT_KEYS.has(key)) return {};
+    return {
+      valueLocked: Boolean(inputLocks[key]),
+      onToggleValueLock: () => toggleInputLock(key),
+      fieldRefreshing: refreshingField === key,
+      onRefreshField: () => void refreshInputField(key),
+    };
+  };
+
+  const refreshInputField = async (key: keyof PricesFamilyInputs) => {
+    if (refreshingField != null || analyzing) return;
+    setRefreshFieldError(null);
+    flushFamily();
+    setRefreshingField(key);
+    try {
+      await onRefreshInput(from, to, key);
+    } catch (reason) {
+      setRefreshFieldError(reason instanceof Error ? reason.message : 'Не удалось обновить поле');
+    } finally {
+      setRefreshingField(null);
+    }
+  };
+
   const changeTargetMargin = (raw: string) => {
     const value = parseInput(raw, true);
     if (value == null) return;
@@ -327,6 +449,7 @@ export function PricesFamilyDialog({
         {noSalesAfterAnalyze && family.analysis && (
           <p className="section-hint">Нет продаж за период {formatRuDate(family.analysis.from)}–{formatRuDate(family.analysis.to)}</p>
         )}
+        {refreshFieldError && <p className="section-hint prices-field-refresh-error">{refreshFieldError}</p>}
         <div className="prices-dialog-grid">
           <div className="prices-dialog-fields">
             <section>
@@ -339,6 +462,7 @@ export function PricesFamilyDialog({
                   value={inputs[field.key]}
                   percent={field.percent}
                   disabled={analyzing}
+                  {...fieldLockProps(field.key)}
                   onChange={(raw) => changeFamily(field.key, raw, field.percent)}
                   onFocus={markFocused}
                   onBlur={() => markBlurred(flushFamily)}
@@ -349,6 +473,7 @@ export function PricesFamilyDialog({
                 unit="₽"
                 value={inputs.laborCost}
                 disabled={analyzing}
+                {...fieldLockProps('laborCost')}
                 onChange={(raw) => changeFamily('laborCost', raw)}
                 onFocus={markFocused}
                 onBlur={() => markBlurred(flushFamily)}
@@ -384,6 +509,7 @@ export function PricesFamilyDialog({
                   value={inputs[field.key]}
                   percent={field.percent}
                   disabled={analyzing}
+                  {...fieldLockProps(field.key)}
                   spread={family.analysis?.spreads?.[field.key as keyof NonNullable<typeof family.analysis.spreads>] ?? null}
                   spreadScope={
                     field.key === 'reverse'
@@ -391,7 +517,7 @@ export function PricesFamilyDialog({
                       : field.key === 'penalty'
                         ? 'penalty'
                         : field.key === 'logistics' || field.key === 'lastMile'
-                          ? 'posting'
+                          ? 'unit'
                           : 'sale'
                   }
                   onChange={(raw) => changeFamily(field.key, raw, field.percent)}

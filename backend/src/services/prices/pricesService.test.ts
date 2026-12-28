@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { eachIsoDay } from './ozonUnitEconomicsAnalyzeService';
-import { parseAnalyzeBody, parseFamilyPatch, parseTaxPatch } from './pricesService';
+import {
+  parseAnalyzeBody,
+  parseFamilyPatch,
+  parseRefreshInputBody,
+  parseTaxPatch,
+} from './pricesService';
 import { PricesStorageError } from './pricesRepository';
 
 test('период анализа включает обе даты', () => {
@@ -13,8 +18,21 @@ test('период анализа включает обе даты', () => {
 });
 
 test('patch семьи принимает жёлтые поля', () => {
-  assert.deepEqual(parseFamilyPatch({ price: 13000, cost: null }), { price: 13000, cost: null });
-  assert.deepEqual(parseFamilyPatch({ laborCost: 150 }), { laborCost: 150 });
+  assert.deepEqual(parseFamilyPatch({ price: 13000, cost: null }), {
+    inputs: { price: 13000, cost: null },
+    inputLocks: undefined,
+  });
+  assert.deepEqual(parseFamilyPatch({ laborCost: 150 }), {
+    inputs: { laborCost: 150 },
+    inputLocks: undefined,
+  });
+});
+
+test('patch семьи принимает блокировки инпутов', () => {
+  assert.deepEqual(parseFamilyPatch({ inputLocks: { commissionRate: true, logistics: false } }), {
+    inputs: {},
+    inputLocks: { commissionRate: true, logistics: false },
+  });
 });
 
 test('patch налога отклоняет пустое тело', () => {
@@ -32,4 +50,12 @@ test('анализ одной группы нормализует ключ', () 
     to: '2026-11-30',
     familyKey: 'GT-220120-BZ-33',
   });
+});
+
+test('refresh-input парсит период и поле анализа', () => {
+  assert.deepEqual(
+    parseRefreshInputBody({ from: '2026-11-01', to: '2026-11-30', field: 'commissionRate' }),
+    { from: '2026-11-01', to: '2026-11-30', field: 'commissionRate' },
+  );
+  assert.throws(() => parseRefreshInputBody({ from: '2026-11-01', to: '2026-11-30', field: 'cost' }), PricesStorageError);
 });
